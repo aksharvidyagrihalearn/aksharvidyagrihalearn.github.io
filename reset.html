@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AVG Reset Tool</title>
+<style>
+:root{--navy:#0f2a5c;--gold:#c9a24a;--bg:#f3f5fa;--ink:#101a33;--mut:#5f6b86;--red:#c62828;--ok:#1f8f5f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,'Noto Sans Devanagari',sans-serif}
+header{background:var(--navy);color:#fff;padding:18px;border-bottom:4px solid var(--gold)}header h1{margin:0;font-size:21px}header p{margin:4px 0 0;opacity:.85;font-size:14px}
+main{max-width:640px;margin:0 auto;padding:14px}
+.card{background:#fff;border:1px solid #dbe2f0;border-radius:18px;padding:16px;margin-bottom:14px}
+h2{margin:0 0 8px;font-size:18px;color:var(--navy)}.mut{color:var(--mut);font-size:14px}
+input{width:100%;font:inherit;padding:11px 12px;border:1.5px solid #dbe2f0;border-radius:12px;margin:4px 0 10px}
+label{font-size:13px;font-weight:700;color:var(--mut)}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 16px;min-height:46px;cursor:pointer;background:var(--navy);color:#fff;width:100%}
+button.g{background:#e8edf8;color:var(--navy)}button.r{background:var(--red)}button[disabled]{opacity:.45;cursor:not-allowed}
+.warn{background:#fde2e1;color:#7f1d1d;border-color:#f5b5b1}
+#log{font:13px/1.6 ui-monospace,monospace;background:#0b1430;color:#cfe3ff;border-radius:12px;padding:12px;max-height:260px;overflow:auto;white-space:pre-wrap;display:none}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid #e4e8f2;padding:7px 6px;text-align:left}th{background:#f3f5fa}
+.ok{color:var(--ok);font-weight:700}
+</style></head><body>
+<header><h1>Akshar Vidya Griha – Reset + Demo Data Tool</h1><p>Purana data mitao, naya owner login banao, har class ke liye demo data daalo.</p></header>
+<main>
+<div class="card"><h2>1. Database</h2><div id="st" class="mut">Jud raha hai…</div></div>
+
+<div class="card"><h2>2. Pehle backup lo</h2><p class="mut">Mitane se pehle purana data ek file mein save kar lo. (Photos backup mein nahi aate, wo mitaye bhi nahi jaate.)</p><button class="g" id="bk">Backup file download karo</button><p class="mut" id="bks"></p></div>
+
+<div class="card"><h2>3. Tumhara naya Owner login</h2>
+<label>Naam</label><input id="on" value="Aditya">
+<label>Phone number (10 ank)</label><input id="op" type="tel" inputmode="numeric" placeholder="Apna mobile number">
+<label>PIN (4 se 8 ank)</label><input id="oq" type="tel" inputmode="numeric" maxlength="8" placeholder="Jaise 2580">
+<p class="mut">Login karte waqt role mein <b>Management</b>, <b>Admin</b> ya <b>Principal</b> chuno, phir yahi phone number aur PIN daalo.</p></div>
+
+<div class="card warn"><h2 style="color:#7f1d1d">4. Reset karo</h2>
+<p><b>Ye mitega:</b> saare accounts aur login, homework, marks, attendance, quiz, chat, timetable, exams, chhutti, polls, stars, syllabus, doubts, remarks, fees.</p>
+<p><b>Ye bachega:</b> saari Notices (unki photos ke saath), school ki photos, logo, intro video, school info, bus routes.</p>
+<p>Confirm karne ke liye neeche <b>RESET</b> likho.</p>
+<input id="cf" placeholder="RESET likho" autocomplete="off">
+<button class="r" id="go" disabled>Sab reset karo aur demo data daalo</button></div>
+
+<div id="log"></div>
+<div class="card" id="res" style="display:none"></div>
+</main>
+<script>
+var DB='https://akshar-vidya-griha-learn-default-rtdb.asia-southeast1.firebasedatabase.app';
+var SK=[],SH=[];(function(){var p=function(n){for(var f=2;f*f<=n;f++)if(n%f==0)return 0;return 1},fr=function(x){return(x-Math.floor(x))*4294967296|0};for(var i=2,j=0;j<64;i++)if(p(i)){if(j<8)SH[j]=fr(Math.pow(i,1/2));SK[j++]=fr(Math.pow(i,1/3))}})();
+function sha256(s){var b=unescape(encodeURIComponent(s)),l=b.length,w=[],h=SH.slice(),i,j;for(i=0;i<l;i++)w[i>>2]|=b.charCodeAt(i)<<(24-(i%4)*8);w[l>>2]|=128<<(24-(l%4)*8);w[((l+8)>>6<<4)+15]=l*8;
+for(i=0;i<w.length;i+=16){var a=h.slice(),W=[];for(j=0;j<64;j++){if(j<16)W[j]=w[i+j]|0;else{var x=W[j-15],y=W[j-2];W[j]=((x>>>7|x<<25)^(x>>>18|x<<14)^(x>>>3))+W[j-7]+((y>>>17|y<<15)^(y>>>19|y<<13)^(y>>>10))+W[j-16]|0}
+var e=a[4],t1=a[7]+((e>>>6|e<<26)^(e>>>11|e<<21)^(e>>>25|e<<7))+((e&a[5])^(~e&a[6]))+SK[j]+W[j]|0,c=a[0],t2=((c>>>2|c<<30)^(c>>>13|c<<19)^(c>>>22|c<<10))+((c&a[1])^(c&a[2])^(a[1]&a[2]))|0;a=[t1+t2|0].concat(a);a[4]=a[4]+t1|0;a.pop()}for(j=0;j<8;j++)h[j]=h[j]+a[j]|0}
+return h.map(function(v){return('00000000'+(v>>>0).toString(16)).slice(-8)}).join('')}
+function hp(q,id){var h=id+':'+q+':avg';for(var i=0;i<200;i++)h=sha256(h+':'+id);return'v1$'+h}
+
+var $=function(i){return document.getElementById(i)};
+function log(m){var l=$('log');l.style.display='block';l.textContent+=m+'\n';l.scrollTop=l.scrollHeight}
+function G(p){return fetch(DB+'/'+p).then(function(r){return r.json()}).then(function(j){if(j&&j.error)throw new Error(j.error);return j})}
+function P(o){return fetch(DB+'/.json',{method:'PATCH',body:JSON.stringify(o)}).then(function(r){if(!r.ok)return r.text().then(function(t){throw new Error(t)});return r.json()})}
+function pad(n){return String(n).padStart(2,'0')}
+function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function day(n){return ymd(new Date(Date.now()+n*864e5))}
+var CL=['Nursery','LKG','UKG','1','2','3','4','5','6','7','8','9','10'],SEC=['A','B','C'];
+var WIPE=['users','hw','reports','marks','plan','exams','att','ev','lv','pl','qz','sm','dr','fee','rw','dq','ac','sy','tt','rk','th','ut','msg','ib','qr','pv','nr','sa','sl','sg','aq','lu'];
+var BACK=['users','hw','reports','marks','plan','exams','att','ev','lv','pl','qz','sm','dr','fee','rw','dq','ac','sy','tt','rk','th','ut','msg','qr','pv','sl','sg','aq','notices','photos','cfg'];
+G('.json?shallow=true').then(function(x){var k=Object.keys(x||{});$('st').innerHTML='<span class="ok">✓ Jud gaya.</span> Database mein '+k.length+' hisse hain.';return G('users.json?shallow=true')}).then(function(u){$('st').innerHTML+=' Abhi '+Object.keys(u||{}).length+' accounts hain.'}).catch(function(e){$('st').innerHTML='<b style="color:#c62828">Database se nahi jud paya:</b> '+e.message})
+$('bk').onclick=function(){var b=$('bk');b.disabled=true;$('bks').textContent='Backup ban raha hai…';var out={};Promise.all(BACK.map(function(k){return G(k+'.json').then(function(v){out[k]=v}).catch(function(){})})).then(function(){var t=JSON.stringify(out),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download='avg-backup-'+ymd(new Date())+'.json';document.body.appendChild(a);a.click();$('bks').textContent='✓ Backup file download ho gayi ('+Math.round(t.length/1024)+' KB). Ise sambhal kar rakho.';b.disabled=false}).catch(function(e){$('bks').textContent='Backup nahi ban paya: '+e.message;b.disabled=false})};
+$('cf').oninput=function(){$('go').disabled=this.value.trim().toUpperCase()!=='RESET'};
+var FN=['Aarav','Ananya','Rohan','Priya','Aman','Sneha','Rahul','Pooja','Vikas','Neha','Karan','Riya','Suraj','Kajal','Ankit','Nisha','Deepak','Simran','Manish','Khushi','Ravi','Shreya','Abhishek','Muskan','Saurabh','Anjali','Gaurav','Tanya','Nitin','Payal','Harsh','Sakshi','Vivek','Komal','Sachin','Aarti','Prince','Shivani','Rakesh'];
+var LN=['Kumar','Singh','Sharma','Yadav','Gupta','Verma','Prasad','Mishra','Pandey','Jha','Sinha','Ranjan','Paswan','Mehta'];
+var TN=['Sunita Devi','Rajesh Kumar','Meena Sharma','Anil Singh','Kavita Verma','Sanjay Gupta','Rekha Sinha','Manoj Pandey','Pratima Jha','Dinesh Yadav','Usha Mishra','Arvind Prasad','Seema Kumari'];
+function lvl(c){return['Nursery','LKG','UKG'].indexOf(c)>=0?0:+c<=5?1:+c<=8?2:3}
+var SUB=[['English','Hindi','Maths','Drawing'],['English','Hindi','Maths','EVS'],['English','Hindi','Maths','Science','Social Science','Sanskrit'],['English','Hindi','Maths','Science','Social Science']];
+var HW=[{English:['Write A to Z two times in your copy.','Learn the rhyme Twinkle Twinkle Little Star.'],Hindi:['अ से अः तक दो बार लिखें।','क से ज्ञ तक पढ़ें और लिखें।'],Maths:['Write numbers 1 to 50.','Count and colour 10 balloons.'],Drawing:['Draw and colour an apple.','Colour the sun and the tree.']},
+{English:['Write 10 naming words from your home.','Read lesson 3 and learn the new words.'],Hindi:['पाठ 4 पढ़ें और कठिन शब्द लिखें।','अपने परिवार पर 5 वाक्य लिखें।'],Maths:['Learn tables of 2 to 10.','Do exercise 4.1, all questions.'],EVS:['Draw a plant and label its parts.','Write 5 good habits for health.']},
+{English:['Write a letter to your friend about your holidays.','Learn the poem and write its summary.'],Hindi:['पाठ 5 के प्रश्न-उत्तर याद करें।','"मेरा विद्यालय" पर निबंध लिखें।'],Maths:['Solve exercise 3.2, questions 1 to 10.','Revise fractions and do 10 sums.'],Science:['Read chapter 4 and draw the diagram.','Write 5 differences between plants and animals.'],'Social Science':['Mark the states of India on the map.','Read chapter 2 and answer the questions.'],Sanskrit:['शब्द रूप "बालक" याद करें।','पाठ 3 के श्लोक याद करें।']},
+{English:['Write an essay on "Digital India" in 150 words.','Do the grammar worksheet on tenses.'],Hindi:['पाठ 6 का सारांश लिखें।','पत्र लेखन: प्रधानाचार्य को अवकाश हेतु पत्र।'],Maths:['Solve exercise 2.3 (Polynomials).','Practise 10 questions of linear equations.'],Science:['Learn the chemical equations of chapter 1.','Draw the human eye diagram.'],'Social Science':['Write notes on the French Revolution.','Revise chapter 3 of Geography.']}];
+var QZ=[[{title:'Colours and Shapes',qs:[{q:'What colour is the sky on a sunny day?',o:['Blue','Red','Green','Black'],a:0},{q:'How many sides does a triangle have?',o:['2','3','4','5'],a:1},{q:'Which one is a fruit?',o:['Mango','Chair','Pencil','Bus'],a:0},{q:'What comes after 5?',o:['4','7','6','3'],a:2},{q:'Which animal says "moo"?',o:['Dog','Cat','Cow','Hen'],a:2}]}],
+[{title:'General Knowledge',qs:[{q:'What is the capital of India?',o:['Mumbai','New Delhi','Patna','Kolkata'],a:1},{q:'How many days are in a week?',o:['5','6','7','8'],a:2},{q:'12 + 8 = ?',o:['18','20','22','21'],a:1},{q:'Which is our national bird?',o:['Parrot','Peacock','Sparrow','Crow'],a:1},{q:'Plants make food using…',o:['Moonlight','Sunlight','Water only','Soil only'],a:1}]}],
+[{title:'Science and Maths',qs:[{q:'Which gas do plants take in?',o:['Oxygen','Carbon dioxide','Nitrogen','Hydrogen'],a:1},{q:'What is 15 × 4?',o:['45','50','60','65'],a:2},{q:'The largest planet is…',o:['Earth','Mars','Jupiter','Venus'],a:2},{q:'1/2 + 1/4 = ?',o:['3/4','2/6','1/6','1'],a:0},{q:'Bihar’s capital is…',o:['Gaya','Patna','Muzaffarpur','Bhagalpur'],a:1}]}],
+[{title:'Board Practice Quiz',qs:[{q:'The SI unit of force is…',o:['Joule','Newton','Watt','Pascal'],a:1},{q:'If x + 5 = 12, then x = ?',o:['5','6','7','8'],a:2},{q:'The French Revolution began in…',o:['1789','1857','1947','1776'],a:0},{q:'H₂O is the formula of…',o:['Salt','Water','Sugar','Oxygen'],a:1},{q:'Square root of 144 is…',o:['11','12','13','14'],a:1}]}]];
+function pick(a,i){return a[i%a.length]}
+$('go').onclick=function(){var on=$('on').value.trim(),op=$('op').value.replace(/\D/g,'').slice(-10),oq=$('oq').value.trim();if(!on||op.length<10||!/^\d{4,8}$/.test(oq)){alert('Owner ka naam, 10 ank ka phone number aur 4–8 ank ka PIN bharo.');return}if(/^9[012]000000\d\d$/.test(op)){alert('Ye number demo accounts ke liye rakha hai. Apna asli number daalo.');return}
+if(!confirm('Pakka? Purana data hamesha ke liye mit jayega (Notices bachengi).'))return;var b=$('go');b.disabled=true;b.textContent='Chal raha hai…';run(on,op,oq).then(function(){b.textContent='✓ Ho gaya'}).catch(function(e){log('❌ Error: '+e.message);b.disabled=false;b.textContent='Dobara koshish karo'})};
+function run(on,op,oq){var keep={},now=Date.now(),id=now,nid=function(){return++id},o={},logins=[],stamp=now.toString(36);
+log('1/5 Notices aur photos ki list le rahe hain…');
+return Promise.all([G('notices.json?shallow=true'),G('photos.json?shallow=true'),G('pics.json?shallow=true'),G('cfg.json')]).then(function(r){var nt=r[0]||{},ph=r[1]||{},pc=r[2]||{},cfg=r[3]||{};Object.keys(nt).forEach(function(k){keep[k]=1});Object.keys(ph).forEach(function(k){keep[k]=1});keep.logo=1;keep.introvideo=1;
+var w={};WIPE.forEach(function(k){w[k]=null});var del=0;Object.keys(pc).forEach(function(k){if(!keep[k]){w['pics/'+k]=null;del++}});w['cfg/tc']=null;w['cfg/hp']=null;w['cfg/hl']=null;
+log('2/5 Purana data mita rahe hain ('+WIPE.length+' hisse, '+del+' purani photos)…');return P(w)}).then(function(){
+log('3/5 Naye accounts bana rahe hain…');
+var U={},addU=function(u){U[u.id]=u;return u},mk=function(name,role,ph,pin,extra){var i=nid(),u=Object.assign({id:i,name:name,role:role,ph:ph||'',st:'ok',pinh:hp(pin,i)},extra||{});return addU(u)};
+var owner=mk(on,'owner',op,oq);logins.push(['Owner',on,op,oq,'Management / Admin / Principal']);
+var pr=mk('Meena Kumari','principal','9000000002','4444');logins.push(['Principal',pr.name,'9000000002','4444','Principal']);
+var ad=mk('Office Admin','admin','9000000003','5555');logins.push(['Admin',ad.name,'9000000003','5555','Admin']);
+var T={},tc={},stu={},par={},n=0,pn=0;
+CL.forEach(function(c,ci){var t=mk(TN[ci],'teacher','91000000'+pad(ci+1),'3333');T[c]=t;logins.push(['Teacher (Class '+c+' A, B, C)',t.name,'91000000'+pad(ci+1),'3333','Teacher']);
+SEC.forEach(function(s){var k=c+'-'+s;tc[k]={};tc[k][t.id]=1;stu[k]=[];for(var r=1;r<=3;r++){var nm=pick(FN,n*7+3)+' '+pick(LN,n*3+1);n++;stu[k].push(mk(nm,'student','','1111',{cls:k,roll:String(r)}))}
+var c1=stu[k][0];pn++;var p=mk('Parent of '+c1.name.split(' ')[0],'parent','92000000'+pad(pn),'2222',{sid:c1.id,cls:k});par[k]=p})});
+Object.keys(U).forEach(function(k){o['users/'+k]=U[k]});o['cfg/tc']=tc;
+log('   '+Object.keys(U).length+' accounts taiyar.');
+log('4/5 Homework, quiz, timetable, exam, marks, attendance…');
+var days=[],dd=0;while(days.length<5){dd--;var dt=new Date(Date.now()+dd*864e5);if(dt.getDay())days.push(ymd(dt))}
+var exDays=[],e2=6;while(exDays.length<5){e2++;var de=new Date(Date.now()+e2*864e5);if(de.getDay())exDays.push(ymd(de))}
+var exId=nid();o['exams/'+exId]={id:exId,key:'All',title:'Half Yearly Exam',pic:0,rows:['Hindi','English','Maths','Science','Social Science'].map(function(sb,i){return{sit:'1',sub:sb,date:exDays[i],t1:'10:00',t2:'13:00',syl:'Chapters 1 to 6'}})};
+var ki=0;CL.forEach(function(c){var L=lvl(c),subs=SUB[L];SEC.forEach(function(s){var k=c+'-'+s,t=T[c],st=stu[k];ki++;
+for(var h=0;h<2;h++){var sb=subs[(ki+h)%subs.length],hid=nid();o['hw/'+hid]={id:hid,key:k,sub:sb,txt:pick(HW[L][sb]||HW[L][subs[0]],ki+h),due:day(h+1),pic:0,dn:{}}}
+var q=QZ[L][0],qid=nid();o['qz/'+qid]={id:qid,key:k,title:q.title,qs:q.qs,by:t.id,bn:t.name,d:day(0)};
+var tt={};for(var d2=1;d2<=6;d2++)tt[d2]=['09:00','09:45','10:30','11:30','12:15','13:00'].map(function(tm,i){return{t:tm,s:subs[(d2+i)%subs.length]}});o['tt/'+k]=tt;
+days.forEach(function(dy,j){var ab={};if((ki+j)%3==0)ab[st[(ki+j)%3].id]=1;o['att/'+k+'_'+dy]={id:k+'_'+dy,key:k,d:dy,ab:ab}});
+var tot={};st.forEach(function(u,ui){tot[u.id]={s:0,x:0};['Maths','English','Hindi'].forEach(function(sb,si){var sc=28+((ki*7+ui*11+si*5)%23),mid=nid();o['marks/'+mid]={id:mid,key:k,uid:String(u.id),sub:sb,sc:sc,max:50,test:'Unit Test 1'};tot[u.id].s+=sc;tot[u.id].x+=50})});
+var arr=Object.keys(tot).map(function(u){return{u:u,p:Math.round(tot[u].s/tot[u].x*1000)/10}}).sort(function(a,b){return b.p-a.p}),rr={},rank=0,prev=null;arr.forEach(function(x,i){if(x.p!==prev){rank=i+1;prev=x.p}rr[x.u]={k:rank,p:x.p}});
+o['rk/'+k+'/unittest1']={t:'Unit Test 1',n:arr.length,avg:Math.round(arr.reduce(function(a,x){return a+x.p},0)/arr.length*10)/10,top:arr[0].p,r:rr,at:now,d:day(0)};
+var rid=nid();o['rw/'+rid]={id:rid,key:k,sid:st[0].id,sn:st[0].name,by:t.id,bn:t.name,r:'Homework done',p:2,d:day(0)};
+o['sy/'+k+'/'+subs[2].toLowerCase().replace(/[^a-z]/g,'')]={s:subs[2],c:[{n:'Chapter 1',d:1},{n:'Chapter 2',d:1},{n:'Chapter 3',d:0},{n:'Chapter 4',d:0}]};
+var sid2=nid();o['sm/'+sid2]={id:sid2,key:k,sub:'All subjects',t:'NCERT free textbooks',url:'https://ncert.nic.in/textbook.php',by:t.id,bn:t.name,d:day(0)}})});
+var e1=nid();o['ev/'+e1]={id:e1,d:'2026-12-25',e:'2027-01-01',n:'Winter vacation',ty:'h'};var e3=nid();o['ev/'+e3]={id:e3,d:day(10),n:'Annual Sports Day',ty:'e'};var e4=nid();o['ev/'+e4]={id:e4,d:'2027-01-26',n:'Republic Day',ty:'h'};
+var pl=nid();o['pl/'+pl]={id:pl,q:'Where should we go for the annual picnic?',o:['Bodh Gaya','Rajgir','Deo Surya Mandir'],to:'All',by:pr.id,bn:pr.name,d:day(0)};
+log('   Remarks, doubts, leave, routine, streak, birthday…');
+var t5=T['5'],p5=par['5-A'],s5=stu['5-A'],today=day(0);
+CL.forEach(function(c){SEC.forEach(function(s){var k=c+'-'+s,t=T[c],st=stu[k];var r1=nid();o['dr/'+r1]={id:r1,key:k,sid:st[0].id,sn:st[0].name,by:t.id,bn:t.name,ty:'g',t:'Very good work in class today. Keep it up!',d:today};
+var q1=nid();o['dq/'+q1]={id:q1,key:k,sid:st[1].id,sn:st[1].name,sub:'Maths',q:'Sir, how do we find the area of a rectangle?',d:today};
+var rp=nid();o['reports/'+rp]={id:rp,key:k,txt:'Today we learnt a new chapter and did practice questions in class.',pic:0,d:new Date().toLocaleDateString('en-IN')}})});
+var qa=nid();o['dq/'+qa]={id:qa,key:'5-A',sid:s5[0].id,sn:s5[0].name,sub:'Science',q:'What is photosynthesis?',a:'Plants make their own food using sunlight, water and carbon dioxide. This is called photosynthesis.',ab:t5.name,aat:now,d:today};
+var lv=nid();o['lv/'+lv]={id:lv,key:'5-A',sid:s5[0].id,sn:s5[0].name,by:p5.id,bn:p5.name,f:day(1),to:day(2),why:'Family function in the village.',st:'wait',d:today};
+var ac1=nid();o['ac/'+ac1]={id:ac1,n:s5[1].name,cls:'5-A',t:'1st prize in district drawing competition',m:'g',d:today};var ac2=nid();o['ac/'+ac2]={id:ac2,n:stu['8-A'][0].name,cls:'8-A',t:'Best student of the month',m:'a',d:today};
+var bdu=s5[1];o['users/'+bdu.id].bd=pad(new Date().getMonth()+1)+'-'+pad(new Date().getDate());
+[['06:00','Wake up and freshen up',1],['07:00','Breakfast and pack school bag',1],['07:30','Go to school',1],['16:00','Play outside',0],['17:30','Homework',0],['21:30','Sleep on time',0]].forEach(function(r,i){var pid=nid();o['plan/'+pid]={id:pid,key:s5[0].id,cls:'5-A',t:r[0],x:r[1],done:r[2]}});
+var hs=[];for(var z=5;z>=1;z--)hs.push(day(-z));o['users/'+s5[0].id].sk={n:5,b:5,l:day(-1),h:hs};
+var sl=nid();o['sl/'+sl]={id:sl,by:t5.id,bn:t5.name,f:day(3),to:day(3),why:'Doctor appointment.',st:'wait',d:today};
+var sg=nid();o['sg/'+sg]={id:sg,t:'Please start a reading club on Saturdays.',n:'',r:'',d:today};
+var aq=nid();o['aq/'+aq]={id:aq,s:'Riya Kumari',p:'Ramesh Kumar',ph:'9876500000',c:'1',m:'Admission for next session.',d:today};
+CL.forEach(function(c,ci){if(ci%2==0)o['sa/'+today+'/'+T[c].id]={n:T[c].name,r:'teacher',t:'08:'+pad(5+ci)}});
+o['pv/'+pl+'/'+p5.id]=1;o['pv/'+pl+'/'+s5[0].id]=0;o['pv/'+pl+'/'+s5[1].id]=1;
+log('5/5 Chat ke demo messages…');
+var ib={};
+function dm(a,b,msgs){var x=[Number(a.id),Number(b.id)].sort(function(m,n){return m-n}),tid='d'+x[0]+'_'+x[1],tm=now-msgs.length*60000;msgs.forEach(function(m,i){var at=tm+i*60000,mid='m'+at.toString(36)+'x'+i,by=m[0]?b:a;o['msg/'+tid+'/'+mid]={id:mid,by:by.id,bn:by.name,t:m[1],at:at};if(i==msgs.length-1){o['ut/'+a.id+'/'+tid]={la:at,lm:m[1].slice(0,60),lb:by.name,li:by.id,n:b.name,ty:'dm'};o['ut/'+b.id+'/'+tid]={la:at,lm:m[1].slice(0,60),lb:by.name,li:by.id,n:a.name,ty:'dm'};ib[a.id]=ib[b.id]=stamp}})}
+function grp(name,mem,msgs){var tid='g'+now.toString(36)+name.length,m={},tm=now-msgs.length*60000;mem.forEach(function(u){m[u.id]=u.name});o['th/'+tid]={id:tid,n:name,m:m,by:mem[0].id,at:tm};msgs.forEach(function(x,i){var at=tm+i*60000,by=mem[x[0]],mid='m'+at.toString(36)+'g'+i;o['msg/'+tid+'/'+mid]={id:mid,by:by.id,bn:by.name,t:x[1],at:at};if(i==msgs.length-1)mem.forEach(function(u){o['ut/'+u.id+'/'+tid]={la:at,lm:x[1].slice(0,60),lb:by.name,li:by.id,n:name,ty:'g'};ib[u.id]=stamp})})}
+dm(p5,t5,[[0,'Namaste Sir, Aman kal school nahi aa payega.'],[1,'Theek hai, koi baat nahi. Leave application bhej dijiye.'],[0,'Ji Sir, bhej diya. Dhanyavaad!']]);
+dm(pr,t5,[[0,'Kal 10 baje staff meeting hai.'],[1,'Ji Madam, main aa jaunga.']]);
+dm(owner,pr,[[0,'Welcome to the new school app!'],[1,'Thank you Sir, sab teachers ko bata diya hai.']]);
+grp('Class 5-A Friends',s5,[[0,'Hi friends! Maths homework kisne kiya?'],[1,'Maine kar liya, exercise 4.1 easy hai.'],[2,'Kal quiz bhi hai, padh lena!']]);
+grp('Staff Room',[pr,ad].concat(CL.map(function(c){return T[c]})),[[0,'Good morning everyone! Half Yearly exam ki taiyari shuru karein.'],[2,'Ji Madam.']]);
+Object.keys(ib).forEach(function(u){o['ib/'+u]=ib[u]});
+var lu={all:stamp,staff:stamp};CL.forEach(function(c){SEC.forEach(function(s){lu[c+'-'+s]=stamp})});o['lu']=lu;o['cfg/dv']=now;
+var keys=Object.keys(o),chunks=[],cur={},sz=0;keys.forEach(function(k){cur[k]=o[k];sz++;if(sz>=400){chunks.push(cur);cur={};sz=0}});if(sz)chunks.push(cur);
+var seq=Promise.resolve();chunks.forEach(function(c,i){seq=seq.then(function(){log('   Upload '+(i+1)+'/'+chunks.length+'…');return P(c)})});
+return seq.then(function(){log('✅ Sab ho gaya!');show(logins,p5,t5,s5,par)})})}
+function show(L,p5,t5,s5,par){var h='<h2>✅ Ho gaya! Naye logins</h2><p class="mut">Students ka login: role <b>Student</b> → class aur roll number. Baaki sab ka login: phone number aur PIN.</p><table><tr><th>Kaun</th><th>Naam</th><th>Phone</th><th>PIN</th></tr>'+L.map(function(x){return'<tr><td>'+x[0]+'</td><td>'+x[1]+'</td><td>'+x[2]+'</td><td><b>'+x[3]+'</b></td></tr>'}).join('')+'</table>'+
+'<h2 style="margin-top:16px">Students (har class, har section)</h2><p>Roll number <b>1, 2, 3</b> · PIN <b>1111</b></p><h2>Parents</h2><p>Har section ke Roll 1 ke parent. Phone <b>9200000001</b> se <b>9200000039</b> tak (Nursery-A = 01, Nursery-B = 02, … Class 10-C = 39) · PIN <b>2222</b></p>'+
+'<h2>Chat demo (2 phone par dikhao)</h2><p>Phone 1: Teacher <b>'+t5.name+'</b> · 9100000008 · PIN 3333<br>Phone 2: Parent of Class 5-A · '+par['5-A'].ph+' · PIN 2222<br>Dono ke beech pehle se chat hai. Ek phone se message bhejo, 5–20 second mein doosre par aa jayega.</p>'+
+'<h2 style="margin-top:16px">Teachers ko kya-kya dikhana hai</h2><table><tr><th>Login</th><th>Ye features dikhao</th></tr>'+
+'<tr><td>Teacher '+t5.name+'<br>9100000008 · 3333</td><td>Homework photo ke saath bhejo · Attendance · Marks → Publish rank · Quiz banao · Star do · Syllabus tick · Doubt ka jawab · Chhutti approve · Admit card print · Chat</td></tr>'+
+'<tr><td>Parent 5-A<br>'+par['5-A'].ph+' · 2222</td><td>Bell 🔔 notifications · Homework 🔊 Listen + WhatsApp · Mark as seen · Rank card · Report card · Leave apply · Bachche ki routine · Chat with teacher</td></tr>'+
+'<tr><td>Student Class 5-A<br>Roll 1 · 1111</td><td>Exam countdown · Study streak 🔥 · Quiz do · Pahada game · Doubt poochho · Friends group chat · Routine · ID card</td></tr>'+
+'<tr><td>Student Class 5-A<br>Roll 2 · 1111</td><td>Aaj iska birthday hai 🎂 (Home par card)</td></tr>'+
+'<tr><td>Principal<br>9000000002 · 4444</td><td>Approve · Notice · Poll · Calendar · Staff attendance · Staff leave approve · Certificate (TC, Bonafide) · Achievements · Suggestions · Enquiries</td></tr>'+
+'<tr><td>Owner (aap)</td><td>School tab · Chat on/off · Approval on/off · Themes · Sab kuch</td></tr></table>'+
+'<p class="mut"><b>Zaroori:</b> kaam hone ke baad ye reset.html file GitHub se <b>delete</b> kar do, taaki koi aur ise na chala sake.</p><button class="g" id="cp">Ye saari jaankari copy karo</button>';$('res').innerHTML=h;$('res').style.display='block';$('res').scrollIntoView();$('cp').onclick=function(){var t=$('res').innerText;navigator.clipboard&&navigator.clipboard.writeText(t).then(function(){$('cp').textContent='✓ Copy ho gaya'})}}
+</script></body></html>
