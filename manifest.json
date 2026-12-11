@@ -1,6 +1,6 @@
 {
-  "name": "Akshar Vidya Griha",
-  "short_name": "Akshar VG",
+    "name": "AVG Learn",
+  "short_name": "AVG Learn",
   "description": "School app of Akshar Vidya Griha, Dardha, Goh, Aurangabad, Bihar",
   "id": "./",
   "start_url": "./",
