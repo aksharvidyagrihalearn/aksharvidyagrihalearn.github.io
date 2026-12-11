@@ -1,1 +1,8 @@
-
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.aksharvidyagrihalearn.twa",
+    "sha256_cert_fingerprints": ["2E:EF:7D:32:67:32:10:4B:03:94:D7:8B:0B:04:BB:70:C3:A2:E2:FE:4A:80:CE:D0:8D:34:3A:55:0B:B9:E9:A4"]
+  }
+}]
