@@ -359,6 +359,33 @@ main{overflow-x:hidden;overflow-x:clip}
 @media(prefers-reduced-motion:reduce){#intro *{animation-duration:.01s!important;animation-delay:0s!important}}
 @media(max-width:370px){nav button{font-size:10.5px}.grid4{gap:8px}.stat b{font-size:22px}}
 .obq{padding:10px 16px;font-size:14px;display:flex;align-items:center;gap:8px}.pask{border:1.5px solid var(--gold)}.pask p{margin:4px 0 10px}.pask .row{gap:8px}
+.rsub{margin:-6px 0 16px;color:var(--mut);font-size:14px}
+.rhd svg{color:var(--gold)}
+.roles .role{--rc:#0f2a5c;--rc2:#3d6bd1;position:relative;overflow:hidden;isolation:isolate;padding:22px 10px 18px;border-radius:24px;border:1px solid var(--bd);background:var(--card);box-shadow:0 12px 26px -14px var(--rc),0 2px 6px rgba(15,42,92,.06);transition:transform .18s var(--ease),box-shadow .2s}
+.roles .role::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 90% at 50% 0,var(--rc) 0%,transparent 62%);opacity:.13}
+.roles .role::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;z-index:2;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:rsh 1.2s var(--ease) both}
+.roles .role:active{transform:scale(.95)}
+.roles .role .ri{width:62px;height:62px;border-radius:20px;background:linear-gradient(135deg,var(--rc2),var(--rc));color:#fff;box-shadow:0 10px 20px -8px var(--rc),inset 0 1px 0 rgba(255,255,255,.45);position:relative}
+.roles .role .ri::after{content:"";position:absolute;inset:-5px;border-radius:24px;border:1.5px solid var(--rc);opacity:.25}
+.roles .role .ri svg{width:28px;height:28px}
+.roles .role b{font-size:17px;font-weight:700;color:var(--ink)}
+.roles .role small{font-size:12px}
+.roles .role .rgo{position:absolute;top:12px;right:12px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:18px;line-height:1;color:var(--rc);background:var(--lt);opacity:.85}
+.r-mgmt{--rc:#6a3de8!important;--rc2:#a98bff!important}
+.r-admin{--rc:#00948f!important;--rc2:#3fd3c6!important}
+.r-principal{--rc:#c88a12!important;--rc2:#f6c650!important}
+.r-teacher{--rc:#2563d9!important;--rc2:#62a3ff!important}
+.r-student{--rc:#e2466b!important;--rc2:#ff9b72!important}
+.r-parent{--rc:#119a5f!important;--rc2:#52d692!important}
+.roles .role:nth-child(1){animation-delay:.05s}.roles .role:nth-child(2){animation-delay:.12s}.roles .role:nth-child(3){animation-delay:.19s}.roles .role:nth-child(4){animation-delay:.26s}.roles .role:nth-child(5){animation-delay:.33s}.roles .role:nth-child(6){animation-delay:.40s}
+.roles .role:nth-child(1)::after{animation-delay:.5s}.roles .role:nth-child(2)::after{animation-delay:.6s}.roles .role:nth-child(3)::after{animation-delay:.7s}.roles .role:nth-child(4)::after{animation-delay:.8s}.roles .role:nth-child(5)::after{animation-delay:.9s}.roles .role:nth-child(6)::after{animation-delay:1s}
+@keyframes rsh{from{left:-60%}to{left:130%}}
+.hero h1{background:linear-gradient(100deg,#fff 38%,#ffe39a 50%,#fff 62%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 10px rgba(0,0,0,.35));animation:fu .7s .15s both,hsh 4s 1.2s ease-in-out infinite}
+@keyframes hsh{0%,55%{background-position:100% 0}100%{background-position:-60% 0}}
+.hero .crest{box-shadow:0 0 0 5px rgba(242,199,92,.18),0 0 28px rgba(242,199,92,.55),var(--sh);animation:pop .9s var(--ease) both,cgl 3s 1s ease-in-out infinite}
+@keyframes cgl{50%{box-shadow:0 0 0 9px rgba(242,199,92,.10),0 0 44px rgba(242,199,92,.8),var(--sh)}}
+.hero::after{content:"";position:absolute;left:12%;right:12%;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#ffe39a,transparent);box-shadow:0 0 14px #ffd76a}
+@media (prefers-reduced-motion:reduce){.roles .role::after,.hero h1,.hero .crest{animation:none!important}}
 </style></head><body><div id="app"></div><div id="intro" aria-hidden="true"><div class="ib"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div><div class="ipt" id="ipt"></div>
 <div class="icx"><div class="iem" id="iem"><i class="irp"></i><i class="irp r2"></i><i class="irp r3"></i><i class="ihalo"></i><div class="isw"><i></i><b></b></div>
 <svg viewBox="0 0 200 200"><defs><linearGradient id="igg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset=".45" stop-color="#f2c75c"/><stop offset="1" stop-color="#a87a22"/></linearGradient></defs>
@@ -473,7 +500,8 @@ function vTag(s){return'<video id="iv" style="width:100%;aspect-ratio:16/9;backg
 function appCard(){var hi=LS.lang=='hi',f=S.info,v=VU?vTag(VU):f.vidp?(picSrc('introvideo')?vTag(picSrc('introvideo')):'<div class="mut">Loading video…</div>'):vid(f.vid);return'<div class="card"><h2>About this app</h2><div class="bigv">'+v+'</div><p>'+(hi?'यह ऐप विद्यालय, शिक्षकों, छात्रों और अभिभावकों को जोड़ता है। शिक्षक गृहकार्य और रोज़ की रिपोर्ट भेजते हैं, छात्र गृहकार्य देखते हैं, पढ़ाई की योजना और आदतें बनाते हैं, और अभिभावक अंक व प्रगति देखते हैं।':'This app connects the school, teachers, students and parents. Teachers post homework and daily reports, students track homework, plan study time and build habits, and parents follow marks and progress.')+'</p></div>'}
 function kidr(){var u=byId(U.sid)||{};return u.name?u.name+(u.roll?' · Roll '+u.roll:''):''}
 var ROI={owner:'crown',mgmt:'bank',admin:'key',principal:'school',teacher:'teach',student:'bag',parent:'family'},RD={owner:'Runs the whole app',mgmt:'Trust and directors',admin:'Office and settings',principal:'Leads the school',teacher:'Homework, marks, attendance',student:'Homework, timetable, friends',parent:'Follow your child'};
-function rolesScr(){var b=function(r){return'<button class="role" onclick="RS=\''+r+'\';am=\'in\';R();scrollTo(0,0)"><span class="ri">'+ic(ROI[r])+'</span>'+tx(RL[r])+'<small>'+tx(RD[r])+'</small></button>'};return'<h2>'+ic('users')+'Who are you?</h2><div class="roles">'+['mgmt','admin','principal','teacher','student','parent'].map(b).join('')+'</div>'}
+function rolesScr(){var b=function(r){return'<button class="role r-'+r+'" onclick="sfx&&sfx(\'tap\');RS=\''+r+'\';am=\'in\';R();scrollTo(0,0)"><i class="rgo">›</i><span class="ri">'+ic(ROI[r])+'</span><b>'+tx(RL[r])+'</b><small>'+tx(RD[r])+'</small></button>'};return'<h2 class="rhd">'+ic('users')+'Who are you?</h2><p class="rsub">'+tx('Choose your role to sign in')+'</p><div class="roles">'+['mgmt','admin','principal','teacher','student','parent'].map(b).join('')+'</div>'}
+Object.assign(H,{'Choose your role to sign in':'लॉगिन के लिए अपनी भूमिका चुनें'});
 function idb(m,k,v){return new Promise(function(ok,no){var r=indexedDB.open('avg',1);r.onupgradeneeded=function(){r.result.createObjectStore('f')};r.onerror=function(){no()};r.onsuccess=function(){try{var s=r.result.transaction('f',m=='get'?'readonly':'readwrite').objectStore('f'),q=m=='get'?s.get(k):m=='put'?s.put(v,k):s.delete(k);q.onsuccess=function(){ok(q.result)};q.onerror=function(){no()}}catch(e){no()}}})}
 function loadV(){idb('get','video').then(function(b){if(b){VU=URL.createObjectURL(b);rr()}}).catch(function(){})}
 function pickV(el){var f=el.files[0];el.value='';if(!f)return;if(f.type&&f.type.indexOf('video')!=0){alert('Please choose a video file.');return}var n=document.getElementById('vhn');if(n)n.textContent='Saving…';
