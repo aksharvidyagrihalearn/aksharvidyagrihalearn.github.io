@@ -607,6 +607,58 @@ i.nw{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.3px;backgr
 .wnC{position:relative;background:linear-gradient(135deg,rgba(124,58,237,.10),rgba(201,162,74,.14));border:1.5px solid rgba(124,58,237,.3)}
 .wnC>b{font-size:16px}.wnL{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}.wnL span{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:5px 12px;font-size:14px;font-weight:600}
 .wnX{position:absolute;top:10px;right:10px;border:0;background:transparent;color:var(--mut);cursor:pointer;padding:4px}
+
+/* ===== v18: chat ===== */
+.chHd{display:flex;align-items:center;gap:12px;padding:14px 16px;margin-bottom:12px;border-radius:24px;color:#fff;background:linear-gradient(135deg,#0f2a5c,#2563d9 60%,#0891b2);box-shadow:0 16px 34px -14px rgba(15,42,92,.65);position:relative;overflow:hidden}
+.chHd:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 92% -20%,rgba(255,255,255,.3),transparent 46%)}
+.chHd .aiBot{border:1px solid rgba(255,255,255,.32)}
+.chG{margin-left:auto;position:relative;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;cursor:pointer}
+.chG .ic{stroke:#fff;width:20px;height:20px}
+.chNew{margin-bottom:12px}
+.cl2 .li{cursor:pointer;padding:11px 2px;align-items:center}
+.cl2 .li .t{min-width:0;flex:1}
+.cl2 .li b.nt{font-size:15.5px}
+.cl2 .li .pv{font-size:13.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;display:flex;align-items:center;gap:4px}
+.cl2 .li .pv b{color:var(--mut);font-weight:700}
+.cl2 .li.unr .pv{color:var(--ink);font-weight:600}
+.cl2 .rt{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:0 0 auto}
+.cl2 .rt .tm{font-size:11.5px;color:var(--mut);white-space:nowrap}
+.cl2 .cb{width:10px;height:10px;border-radius:50%;background:var(--nv);display:block}
+.av2.bg{width:38px;height:38px;font-size:14px}
+.thd2{position:sticky;top:62px;z-index:12;display:flex;align-items:center;gap:10px;padding:8px 10px;margin:0 -4px 8px;border-radius:18px;background:var(--card);border:1px solid var(--bd);box-shadow:var(--sh)}
+.thd2 .av2{width:40px;height:40px;font-size:15px}
+.thn{flex:1;min-width:0}.thn b{display:block;font-size:16px;line-height:1.2}
+.thn small{display:block;color:var(--mut);font-size:12px}
+.thb{width:36px;height:36px;border-radius:50%;border:0;background:var(--lt);color:var(--nv);display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
+.msgs{display:flex;flex-direction:column;gap:6px;padding:10px 2px 96px}
+.bub{position:relative;box-shadow:0 1px 3px rgba(15,42,92,.08)}
+.bub:not(.me){background:var(--card)}
+.bub.me{background:linear-gradient(135deg,#1e46a0,#0f2a5c);border-color:transparent}
+.bub small{display:flex;align-items:center;justify-content:flex-end;gap:3px;font-size:10.5px;opacity:.75;margin-top:3px}
+.tk{display:inline-flex;align-items:center;font-style:normal}
+.tk .ic{width:15px;height:15px;stroke-width:2.6}
+.tk.sn .ic{stroke:#38bdf8}
+.bub:not(.me) .tk .ic{stroke:var(--mut)}
+.tk.er{color:#fca5a5;font-weight:900}
+.tk.sm .ic{width:14px;height:14px;stroke:var(--mut)}
+.chE{text-align:center;padding:36px 16px;color:var(--mut)}
+.chE .ic{width:48px;height:48px;stroke:var(--nv);opacity:.5}
+.chE b{display:block;font-size:18px;color:var(--ink);margin:8px 0 4px}
+.chE small{font-size:13px;line-height:1.5;display:block;max-width:280px;margin:0 auto}
+.cmp{border-top:0;background:transparent;padding:0 10px calc(10px + env(safe-area-inset-bottom,0px));gap:8px}
+.cmp textarea{background:var(--card);border:1.5px solid var(--bd);box-shadow:0 10px 26px -12px rgba(15,42,92,.5)}
+.snd{width:48px;height:48px;border-radius:50%;border:0;flex:0 0 auto;display:grid;place-items:center;cursor:pointer;background:linear-gradient(135deg,#2563d9,#0f2a5c);box-shadow:0 10px 22px -8px rgba(37,99,217,.9)}
+.snd .ic{stroke:#fff;width:21px;height:21px}
+.snd:active{transform:scale(.93)}
+.chsw{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;margin-bottom:10px;border-radius:16px;border:1.5px solid var(--bd);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.chsw b{display:block;font-size:15px}
+.chsw small{display:block;color:var(--mut);font-size:12.5px;line-height:1.4;margin-top:2px}
+.chsw span{flex:1;min-width:0}
+.chsw i{flex:0 0 auto;width:46px;height:27px;border-radius:20px;background:var(--bd);position:relative;transition:background .2s}
+.chsw i:after{content:'';position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.chsw.on{border-color:rgba(31,143,95,.45)}
+.chsw.on i{background:var(--ok)}
+.chsw.on i:after{transform:translateX(19px)}
 </style></head><body><div id="app"></div><div id="intro" aria-hidden="true"><div class="ib"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div><div class="ipt" id="ipt"></div>
 <div class="icx"><div class="iem" id="iem"><i class="irp"></i><i class="irp r2"></i><i class="irp r3"></i><i class="ihalo"></i><div class="isw"><i></i><b></b></div>
 <svg viewBox="0 0 200 200"><defs><linearGradient id="igg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset=".45" stop-color="#f2c75c"/><stop offset="1" stop-color="#a87a22"/></linearGradient></defs>
@@ -700,7 +752,7 @@ function vSt(){var k=kSel();if(!k)return none();var l=S.users.filter(function(u)
 function stu(u){var hw=S.hw.filter(function(h){return h.key==u.cls}),d=hw.filter(function(h){return h.dn&&h.dn[u.id]}).length,pl=S.plan.filter(function(x){return x.key==u.id}),pd=pl.filter(function(x){return x.done}).length,mk=S.marks.filter(function(m){return m.uid==u.id});
 return'<div class="item" style="display:block"><b>'+esc(u.name)+'</b> <span class="mut">Roll '+esc(u.roll||'-')+'</span><div class="bar"><i style="width:'+(hw.length?Math.round(d/hw.length*100):0)+'%"></i></div><div class="mut">Homework '+d+'/'+hw.length+' · Plan '+pd+'/'+pl.length+'</div><div class="mut">'+(u.hb||[]).map(function(h){return esc(h.n)+' '+h.d.reduce(function(a,b){return a+b},0)+'/7'}).join(', ')+'</div><div class="mut">'+mk.map(function(m){return esc(m.sub)+' '+m.sc+'/'+m.max}).join(', ')+'</div>'+(u.bd&&u.bd==bdT()?'<span class="tag imp">🎂 '+tx('Birthday today')+'</span> ':'')+'<button class="btn g sm" style="margin-top:8px" onclick="rstPin('+u.id+')">'+ic('lock','s')+tx('Reset PIN')+'</button> <button class="btn g sm" style="margin-top:8px" onclick="stuDel('+u.id+')">'+ic('trash','s')+tx('Remove')+'</button></div>'}
 function vI(){var f=S.info;function r(k,l){return'<div class="mut">'+l+'</div><div class="row"><input id="n'+k+'" placeholder="Full name" value="'+esc(f[k+'n']||'')+'"><input id="p'+k+'" type="tel" placeholder="Phone number" value="'+esc(f[k+'p']||'')+'"></div>'}
-return'<div class="card"><h2>School</h2>'+r('pr','Principal')+r('di','Director')+r('md','MD')+'<div class="mut">App created by</div><input id="cb" placeholder="Full name" value="'+esc(f.cb||'')+'"><div class="mut">Creator email (for contact)</div><input id="ce" type="email" placeholder="Email" value="'+esc(f.ce||'')+'"><button class="btn" onclick="svI()">Save</button></div>'+logoCard()+'<div class="card"><h2>School photos</h2><p class="mut">Add school photos and the intro video on the About page.</p><button class="btn g" onclick="tab=\'o\';R();scrollTo(0,0)">Open About page</button></div><div class="card"><h2>New accounts</h2><p class="mut">'+(S.appr?'Approval is ON. Management and Admin need the owner, Principals need an Admin, Teachers need a Principal and Students need their class teacher. Parents never need approval.':'Approval is OFF. Anyone can create an account and start.')+'</p>'+'<button class="btn g" onclick="cset(\'cfg/noap\','+(S.appr?'1':'null')+')">'+(S.appr?'Turn approval off':'Turn approval on')+'</button>'+'</div><div class="card"><h2>Admins</h2><p class="mut">Up to 3 Management and 3 Admin accounts. Remove someone from the Staff tab to free a place.</p></div>'+(U.own?'<div class="card"><h2>'+ic('chat')+'Chat</h2><p class="mut">'+tx(S.noch?'Chat is OFF for everyone.':S.nosc?'Chat is ON for staff and parents. Students cannot chat.':'Chat is ON for everyone.')+'</p><div class="row"><button class="btn g" onclick="cset(\'cfg/noch\','+(S.noch?'null':'1')+')">'+tx(S.noch?'Turn chat on':'Turn chat off')+'</button>'+(S.noch?'':'<button class="btn g" onclick="cset(\'cfg/nosc\','+(S.nosc?'null':'1')+')">'+tx(S.nosc?'Allow students to chat':'Stop student chat')+'</button>')+'</div></div><div class="card"><h2>'+ic('shield')+'Security</h2><p class="mut">'+tx('PINs are now saved in a locked (hashed) form. Old accounts are locked automatically when they log in. Press the button to lock all old PINs now.')+'</p><button class="btn" onclick="secAll()">'+ic('lock','s')+tx('Lock all old PINs')+'</button></div>':'')+sty0()}
+return'<div class="card"><h2>School</h2>'+r('pr','Principal')+r('di','Director')+r('md','MD')+'<div class="mut">App created by</div><input id="cb" placeholder="Full name" value="'+esc(f.cb||'')+'"><div class="mut">Creator email (for contact)</div><input id="ce" type="email" placeholder="Email" value="'+esc(f.ce||'')+'"><button class="btn" onclick="svI()">Save</button></div>'+logoCard()+'<div class="card"><h2>School photos</h2><p class="mut">Add school photos and the intro video on the About page.</p><button class="btn g" onclick="tab=\'o\';R();scrollTo(0,0)">Open About page</button></div><div class="card"><h2>New accounts</h2><p class="mut">'+(S.appr?'Approval is ON. Management and Admin need the owner, Principals need an Admin, Teachers need a Principal and Students need their class teacher. Parents never need approval.':'Approval is OFF. Anyone can create an account and start.')+'</p>'+'<button class="btn g" onclick="cset(\'cfg/noap\','+(S.appr?'1':'null')+')">'+(S.appr?'Turn approval off':'Turn approval on')+'</button>'+'</div><div class="card"><h2>Admins</h2><p class="mut">Up to 3 Management and 3 Admin accounts. Remove someone from the Staff tab to free a place.</p></div>'+(chAdm()?'<div class="card"><h2>'+ic('chat')+tx('Chat')+'</h2><p class="mut">'+tx(S.noch?'Chat is OFF for everyone.':S.nosc?'Chat is ON for staff and parents. Students cannot chat.':ssOff()?'Chat is ON. Students can message teachers only.':'Chat is ON for everyone.')+'</p><button class="btn full" onclick="chSet()">'+ic('gear','s')+tx('Chat settings')+'</button></div>':'')+(U.own?'<div class="card"><h2>'+ic('shield')+'Security</h2><p class="mut">'+tx('PINs are now saved in a locked (hashed) form. Old accounts are locked automatically when they log in. Press the button to lock all old PINs now.')+'</p><button class="btn" onclick="secAll()">'+ic('lock','s')+tx('Lock all old PINs')+'</button></div>':'')+sty0()}
 function svI(){var o=Object.assign({},S.info);['pr','di','md'].forEach(function(k){o[k+'n']=V('n'+k);o[k+'p']=V('p'+k)});o.cb=V('cb');o.ce=V('ce');cset('cfg/info',o);alert(tx('Saved'))}
 function about(){var f=S.info,r=[['Principal','pr'],['Director','di'],['MD','md']].filter(function(x){return f[x[1]+'n']}).map(function(x){return'<div class="item"><div class="t"><b>'+esc(f[x[1]+'n'])+'</b><div class="mut">'+x[0]+'</div></div>'+(f[x[1]+'p']?'<a class="btn g sm" href="tel:'+esc(f[x[1]+'p'])+'" style="text-decoration:none">'+esc(f[x[1]+'p'])+'</a>':'')+'</div>'}).join('');return r||f.cb||f.ce?'<div class="card"><h2>School</h2>'+r+(f.cb?'<div class="mut" style="margin-top:8px">App created by '+esc(f.cb)+'</div>':'')+(f.ce?'<a class="btn g sm" style="text-decoration:none;margin-top:6px;display:inline-block" href="mailto:'+esc(f.ce)+'">Contact creator: '+esc(f.ce)+'</a>':'')+'</div>':''}
 function schoolCard(){var hi=LS.lang=='hi',a=function(h,t){return'<a class="btn g sm" style="text-decoration:none;margin:4px 6px 0 0;display:inline-block" href="'+h+'">'+t+'</a>'};return'<div class="card"><h2>About school</h2><p>'+(hi?'अक्षर विद्या गृह दरधा, गोह, औरंगाबाद, बिहार में स्थित सह-शिक्षा वाला CBSE से संबद्ध विद्यालय है। इसकी स्थापना 2011 में हुई और इसका संचालन अक्षर फाउंडेशन ट्रस्ट करता है।':'Akshar Vidya Griha is a co-educational CBSE-affiliated school in Dardha, Goh, Aurangabad, Bihar, established in 2011 and managed by Akshar Foundation Trust.')+'</p><h3>Address</h3><p class="mut">Vill + PO - Dardha, PS - Goh, Dist. - Aurangabad, Bihar - 824203</p><h3>Board &amp; level</h3><p class="mut">CBSE (New Delhi), up to Senior Secondary (10+2)</p><h3>Contact</h3>'+a('tel:+917260891176','+91 72608 91176')+a('tel:+919162627452','+91 91626 27452')+a('mailto:aksharvidyagriha3@gmail.com','aksharvidyagriha3@gmail.com')+'</div>'}
@@ -1682,4 +1734,84 @@ try{LES=new EventSource(DB+'/lu.json');LESF=1;var h=function(ev){var d=ev&&ev.da
 LES.addEventListener('put',h);LES.addEventListener('patch',h);LES.addEventListener('cancel',function(){luClose();LESX=Date.now()+60000});
 LES.onerror=function(){if(LES&&LES.readyState==2){luClose();LESX=Date.now()+20000}}}catch(e){LES=null;LESX=Date.now()+60000}}
 setInterval(liveLu,3000);document.addEventListener('visibilitychange',function(){if(!document.hidden&&U){BSY=0;pull()}liveLu()});window.addEventListener('online',function(){LESX=0;liveLu()});
+
+/* ---------- v18: chat for students, chat on/off for admin & principal, new chat look, seen ticks ---------- */
+Object.assign(IC,{tick:'M2 13l4 4L14 7M10 17l4-4',tick1:'M5 13l4 4L19 7',gear:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 9 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 9a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z'});
+/* who may change the chat rules */
+function chAdm(){return!!(U&&(U.own||U.lv=='mgmt'||U.role=='admin'||U.role=='principal'))}
+function ssOff(){return!!((D.cfg||{}).noss)}
+/* students may chat unless the school turned it off */
+chOff=function(){return!U||S.noch||U.role=='student'&&S.nosc};
+var pkList0=pkList;
+pkList=function(c){var l=pkList0(c);if(U&&U.role=='student'&&ssOff())l=l.filter(function(u){return u.role!='student'});return l};
+function chSet(){if(!chAdm())return;var noss=ssOff();
+var row=function(on,t,d,js){return'<button class="chsw'+(on?' on':'')+'" onclick="'+js+'"><span><b>'+tx(t)+'</b><small>'+tx(d)+'</small></span><i></i></button>'};
+sheet('<div class="grab"></div><h2 style="margin:0 0 4px">'+ic('chat')+tx('Chat settings')+'</h2><p class="mut" style="margin:0 0 14px">'+tx('Only the owner, management, admin and principal can change this.')+'</p>'+
+row(!S.noch,'Chat is on','Everyone with an account can send messages.','chTog(\'noch\','+(S.noch?'1':'0')+')')+
+(S.noch?'':row(!S.nosc,'Students can chat','Students can message their teachers.','chTog(\'nosc\','+(S.nosc?'1':'0')+')'))+
+(S.noch||S.nosc?'':row(!noss,'Students can chat with each other','Turn this off to let students message only teachers and staff.','chTog(\'noss\','+(noss?'1':'0')+')'))+
+'<button class="btn g full" style="margin-top:14px" onclick="closeOv()">'+tx('Done')+'</button>')}
+function chTog(k,wasOff){cset('cfg/'+k,wasOff?null:1);toast(tx('Saved'));setTimeout(chSet,80)}
+/* ---------- seen ticks ---------- */
+var RDS={};
+function rdFix(){if(U&&D.rdu!=U.id){D.rd={};RDS={};D.rdu=U.id}if(!D.rd)D.rd={}}
+function rdMark(){if(!DB||!CH||!U)return;rdFix();var m=(D.msg||{})[CH]||{},last=0;
+Object.keys(m).forEach(function(k){var x=m[k];if(x&&String(x.by)!=String(U.id)&&(x.at||0)>last)last=x.at});
+if(!last||(RDS[CH]||0)>=last)return;RDS[CH]=last;var now=Date.now(),o={},st=now.toString(36);o['rd/'+CH+'/'+U.id]=now;
+thMem(CH).forEach(function(x){if(String(x)!=String(U.id))o['ib/'+x]=st});patch(o).catch(function(){})}
+function seenTick(at){rdFix();var r=(D.rd||{})[CH]||{},mem=thMem(CH).filter(function(x){return String(x)!=String(U.id)});
+if(!mem.length)return'<i class="tk">'+ic('tick1','s')+'</i>';var all=1,any=0;
+mem.forEach(function(x){var v=+r[x]||0;if(v>=at)any=1;else all=0});
+return all?'<i class="tk sn">'+ic('tick','s')+'</i>':any?'<i class="tk">'+ic('tick','s')+'</i>':'<i class="tk">'+ic('tick1','s')+'</i>'}
+var msgPull1=msgPull;
+msgPull=function(tid){var b=JSON.stringify(((D.rd||{})[tid])||{});return msgPull1(tid).then(function(c){if(tid!=CH||!DB)return c;
+return G(DB+'/rd/'+tid+'.json').then(function(x){rdFix();D.rd[tid]=x||{};return c||(JSON.stringify(x||{})!=b?1:0)},function(){return c})})};
+var chatRefresh1=chatRefresh;
+chatRefresh=function(f){chatRefresh1(f);rdMark()};
+var openTh1=openTh;
+openTh=function(tid){openTh1(tid);setTimeout(rdMark,400)};
+/* ---------- colours for avatars ---------- */
+var AVC=['#2563d9','#7c3aed','#0891b2','#16a34a','#d97706','#e11d48','#0d9488','#9333ea','#c026d3','#ea580c'];
+function avCol(n){var s=String(n||'?'),h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%9973;return AVC[h%AVC.length]}
+function avTag(n,g,big){var c=g?'':avCol(n);return'<span class="av2'+(g?' g':'')+(big?' bg':'')+'"'+(c?' style="background:'+c+';color:#fff"':'')+'>'+(g?ic('users','s'):esc(ini(n)))+'</span>'}
+/* ---------- chat list ---------- */
+var CQ='';
+function cqF(v){CQ=String(v||'').toLowerCase();var l=document.querySelectorAll('#cll .li');for(var i=0;i<l.length;i++){var n=l[i].getAttribute('data-n')||'';l[i].style.display=!CQ||n.indexOf(CQ)>=0?'':'none'}}
+vQ=function(){if(chOff())return'<div class="card">'+empty('chat',U&&U.role=='student'&&S.nosc&&!S.noch?'Student chat is turned off by the school.':'Chat is turned off by the school.')+(chAdm()?'<button class="btn full" style="margin-top:12px" onclick="chSet()">'+ic('gear','s')+tx('Chat settings')+'</button>':'')+'</div>';
+utFix();rdFix();if(CH)return vTh();if(CPM)return vPick();var l=myTh(),r=LS.rd||{};
+var h='<div class="chHd"><div class="aiBot" style="background:rgba(255,255,255,.18)">'+ic('chat')+'</div><div class="aiHt"><b>'+tx('Chat')+'</b><small>'+(l.length?l.length+' '+tx('conversations'):tx('Private and locked'))+'</small></div>'+(chAdm()?'<button class="chG" aria-label="'+tx('Chat settings')+'" onclick="chSet()">'+ic('gear','s')+'</button>':'')+'</div>';
+h+='<div class="row chNew"><button class="btn" onclick="CPM=\'new\';CPS={};R(1)">'+ic('plus','s')+tx('New chat')+'</button>'+(U.role!='parent'?'<button class="btn y" onclick="CPM=\'grp\';CPS={};R(1)">'+ic('users','s')+tx('New group')+'</button>':'')+'</div>';
+if(l.length>6)h+='<div class="card" style="padding:8px 12px"><div class="inp">'+ic('search','s')+'<input placeholder="'+tx('Search chats')+'" value="'+esc(CQ)+'" oninput="cqF(this.value)" autocomplete="off"></div></div>';
+h+='<div class="card cl2" id="cll">'+(l.length?l.map(function(t){var n=t.li!=U.id&&(t.la||0)>(r[t.id]||0),g=t.ty=='g',mine=String(t.li)==String(U.id);
+return'<div class="li'+(n?' unr':'')+'" data-n="'+esc(String(t.n||'').toLowerCase())+'" onclick="openTh(\''+t.id+'\')">'+avTag(t.n,g)+
+'<div class="t"><b class="nt">'+esc(t.n||tx('Chat'))+'</b><div class="pv nt">'+(mine?'<i class="tk sm">'+ic('tick','s')+'</i>':g&&t.lb?'<b>'+esc(String(t.lb).split(' ')[0])+':</b> ':'')+esc(t.lm||'')+'</div></div>'+
+'<div class="rt"><span class="tm">'+(t.la?ago(t.la):'')+'</span>'+(n?'<i class="cb"></i>':'')+'</div></div>'}).join(''):empty('chat','No chats yet. Tap New chat to start.'))+'</div>';
+return h};
+/* ---------- one conversation ---------- */
+msgsHtml=function(){var m=(D.msg||{})[CH]||{},ks=Object.keys(m).sort(),g=((D.ut||{})[CH]||{}).ty=='g',ld='',h='';
+if(!ks.length)return DB&&!MLA[CH]?'<div class="sk" style="height:38px;width:60%"></div><div class="sk" style="height:38px;width:50%;align-self:flex-end"></div>':'<div class="chE">'+ic('chat')+'<b>'+tx('Say hello!')+'</b><small>'+tx('Messages here are locked. Only you and the other person can read them.')+'</small></div>';
+ks.forEach(function(k){var x=m[k],d=new Date(x.at),me=String(x.by)==String(U.id);
+if(d.toDateString()!=ld){ld=d.toDateString();h+='<div class="dsep">'+esc(dLbl(d))+'</div>'}
+h+='<div class="bub nt'+(me?' me':'')+'">'+(g&&!me?'<span class="who" style="color:'+avCol(x.bn)+'">'+esc(x.bn||'')+'</span>':'')+esc(x.t)+'<small>'+(x.f?'<i class="tk er">!</i>':'')+hm(d)+(me&&!x.f?seenTick(x.at):'')+'</small></div>'});
+return h};
+vTh=function(){var t=D.ut[CH]||{},g=t.ty=='g',th=D.th[CH],gone=g&&th&&th.m&&!th.m[U.id],o=!g?byId(String(CH).replace('d','').split('_').filter(function(x){return x!=String(U.id)})[0]):null;
+var sub=g?(th&&th.m?Object.keys(th.m).length+' '+tx('members'):tx('Group')):(o?tx(RL[o.role])+(o.role=='student'&&o.cls?' · '+kl(o.cls):''):'');
+return'<div class="thd2"><button class="thb" aria-label="Back" onclick="CH=\'\';R();scrollTo(0,0)">'+ic('back','s')+'</button>'+avTag(t.n,g)+
+'<div class="thn"><b class="nt">'+esc(t.n||'')+'</b>'+(sub?'<small class="nt">'+esc(sub)+'</small>':'')+'</div>'+
+(g?'<button class="thb" aria-label="Group members" onclick="grpInfo()">'+ic('info','s')+'</button>':'')+'</div>'+
+'<div id="msgs" class="msgs">'+msgsHtml()+'</div>'+
+(gone?'<p class="mut" style="text-align:center">'+tx('You are no longer in this group.')+'</p>':
+'<div class="cmp"><textarea id="mtx" rows="1" maxlength="600" placeholder="'+tx('Type a message')+'" oninput="this.style.height=\'auto\';this.style.height=Math.min(120,this.scrollHeight)+\'px\'"></textarea><button class="snd" aria-label="Send" onclick="sendMsg()">'+ic('send')+'</button></div>')};
+/* ---------- Latest update + AI card: on top the first two times, then lower down ---------- */
+var HVC=0;
+function hvTop(){if(!HVC){HVC=1;LS.hvc=(LS.hvc||0)+1;save()}return(LS.hvc||1)<=2}
+banner=function(){var b=banner1(),t=tabs();if(U&&t.length&&tab==t[0][0]&&hvTop())b=wnCard()+b+aiHome();return b};
+var view18=view;
+view=function(){var h=view18(),t=tabs();if(U&&t.length&&tab==t[0][0]&&!hvTop())h=h+wnCard()+aiHome();return h};
+Object.assign(H,{'Chat settings':'चैट सेटिंग','Only the owner, management, admin and principal can change this.':'इसे सिर्फ़ ओनर, मैनेजमेंट, एडमिन और प्रिंसिपल बदल सकते हैं।',
+'Chat is on':'चैट चालू है','Everyone with an account can send messages.':'जिनका खाता है, सब मैसेज भेज सकते हैं।',
+'Students can chat':'छात्र चैट कर सकते हैं','Students can message their teachers.':'छात्र अपने शिक्षकों को मैसेज कर सकते हैं।',
+'Students can chat with each other':'छात्र आपस में चैट कर सकते हैं','Turn this off to let students message only teachers and staff.':'इसे बंद करने पर छात्र सिर्फ़ शिक्षकों और स्टाफ़ को मैसेज कर पाएँगे।',
+'Done':'हो गया','Student chat is turned off by the school.':'छात्रों की चैट विद्यालय ने बंद कर रखी है।','conversations':'बातचीत','Private and locked':'निजी और लॉक','Search chats':'चैट खोजें',
+'No chats yet. Tap New chat to start.':'अभी कोई चैट नहीं। शुरू करने के लिए "नई चैट" दबाएँ।','Messages here are locked. Only you and the other person can read them.':'यहाँ के मैसेज लॉक हैं। सिर्फ़ आप और सामने वाला ही पढ़ सकते हैं।','Group':'ग्रुप'});
 </script></body></html>
