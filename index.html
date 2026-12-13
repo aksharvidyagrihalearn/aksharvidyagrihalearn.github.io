@@ -549,6 +549,64 @@ nav button.on{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,2
 .item.nti .nmeta{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--mut);margin-top:8px}
 .item.nti .nmeta .ic{width:14px;height:14px}
 
+
+/* ===== v17: AI helper + latest update ===== */
+.aiHd{display:flex;align-items:center;gap:12px;padding:14px 16px;margin-bottom:14px;border-radius:24px;color:#fff;background:linear-gradient(135deg,#2e1065,#6d28d9 50%,#c026d3);box-shadow:0 16px 34px -14px rgba(124,58,237,.7);position:relative;overflow:hidden}
+.aiHd:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 90% -20%,rgba(255,255,255,.35),transparent 45%),radial-gradient(circle at 0 120%,rgba(56,189,248,.35),transparent 45%)}
+.aiHt{position:relative;min-width:0}.aiHt b{display:block;font-size:18px;letter-spacing:.2px}.aiHt small{display:flex;align-items:center;gap:6px;opacity:.9;font-size:12.5px}
+.aiOn{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.3);animation:aiPulse 2s infinite}
+@keyframes aiPulse{50%{box-shadow:0 0 0 6px rgba(74,222,128,0)}}
+.aiOrb,.aiBot{flex:none;position:relative;width:50px;height:50px;border-radius:18px;display:grid;place-items:center;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px)}
+.aiOrb .ic,.aiBot .ic{width:28px;height:28px;stroke:#fff}
+.aiQ{margin-left:auto;position:relative;font-style:normal;font-size:12px;font-weight:800;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);padding:5px 10px;border-radius:20px;white-space:nowrap}
+.aiKn{padding:0;overflow:hidden}.aiKn summary{display:flex;align-items:center;gap:8px;padding:14px 16px;cursor:pointer;list-style:none}.aiKn summary::-webkit-details-marker{display:none}
+.aiKn summary .nw{margin-left:auto}.aiKn[open] summary{border-bottom:1px solid var(--bd)}.aiKn>p,.aiKn>textarea,.aiKn>.btn{margin:12px 16px}.aiKn>textarea{width:calc(100% - 32px);display:block}.aiKn>.btn{width:calc(100% - 32px);margin-bottom:16px}
+.aiC{padding:4px 2px 8px}
+.aiL{display:flex;flex-direction:column;gap:12px}
+.aiE{text-align:center;padding:18px 6px 4px}.aiE>b{font-size:21px;display:block}.aiE>p{max-width:320px;margin:6px auto 0;font-size:14px;line-height:1.5}
+.aiBig{position:relative;width:84px;height:84px;margin:0 auto 12px;border-radius:28px;display:grid;place-items:center;background:linear-gradient(135deg,#7c3aed,#c026d3);box-shadow:0 18px 36px -12px rgba(124,58,237,.75);animation:aiFloat 3s ease-in-out infinite}
+.aiBig .ic{width:44px;height:44px;stroke:#fff}.aiBig span{position:absolute;inset:-8px;border-radius:34px;border:2px solid rgba(124,58,237,.35);animation:aiRing 2.4s infinite}
+@keyframes aiFloat{50%{transform:translateY(-6px)}}@keyframes aiRing{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.25);opacity:0}}
+.aiSg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px;text-align:left}
+.aiSg .chip{display:flex;flex-direction:column;align-items:flex-start;gap:6px;white-space:normal;border-radius:18px;padding:12px;font-size:13px;line-height:1.35;font-weight:600;background:var(--card);border:1.5px solid var(--bd);box-shadow:var(--sh);transition:transform .15s}
+.aiSg .chip:active{transform:scale(.97)}.aiSg em{font-style:normal;font-size:22px;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#ede9fe,#fae8ff)}
+.aiR{display:flex;align-items:flex-end;gap:8px}.aiR.me{justify-content:flex-end}
+.aiAv{flex:none;width:30px;height:30px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#7c3aed,#c026d3)}.aiAv .ic{width:17px;height:17px;stroke:#fff}
+.aiB{max-width:84%;padding:11px 14px;border-radius:20px;line-height:1.6;font-size:15px;word-wrap:break-word;animation:aiIn .28s ease}
+.aiB.me{background:linear-gradient(135deg,#7c3aed,#a21caf);color:#fff;border-bottom-right-radius:6px;box-shadow:0 8px 18px -10px rgba(124,58,237,.8)}
+.aiB.bt{background:var(--card);color:var(--ink);border:1px solid var(--bd);border-bottom-left-radius:6px;box-shadow:var(--sh)}
+.aiB.err{align-self:center;max-width:94%;background:#fff1f2;color:#9f1239;border:1px solid #fecdd3;font-size:14px;display:flex;gap:8px;align-items:flex-start}
+.aiB code{background:rgba(124,58,237,.12);padding:0 5px;border-radius:6px}
+.aiB b{color:#6d28d9}.aiB.me b{color:#fff}
+.aiH{display:block;margin-top:6px}.aiLi{display:inline-block;padding-left:4px}
+.aiPh{display:inline-flex;align-items:center;gap:4px;font-size:12px;opacity:.9;margin-right:6px;background:rgba(255,255,255,.18);padding:1px 8px;border-radius:10px}.aiPh .ic{stroke:#fff}
+.aiAc{display:flex;gap:6px;margin-top:10px;padding-top:8px;border-top:1px dashed var(--bd)}
+.aiAc button{display:inline-flex;align-items:center;gap:4px;border:0;background:var(--lt);color:var(--nv);font:inherit;font-size:12px;font-weight:700;border-radius:14px;padding:4px 11px;cursor:pointer}
+.aiT{display:flex;align-items:center;gap:5px}.aiT i{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#c026d3);animation:aiDot 1s infinite}.aiT i:nth-child(2){animation-delay:.15s}.aiT i:nth-child(3){animation-delay:.3s}.aiT span{margin-left:6px;font-size:13px;color:var(--mut)}
+@keyframes aiDot{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+@keyframes aiIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.aiIn{position:sticky;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:5;margin-top:10px;padding:8px;border-radius:28px;background:var(--card);border:1.5px solid rgba(124,58,237,.35);box-shadow:0 14px 34px -12px rgba(46,16,101,.45)}
+.aiBar{display:flex;gap:6px;align-items:flex-end}
+.aiBar textarea{flex:1;min-width:0;border:0;background:transparent;resize:none;min-height:42px;max-height:140px;padding:10px 4px;margin:0;font:inherit;font-size:15px;color:var(--ink);outline:none;box-shadow:none}
+.aiIb{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:0;background:var(--lt);color:var(--nv);cursor:pointer;position:relative;overflow:hidden}
+.aiIb input{position:absolute;inset:0;opacity:0;cursor:pointer}.aiIb .ic{width:20px;height:20px}
+.aiSend{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:0;cursor:pointer;background:linear-gradient(135deg,#7c3aed,#c026d3);box-shadow:0 8px 18px -6px rgba(124,58,237,.8)}
+.aiSend .ic{stroke:#fff;width:21px;height:21px}.aiSend:disabled{opacity:.5}.aiSend:active{transform:scale(.92)}
+#aimic.rec{background:#e11d48;animation:aiPulse2 1s infinite}#aimic.rec .ic{stroke:#fff}@keyframes aiPulse2{50%{box-shadow:0 0 0 8px rgba(225,29,72,.2)}}
+.aiPv{display:flex;align-items:center;gap:10px;padding:4px 6px 8px;font-size:13px;font-weight:600;color:var(--mut)}.aiPv img{width:52px;height:52px;object-fit:cover;border-radius:14px;border:1px solid var(--bd)}
+.aiPv button{margin-left:auto;border:0;background:var(--lt);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.aiNote{text-align:center;font-size:11.5px;color:var(--mut);margin:10px 6px 4px}.aiNote a{color:#7c3aed;font-weight:700}
+.aiHm{display:flex;align-items:center;gap:12px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#4c1d95,#7c3aed 60%,#c026d3);border:0}
+.aiHm b{display:block;font-size:16px}.aiHm small{opacity:.88;font-size:13px}.aiHm>.ic{margin-left:auto;stroke:#fff;flex:none}
+i.nw{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.3px;background:var(--gold);color:#101a33;border-radius:8px;padding:1px 6px;vertical-align:middle;text-transform:uppercase}
+.lup{display:flex;flex-direction:column;gap:10px}
+.lupI{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:12px;border-radius:18px;border:1.5px solid var(--bd);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.lupI b{display:block;font-size:15px}.lupI small{display:block;color:var(--mut);font-size:13px;line-height:1.4;margin-top:2px}
+.lupIc{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#7c3aed,#c026d3)}.lupIc .ic{stroke:#fff}
+.lupI:nth-child(2) .lupIc{background:linear-gradient(135deg,#e11d48,#f59e0b)}
+.wnC{position:relative;background:linear-gradient(135deg,rgba(124,58,237,.10),rgba(201,162,74,.14));border:1.5px solid rgba(124,58,237,.3)}
+.wnC>b{font-size:16px}.wnL{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}.wnL span{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:5px 12px;font-size:14px;font-weight:600}
+.wnX{position:absolute;top:10px;right:10px;border:0;background:transparent;color:var(--mut);cursor:pointer;padding:4px}
 </style></head><body><div id="app"></div><div id="intro" aria-hidden="true"><div class="ib"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div><div class="ipt" id="ipt"></div>
 <div class="icx"><div class="iem" id="iem"><i class="irp"></i><i class="irp r2"></i><i class="irp r3"></i><i class="ihalo"></i><div class="isw"><i></i><b></b></div>
 <svg viewBox="0 0 200 200"><defs><linearGradient id="igg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset=".45" stop-color="#f2c75c"/><stop offset="1" stop-color="#a87a22"/></linearGradient></defs>
@@ -1019,7 +1077,7 @@ function dsc(a,b){return b.id-a.id}
 function okUrl(u){return/^https?:\/\//i.test(u||'')?u:'#'}
 /* ---------- coming soon ---------- */
 var SOON=[['Push notifications','bell'],['Event photo gallery','img']];
-function more(){var tl=tabs().slice(4).concat([['o','About school']]);sheet('<div class="grab"></div><h2 style="margin:0 0 14px">'+tx('More')+'</h2><div class="grid4">'+tl.map(function(t){return'<button class="tile" onclick="go(\''+t[0]+'\')">'+tib(t[0])+tx(t[1])+dot(bdg(t[0]))+'</button>'}).join('')+'<button class="tile" onclick="installHelp()">'+tib('I','install')+tx('Add to Home screen')+'</button></div><h3 style="margin:22px 0 10px;display:flex;align-items:center;gap:8px">'+ic('rocket','s')+tx('Coming soon')+'</h3><div class="grid4">'+SOON.map(function(x,i){return'<button class="tile soonT" onclick="soon('+i+')">'+ic(x[1])+tx(x[0])+'<i class="sb">'+tx('Soon')+'</i></button>'}).join('')+'</div>')}
+function more(){var tl=tabs().slice(4).concat([['o','About school']]);sheet('<div class="grab"></div><h2 style="margin:0 0 14px">'+tx('More')+'</h2><div class="grid4">'+tl.map(function(t){return'<button class="tile" onclick="go(\''+t[0]+'\')">'+tib(t[0])+tx(t[1])+dot(bdg(t[0]))+'</button>'}).join('')+'<button class="tile" onclick="installHelp()">'+tib('I','install')+tx('Add to Home screen')+'</button></div>'+lupBlk()+'<h3 style="margin:22px 0 10px;display:flex;align-items:center;gap:8px">'+ic('rocket','s')+tx('Coming soon')+'</h3><div class="grid4">'+SOON.map(function(x,i){return'<button class="tile soonT" onclick="soon('+i+')">'+ic(x[1])+tx(x[0])+'<i class="sb">'+tx('Soon')+'</i></button>'}).join('')+'</div>')}
 function soon(i){var x=SOON[i];sheet('<div class="soon"><div class="rk">'+ic('rocket')+'</div><h2>'+tx(x[0])+'</h2><p class="mut">'+tx('Upcoming! We are working on this feature. It will arrive in a future update.')+'</p><button class="btn full" onclick="closeOv()">'+tx('OK')+'</button></div>',1)}
 function soonCard(){return'<div class="card"><h2>'+ic('rocket')+tx('Coming soon')+'</h2><div class="chips">'+SOON.map(function(x,i){return'<button class="chip" onclick="soon('+i+')">'+ic(x[1],'s')+tx(x[0])+'</button>'}).join('')+'</div></div>'}
 /* ---------- approval switch (owner, management, admin, principal) ---------- */
@@ -1380,7 +1438,7 @@ norm();chk();R();loadV();pull();setInterval(pull,20000);(function(){var e=docume
 Object.assign(IC,{img:'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 9.5a1.5 1.5 0 1 0 0-.01',mic:'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3',qr:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2',play:'M7 4l13 8-13 8z',stop:'M6 6h12v12H6z',cam:'M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z',trend:'M3 17l6-6 4 4 8-8M15 7h6v6',sun:'M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4M5.6 18.4l-1.4 1.4M19.8 4.2l-1.4 1.4M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10z',moon:'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z',share:'M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4'});
 TCOL.E='#e11d48';
 var tIc0=tIc;tIc=function(k){return k=='E'?'img':tIc0(k)};
-SOON=[['Secure login & locked database','lock'],['AI study helper','bulb'],['Daily quiz league','quiz'],['Parent–teacher video call','phone']];
+SOON=[['Secure login & locked database','lock'],['Daily quiz league','quiz'],['Parent–teacher video call','phone']];
 
 /* ---------- confetti ---------- */
 function confetti(n){var w=document.createElement('div');w.className='cfw';document.body.appendChild(w);var cols=['#f2c75c','#ff6b8a','#4fd18f','#62a3ff','#a98bff','#ffffff','#ff9b72'];
@@ -1535,4 +1593,81 @@ nAct=function(n){var ad=U&&U.role=='admin';return'<div class="acts nacts">'+(can
 
 Object.assign(H,{'ID card details':'आईडी कार्ड की जानकारी','Fill these once. They show on the ID card.':'ये एक बार भर दें। ये आईडी कार्ड पर दिखेंगी।','Admission number':'एडमिशन नंबर','Date of birth':'जन्म तिथि',"Father's name":'पिता का नाम',"Mother's name":'माता का नाम','Mobile number':'मोबाइल नंबर','Address':'पता','Designation':'पद','Blood group':'ब्लड ग्रुप','Joining year':'जॉइन करने का साल','Save details':'जानकारी सेव करें','Nothing changed':'कुछ नहीं बदला','ID card':'आईडी कार्ड','Seen':'देखा','Unpin':'हटाएँ','Pin':'पिन करें','Delete':'हटाएँ'});
 
+
+/* ---------- v17: AI study helper (through the push worker) + latest update ---------- */
+Object.assign(IC,{bot:'M12 3v3M7 8h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3zM9 13v1M15 13v1M9.5 17h5M2 13v3M22 13v3',mic:'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3',cam:'M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',copy:'M9 9h11v11H9zM5 15H4V4h11v1',spark:'M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 3v4M17 5h4'});
+var AIM=null,AIB=0,AIPIC='',AIREC=null;
+function aiOK(){return!!(PUSH&&PUSH.worker)}
+function aiKey(){return'ai_'+(U?U.id:'')}
+function aiLoad(){if(AIM&&AIM.u==aiKey())return;var a=[];try{a=JSON.parse(localStorage.getItem(aiKey())||'[]')}catch(e){}AIM={u:aiKey(),l:Array.isArray(a)?a:[]}}
+function aiStore(){try{localStorage.setItem(aiKey(),JSON.stringify(AIM.l.slice(-30)))}catch(e){}}
+function aiLeft(){var q=LS.aiq||{};return q.d==today()&&q.u==U.id?q.left:null}
+function aiMd(t){var h=esc(t).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/`([^`\n]+)`/g,'<code>$1</code>');
+return h.split('\n').map(function(l){var m;if(m=/^\s*#{1,4}\s+(.*)$/.exec(l))return'<b class="aiH">'+m[1]+'</b>';if(m=/^\s*[-*•]\s+(.*)$/.exec(l))return'<span class="aiLi">• '+m[1]+'</span>';return l}).join('<br>').replace(/(<br>){3,}/g,'<br><br>')}
+function aiPlain(t){return String(t||'').replace(/[*#`]/g,'')}
+var AISG=[['📘','Explain photosynthesis in simple words','प्रकाश संश्लेषण आसान भाषा में समझाओ'],['✏️','Give me 5 practice questions on fractions','भिन्न (fractions) पर 5 अभ्यास प्रश्न दो'],['🏫','Tell me about our school','हमारे स्कूल के बारे में बताओ'],['📝','Help me write a short essay on My School','"मेरा विद्यालय" पर छोटा निबंध लिखने में मदद करो']];
+function aiAdm(){return U&&(U.role=='admin'||U.own)}
+function aiNoteCard(){if(!aiAdm())return'';var g=D.cfg||{};return'<details class="card aiKn"'+(LS.aikn?' open':'')+' ontoggle="LS.aikn=this.open?1:0;save()"><summary>'+ic('school','s')+'<b>'+tx('Teach AI about the school')+'</b><i class="nw">'+tx('Admin')+'</i></summary><p class="mut">'+tx('The AI already knows the address, board, contact numbers, principal and the school calendar. Write anything else here: school timings, fees, uniform, admission, transport, rules, toppers. It is used for every question.')+'</p><textarea id="ain" rows="7" maxlength="3000" placeholder="'+tx('Example: School timing 8:00 AM to 1:30 PM. Uniform: white shirt, navy blue pant. Admission opens in March.')+'">'+esc(g.ainote||'')+'</textarea><button class="btn full" onclick="aiNoteSave()">'+ic('check','s')+tx('Save for AI')+'</button></details>'}
+function aiNoteSave(){var v=V('ain').trim().slice(0,3000);D.cfg=D.cfg||{};D.cfg.ainote=v;cset('cfg/ainote',v||null);toast(tx('Saved. The AI will use this from the next question.'));sfx('ok')}
+function vAI(){aiLoad();if(!aiOK())return'<div class="card">'+empty('bot','AI helper is not set up yet. Ask the app owner.')+'</div>';
+var l=AIM.l,lf=aiLeft(),fn=esc((U.label||'').split(' ')[0]),h='<div class="aiHd"><div class="aiOrb">'+ic('bot')+'</div><div class="aiHt"><b>'+tx('AI Study Helper')+'</b><small><i class="aiOn"></i>'+tx('Online')+' · '+tx('Hindi + English')+'</small></div>'+(lf!=null?'<i class="aiQ">'+lf+' '+tx('left today')+'</i>':'')+'</div>'+aiNoteCard();
+h+='<div class="aiC"><div id="ail" class="aiL">';
+if(!l.length)h+='<div class="aiE"><div class="aiBig">'+ic('bot')+'<span></span></div><b>'+tx('Hi')+' '+fn+'! 👋</b><p class="mut">'+tx('I can explain lessons, solve sums step by step, check your answers and make practice questions. You can also send a photo of a question.')+'</p><div class="aiSg">'+AISG.map(function(x,i){return'<button class="chip" onclick="aiSug('+i+')"><em>'+x[0]+'</em><span>'+esc(LS.lang=='hi'?x[2]:x[1])+'</span></button>'}).join('')+'</div></div>';
+l.forEach(function(m,i){if(m.r=='u')h+='<div class="aiR me"><div class="aiB me">'+(m.p?'<span class="aiPh">'+ic('img','s')+tx('Photo')+'</span>':'')+esc(m.t)+'</div></div>';
+else if(m.r=='e')h+='<div class="aiB err">'+ic('info','s')+'<span>'+esc(m.t)+'</span></div>';
+else h+='<div class="aiR"><span class="aiAv">'+ic('bot')+'</span><div class="aiB bt"><div>'+aiMd(m.t)+'</div><div class="aiAc">'+(canSay()?'<button onclick="aiSay('+i+')">🔊 '+tx('Listen')+'</button>':'')+'<button onclick="aiCopy('+i+')">'+ic('copy','s')+tx('Copy')+'</button></div></div></div>'});
+if(AIB)h+='<div class="aiR"><span class="aiAv">'+ic('bot')+'</span><div class="aiB bt aiT"><i></i><i></i><i></i><span>'+tx('Thinking…')+'</span></div></div>';
+h+='</div></div><div class="aiIn">'+(AIPIC?'<div class="aiPv"><img src="'+AIPIC+'" alt=""><span>'+tx('Photo added')+'</span><button onclick="AIPIC=\'\';R(1)" aria-label="'+tx('Remove')+'">'+ic('x','s')+'</button></div>':'')+
+'<div class="aiBar"><label class="aiIb" title="'+tx('Photo')+'">'+ic('cam')+'<input type="file" accept="image/*" onchange="aiPick(this)"></label><textarea id="aiq" rows="1" maxlength="1200" oninput="aiGrow(this)" placeholder="'+tx('Type your question…')+'"></textarea><button class="aiIb" id="aimic" onclick="aiMic()" title="'+tx('Speak')+'">'+ic('mic')+'</button><button class="aiSend" onclick="aiSend()" aria-label="'+tx('Ask')+'"'+(AIB?' disabled':'')+'>'+ic('send')+'</button></div></div>'+
+'<p class="aiNote">'+tx('AI can make mistakes. Check important answers with your teacher.')+(l.length?' · <a href="javascript:void 0" onclick="aiClear()">'+tx('Clear chat')+'</a>':'')+'</p>';
+return h}
+function aiGrow(e){e.style.height='auto';e.style.height=Math.min(e.scrollHeight,140)+'px'}
+function aiScroll(){setTimeout(function(){var l=document.querySelectorAll('#ail .aiB'),e=l[l.length-1];if(e)try{e.scrollIntoView({block:'start',behavior:'smooth'})}catch(x){}},60)}
+function aiSug(i){var x=AISG[i];aiSend(LS.lang=='hi'?x[2]:x[1])}
+function aiSay(i){var m=AIM.l[i];if(m)say(aiPlain(m.t))}
+function aiCopy(i){var m=AIM.l[i];if(!m)return;var t=aiPlain(m.t);try{navigator.clipboard.writeText(t).then(function(){toast(tx('Copied'))},function(){toast(tx('Could not copy'))})}catch(e){toast(tx('Could not copy'))}}
+function aiClear(){cfm(tx('Clear chat')+'?',function(){AIM.l=[];aiStore();R(1)})}
+function aiPick(el){var f=el.files&&el.files[0];el.value='';if(!f)return;shr(f,900,.6,function(d){AIPIC=d;R(1);toast(tx('Photo added. Now type or ask your question.'))})}
+function aiMic(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast(tx('Speaking is not supported on this phone. Please type.'));return}
+if(AIREC){try{AIREC.stop()}catch(e){}return}var r=new SR(),b=document.getElementById('aimic');r.lang=LS.lang=='hi'?'hi-IN':'en-IN';r.interimResults=true;r.maxAlternatives=1;AIREC=r;if(b)b.classList.add('rec');toast(tx('Listening… speak now'));
+r.onresult=function(e){var t='';for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;var q=document.getElementById('aiq');if(q)q.value=t};
+r.onerror=function(e){if(e.error=='not-allowed')toast(tx('Microphone permission is needed to record.'))};
+r.onend=function(){AIREC=null;var b2=document.getElementById('aimic');if(b2)b2.classList.remove('rec')};try{r.start()}catch(e){AIREC=null}}
+function aiSend(t){if(AIB)return;aiLoad();var q=document.getElementById('aiq'),txt=String(t||(q?q.value:'')).trim();if(!txt&&!AIPIC){toast(tx('Type your question…'));return}
+if(!navigator.onLine||OFF){toast(tx('AI helper needs internet.'));return}if(!txt)txt=LS.lang=='hi'?'इस फ़ोटो वाला सवाल समझाओ।':'Please explain the question in this photo.';
+var hist=AIM.l.filter(function(m){return m.r!='e'}).slice(-6).map(function(m){return{r:m.r=='u'?'u':'a',t:String(m.t).slice(0,1200)}}),img=AIPIC;
+AIM.l.push({r:'u',t:txt.slice(0,1200),p:img?1:0});AIPIC='';if(q)q.value='';AIB=1;aiStore();R(1);aiScroll();
+var who=U.role=='student'||U.role=='parent'?kl(U.key):'';
+fetch(PUSH.worker+'/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid:String(U.id),role:U.role,cls:who,name:(U.label||'').split(' ')[0],lang:LS.lang,q:txt.slice(0,1200),img:img||'',hist:hist})})
+.then(function(r){return r.json().catch(function(){return{error:'Bad reply'}}).then(function(j){j._s=r.status;return j})})
+.then(function(j){if(j&&j.a){AIM.l.push({r:'a',t:String(j.a)});if(j.left!=null){LS.aiq={d:today(),u:U.id,left:j.left};save()}sfx('ok')}
+else{var e=j&&j.error||'';if(j&&j.left===0){LS.aiq={d:today(),u:U.id,left:0};save()}
+AIM.l.push({r:'e',t:j&&j._s==429?tx(j.left===0?'You have used all your AI questions for today. Come back tomorrow!':'The AI is busy right now. Please try again in a minute.'):j&&j._s==404?tx('AI helper is not set up yet. Ask the app owner.'):tx('Could not get an answer. Check the internet and try again.')+(e&&U.role=='admin'?' ('+e+')':'')})}})
+.catch(function(){AIM.l.push({r:'e',t:tx('Could not get an answer. Check the internet and try again.')})})
+.then(function(){AIB=0;aiStore();if(tab=='Z'){R(1);aiScroll()}else toast(tx('AI answer is ready'))})}
+V5.Z=vAI;
+var tabs1=tabs;tabs=function(){var l=tabs1();if(U&&aiOK()&&!l.some(function(t){return t[0]=='Z'}))l=l.concat([['Z','AI Helper']]);return l};
+var tIc1=tIc;tIc=function(k){return k=='Z'?'bot':tIc1(k)};TCOL.Z='#7c3aed';
+/* home card: ask AI */
+function aiHome(){if(!U||!aiOK())return'';return'<div class="card aiHm" onclick="go(\'Z\')"><div class="aiBot">'+ic('bot')+'</div><div><b>'+tx('AI Study Helper')+' <i class="nw">'+tx('New')+'</i></b><small>'+tx('Stuck on a question? Ask me anything.')+'</small></div>'+ic('send')+'</div>'}
+/* latest update */
+var LUP=[['AI Study Helper','bot','Ask study questions in Hindi or English, by typing, speaking or sending a photo.',"closeOv();go('Z')"],['Phone notifications','bell','Notices, homework, quizzes and messages arrive on your phone even when the app is closed.','pushSheet()']];
+function pushSheet(){var c=pushCard();if(!c){toast(tx('Phone notifications are not set up yet. Ask the app owner.'));return}sheet(c+'<button class="btn g full" onclick="closeOv()">'+tx('Close')+'</button>',1)}
+function lupBlk(){return'<h3 style="margin:22px 0 10px;display:flex;align-items:center;gap:8px">'+ic('spark','s')+tx('Latest update')+'</h3><div class="lup">'+LUP.map(function(x){return'<button class="lupI" onclick="'+x[3]+'"><span class="lupIc">'+ic(x[1])+'</span><span><b>'+tx(x[0])+' <i class="nw">'+tx('New')+'</i></b><small>'+tx(x[2])+'</small></span></button>'}).join('')+'</div>'}
+function wnCard(){if(!U||LS.wn17)return'';var pon=LS.pon&&pushOK()&&window.Notification&&Notification.permission=='granted';
+return'<div class="card wnC"><button class="wnX" aria-label="'+tx('Close')+'" onclick="event.stopPropagation();LS.wn17=1;save();R(1)">'+ic('x','s')+'</button><b>✨ '+tx('Latest update')+'</b><div class="wnL"><span>🤖 '+tx('AI Study Helper')+'</span><span>🔔 '+tx('Phone notifications')+'</span></div><div class="row"><button class="btn" onclick="LS.wn17=1;save();go(\'Z\')">'+ic('bot','s')+tx('Try AI Helper')+'</button>'+(!pon&&pushReady()&&pushOK()?'<button class="btn g" onclick="pushOn()">'+ic('bell','s')+tx('Turn on')+'</button>':'')+'</div></div>'}
+var banner1=banner;banner=function(){var b=banner1(),t=tabs();if(U&&t.length&&tab==t[0][0])b=wnCard()+b+aiHome();return b};
+Object.assign(H,{'Online':'ऑनलाइन','Hindi + English':'हिंदी + English','Photo added':'फ़ोटो जुड़ गई','Remove':'हटाएँ','Teach AI about the school':'AI को स्कूल के बारे में बताएँ','Admin':'एडमिन','Save for AI':'AI के लिए सेव करें','Saved. The AI will use this from the next question.':'सेव हो गया। अगले सवाल से AI इसे इस्तेमाल करेगा।',
+'The AI already knows the address, board, contact numbers, principal and the school calendar. Write anything else here: school timings, fees, uniform, admission, transport, rules, toppers. It is used for every question.':'AI को पता, बोर्ड, संपर्क नंबर, प्रिंसिपल और स्कूल कैलेंडर पहले से पता है। बाकी बातें यहाँ लिखें: स्कूल का समय, फ़ीस, यूनिफ़ॉर्म, एडमिशन, बस, नियम, टॉपर। हर सवाल में इसका इस्तेमाल होगा।',
+'Example: School timing 8:00 AM to 1:30 PM. Uniform: white shirt, navy blue pant. Admission opens in March.':'उदाहरण: स्कूल का समय सुबह 8:00 से 1:30 बजे तक। यूनिफ़ॉर्म: सफ़ेद शर्ट, नेवी ब्लू पैंट। एडमिशन मार्च में शुरू।',
+'AI Helper':'AI सहायक','AI Study Helper':'AI पढ़ाई सहायक','Ask any study question in Hindi or English':'पढ़ाई का कोई भी सवाल हिंदी या English में पूछें','left today':'आज बाकी','Hi':'नमस्ते',
+'I can explain lessons, solve sums step by step, check your answers and make practice questions. You can also send a photo of a question.':'मैं पाठ समझा सकता हूँ, सवाल स्टेप-बाय-स्टेप हल कर सकता हूँ, आपके जवाब जाँच सकता हूँ और अभ्यास प्रश्न बना सकता हूँ। आप सवाल की फ़ोटो भी भेज सकते हैं।',
+'Photo':'फ़ोटो','Listen':'सुनें','Copy':'कॉपी','Copied':'कॉपी हो गया','Could not copy':'कॉपी नहीं हो सका','Thinking…':'सोच रहा हूँ…','Type your question…':'अपना सवाल लिखें…','Speak':'बोलें','Ask':'पूछें',
+'AI can make mistakes. Check important answers with your teacher.':'AI से गलती हो सकती है। ज़रूरी जवाब अपने टीचर से जाँच लें।','Clear chat':'चैट साफ़ करें','Photo added. Now type or ask your question.':'फ़ोटो जुड़ गई। अब सवाल लिखें या पूछें।',
+'Speaking is not supported on this phone. Please type.':'इस फ़ोन में बोलकर पूछना नहीं चलता। कृपया लिखें।','Listening… speak now':'सुन रहा हूँ… अब बोलें','AI helper needs internet.':'AI सहायक के लिए इंटरनेट चाहिए।',
+'You have used all your AI questions for today. Come back tomorrow!':'आज के सारे AI सवाल पूरे हो गए। कल फिर आइए!','The AI is busy right now. Please try again in a minute.':'AI अभी व्यस्त है। एक मिनट बाद फिर कोशिश करें।',
+'AI helper is not set up yet. Ask the app owner.':'AI सहायक अभी सेट नहीं है। ऐप के मालिक से पूछें।','Could not get an answer. Check the internet and try again.':'जवाब नहीं मिल सका। इंटरनेट जाँचकर फिर कोशिश करें।','AI answer is ready':'AI का जवाब तैयार है',
+'New':'नया','Stuck on a question? Ask me anything.':'किसी सवाल में अटके हैं? मुझसे कुछ भी पूछें।','Latest update':'नया अपडेट','Close':'बंद करें','Try AI Helper':'AI सहायक आज़माएँ',
+'Ask study questions in Hindi or English, by typing, speaking or sending a photo.':'हिंदी या English में पढ़ाई के सवाल पूछें — लिखकर, बोलकर या फ़ोटो भेजकर।',
+'Notices, homework, quizzes and messages arrive on your phone even when the app is closed.':'सूचना, होमवर्क, क्विज़ और मैसेज फ़ोन पर आते हैं, ऐप बंद होने पर भी।'});
 </script></body></html>
