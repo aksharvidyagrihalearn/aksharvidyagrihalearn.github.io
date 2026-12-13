@@ -621,7 +621,7 @@ i.nw{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.3px;backgr
 var DB='https://akshar-vidya-griha-learn-default-rtdb.asia-southeast1.firebasedatabase.app',LSK='akshar_v3',CL=['Nursery','LKG','UKG','1','2','3','4','5','6','7','8','9','10'],SEC=['A','B','C'],S={},D={},LS={},U=null,tab='',timer=null,left=1500,PL=0,lw=0,cj='',am='in',ar='teacher',RL={owner:'Owner',mgmt:'Management',admin:'Admin',principal:'Principal',teacher:'Teacher',student:'Student',parent:'Parent'};
 /* PASTE YOUR FIREBASE REALTIME DATABASE URL ABOVE in DB, for example https://myschool-default-rtdb.firebaseio.com */
 /* PHONE NOTIFICATIONS: paste the values from the setup guide. vapid can stay empty (Firebase's own key is used). While worker or the fb values are empty, phone notifications stay off and nothing else changes. */
-var PUSH={worker:'https://avg-push.aditya-finyt-92.workers.dev',vapid:'',fb:{apiKey:'AIzaSyDs9s2kn7Qcc4UlJv5igqjcxQTJ3DveAqA',authDomain:'akshar-vidya-griha-learn.firebaseapp.com',projectId:'akshar-vidya-griha-learn',messagingSenderId:'1055440010955',appId:'1:1055440010955:web:cc83b7043369345cbb254e'}};
+var PUSH={worker:'https://avg-ai.aditya-finyt-92.workers.dev',vapid:'',fb:{apiKey:'AIzaSyDs9s2kn7Qcc4UlJv5igqjcxQTJ3DveAqA',authDomain:'akshar-vidya-griha-learn.firebaseapp.com',projectId:'akshar-vidya-griha-learn',messagingSenderId:'1055440010955',appId:'1:1055440010955:web:cc83b7043369345cbb254e'}};
 DB=DB.replace(/\/+$/,'');
 try{LS=JSON.parse(localStorage.getItem(LSK))||{}}catch(e){}
 var P=LS.pf||{c:0,m:'auto',z:17};D=LS.d||{};
@@ -1596,8 +1596,8 @@ Object.assign(H,{'ID card details':'आईडी कार्ड की जा�
 
 /* ---------- v17: AI study helper (through the push worker) + latest update ---------- */
 Object.assign(IC,{bot:'M12 3v3M7 8h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3zM9 13v1M15 13v1M9.5 17h5M2 13v3M22 13v3',mic:'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3',cam:'M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',copy:'M9 9h11v11H9zM5 15H4V4h11v1',spark:'M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 3v4M17 5h4'});
-var AIM=null,AIB=0,AIPIC='',AIREC=null;
-function aiOK(){return!!(PUSH&&PUSH.worker)}
+var AIW=PUSH.worker;var AIM=null,AIB=0,AIPIC='',AIREC=null;
+function aiOK(){return!!AIW}
 function aiKey(){return'ai_'+(U?U.id:'')}
 function aiLoad(){if(AIM&&AIM.u==aiKey())return;var a=[];try{a=JSON.parse(localStorage.getItem(aiKey())||'[]')}catch(e){}AIM={u:aiKey(),l:Array.isArray(a)?a:[]}}
 function aiStore(){try{localStorage.setItem(aiKey(),JSON.stringify(AIM.l.slice(-30)))}catch(e){}}
@@ -1638,7 +1638,7 @@ if(!navigator.onLine||OFF){toast(tx('AI helper needs internet.'));return}if(!txt
 var hist=AIM.l.filter(function(m){return m.r!='e'}).slice(-6).map(function(m){return{r:m.r=='u'?'u':'a',t:String(m.t).slice(0,1200)}}),img=AIPIC;
 AIM.l.push({r:'u',t:txt.slice(0,1200),p:img?1:0});AIPIC='';if(q)q.value='';AIB=1;aiStore();R(1);aiScroll();
 var who=U.role=='student'||U.role=='parent'?kl(U.key):'';
-fetch(PUSH.worker+'/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid:String(U.id),role:U.role,cls:who,name:(U.label||'').split(' ')[0],lang:LS.lang,q:txt.slice(0,1200),img:img||'',hist:hist})})
+fetch(AIW+'/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid:String(U.id),role:U.role,cls:who,name:(U.label||'').split(' ')[0],lang:LS.lang,q:txt.slice(0,1200),img:img||'',hist:hist})})
 .then(function(r){return r.json().catch(function(){return{error:'Bad reply'}}).then(function(j){j._s=r.status;return j})})
 .then(function(j){if(j&&j.a){AIM.l.push({r:'a',t:String(j.a)});if(j.left!=null){LS.aiq={d:today(),u:U.id,left:j.left};save()}sfx('ok')}
 else{var e=j&&j.error||'';if(j&&j.left===0){LS.aiq={d:today(),u:U.id,left:0};save()}
@@ -1670,4 +1670,16 @@ Object.assign(H,{'Online':'ऑनलाइन','Hindi + English':'हिंद�
 'New':'नया','Stuck on a question? Ask me anything.':'किसी सवाल में अटके हैं? मुझसे कुछ भी पूछें।','Latest update':'नया अपडेट','Close':'बंद करें','Try AI Helper':'AI सहायक आज़माएँ',
 'Ask study questions in Hindi or English, by typing, speaking or sending a photo.':'हिंदी या English में पढ़ाई के सवाल पूछें — लिखकर, बोलकर या फ़ोटो भेजकर।',
 'Notices, homework, quizzes and messages arrive on your phone even when the app is closed.':'सूचना, होमवर्क, क्विज़ और मैसेज फ़ोन पर आते हैं, ऐप बंद होने पर भी।'});
+/* ---------- v17: live updates for notices, homework, marks... (no refresh) ----------
+   Listens to the small "lu" stamps list. When any teacher or the admin changes something,
+   the stamp changes and this phone pulls only that part right away. Open only while the app
+   is on screen, closed when it goes to the background, so it stays light on data. */
+var LES=null,LESX=0,LESD=null,LESF=0,LESL='';
+function luClose(){if(LES){try{LES.close()}catch(e){}LES=null}}
+function liveLu(){var want=U&&DB&&!LEG&&!document.hidden&&window.EventSource&&navigator.onLine!==false&&Date.now()>LESX;
+if(!want){if(LES&&(!U||document.hidden||!navigator.onLine))luClose();return}if(LES)return;
+try{LES=new EventSource(DB+'/lu.json');LESF=1;var h=function(ev){var d=ev&&ev.data||'';if(d&&d===LESL)return;var f1=LESF;LESF=0;LESL=d;if(f1)return;clearTimeout(LESD);LESD=setTimeout(function(){BSY=0;pull()},350)};
+LES.addEventListener('put',h);LES.addEventListener('patch',h);LES.addEventListener('cancel',function(){luClose();LESX=Date.now()+60000});
+LES.onerror=function(){if(LES&&LES.readyState==2){luClose();LESX=Date.now()+20000}}}catch(e){LES=null;LESX=Date.now()+60000}}
+setInterval(liveLu,3000);document.addEventListener('visibilitychange',function(){if(!document.hidden&&U){BSY=0;pull()}liveLu()});window.addEventListener('online',function(){LESX=0;liveLu()});
 </script></body></html>
