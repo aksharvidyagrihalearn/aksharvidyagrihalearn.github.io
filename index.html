@@ -698,9 +698,8 @@ html.dk header .avt{box-shadow:0 0 0 2px #0b0f24,0 0 0 3.5px #f2c35c,0 0 18px rg
 html.dk .hb{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08)}
 /* cards: deep glass with a gold-to-violet hairline */
 html.dk .card:not(.today):not(.alert):not(.bdx):not(.tmr):not(.cd):not(.pask):not(.aiHm):not([style*="background"]){background:linear-gradient(165deg,rgba(26,31,66,.82),rgba(12,15,36,.86)) padding-box,linear-gradient(140deg,rgba(242,195,92,.55),rgba(255,255,255,.07) 30%,rgba(255,255,255,.04) 70%,rgba(124,92,255,.55)) border-box!important;border:1px solid transparent!important;box-shadow:0 22px 44px -26px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.06)!important;border-radius:24px}
-html.dk .card h2,html.dk .hx h2{color:#f5f2ff}
+html.dk .card:not(.today):not(.alert):not(.bdx):not(.tmr):not(.aiHm) h2{color:#f5f2ff}
 html.dk .card>h2>.ic:first-child,html.dk .card .hx>h2>.ic:first-child{background:linear-gradient(135deg,#ffe39a,#c8962e)!important;color:#1a1205!important;box-shadow:0 6px 16px -4px rgba(242,195,92,.6)}
-html.dk .mut{color:#a9b3cf}
 html.dk .card.aiHm{box-shadow:0 20px 44px -20px rgba(192,38,211,.75),inset 0 1px 0 rgba(255,255,255,.25)!important}
 .card.aiHm{position:relative;overflow:hidden;isolation:isolate}.card.aiHm::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.2) 50%,transparent 65%);transform:translateX(-120%);animation:tsh 6s 2.5s ease-in-out infinite}
 /* today / greeting card: cinematic sheen */
@@ -742,6 +741,77 @@ html.dk nav button.on .ic{color:#ffd76a;filter:drop-shadow(0 0 6px rgba(255,215,
 main.enter~nav button.on .ic{animation:nbo .55s var(--ease)}
 @keyframes nbo{30%{transform:translateY(-5px) scale(1.18)}60%{transform:translateY(1px) scale(.96)}}
 @media(prefers-reduced-motion:reduce){html.dk body::before,html.dk body::after,html.dk header::after,.btn.y::before,.card.today::before{animation:none!important}.rv{opacity:1;transform:none}}
+
+/* ================= v16 LIGHT PREMIUM: "Pearl & Gold" ================= */
+html:not(.dk) body{background:linear-gradient(180deg,#fbf8ff 0,#f2f5ff 45%,#fdf6ee 100%) fixed}
+html:not(.dk) body::before{inset:-20%;background:radial-gradient(40% 34% at 90% 6%,color-mix(in srgb,var(--hd2) 26%,transparent),transparent 70%),radial-gradient(38% 32% at 4% 94%,rgba(56,189,248,.18),transparent 72%),radial-gradient(34% 28% at 72% 72%,rgba(251,146,160,.16),transparent 72%),radial-gradient(30% 26% at 28% 40%,rgba(242,195,92,.16),transparent 74%);animation:aur6 26s ease-in-out infinite alternate;will-change:transform}
+html:not(.dk) header{background:linear-gradient(120deg,var(--hd),var(--hd2))!important;border-bottom:0!important;box-shadow:0 12px 30px -14px color-mix(in srgb,var(--hd) 70%,transparent)}
+html:not(.dk) header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#c9962e 20%,#fff3c4 50%,#c9962e 80%,transparent);background-size:200% 100%;animation:hln 6s linear infinite}
+html:not(.dk) header .avt{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #e0b24a,0 0 16px rgba(242,195,92,.6)}
+html:not(.dk) .card:not(.today):not(.alert):not(.bdx):not(.tmr):not(.cd):not(.pask):not(.aiHm):not([style*="background"]){background:linear-gradient(165deg,rgba(255,255,255,.96),rgba(255,255,255,.84)) padding-box,linear-gradient(140deg,rgba(214,166,62,.75),rgba(255,255,255,.7) 32%,rgba(255,255,255,.5) 66%,color-mix(in srgb,var(--hd2) 55%,transparent)) border-box!important;border:1px solid transparent!important;border-radius:24px;box-shadow:0 18px 40px -24px color-mix(in srgb,var(--hd) 55%,transparent),0 2px 6px rgba(16,26,51,.04),inset 0 1px 0 #fff!important}
+html:not(.dk) .card:not(.today):not(.alert):not(.bdx):not(.tmr):not(.aiHm) h2{color:var(--hd)}
+html:not(.dk) .card>h2>.ic:first-child,html:not(.dk) .card .hx>h2>.ic:first-child{background:linear-gradient(135deg,#fff0b8,#e0b24a)!important;color:#4a3405!important;box-shadow:0 6px 14px -5px rgba(214,166,62,.7)}
+html:not(.dk) .btn:not(.g):not(.y):not(.red):not(.wab){background:linear-gradient(135deg,var(--hd2),var(--hd))!important;color:#fff!important;box-shadow:0 10px 22px -10px color-mix(in srgb,var(--hd2) 85%,transparent),inset 0 1px 0 rgba(255,255,255,.3)}
+html:not(.dk) .btn.y{background:linear-gradient(135deg,#fff3c4,#f2c35c 42%,#c08a26)!important;color:#2a1c02!important;box-shadow:0 10px 22px -10px rgba(214,166,62,.9),inset 0 1px 0 rgba(255,255,255,.75)}
+html:not(.dk) .btn.g{background:#fff!important;color:var(--hd)!important;border:1px solid color-mix(in srgb,var(--hd) 18%,#fff);box-shadow:0 4px 12px -6px rgba(16,26,51,.25)}
+html:not(.dk) .chip{background:#fff;border-color:color-mix(in srgb,var(--hd) 14%,#fff);box-shadow:0 3px 10px -6px rgba(16,26,51,.3)}
+html:not(.dk) .chip.on{background:linear-gradient(135deg,var(--hd2),var(--hd))!important;border-color:transparent!important;color:#fff!important;box-shadow:0 6px 16px -6px color-mix(in srgb,var(--hd2) 80%,transparent)}
+html:not(.dk) .tile{background:linear-gradient(165deg,#fff,#f7f6ff)!important;border:1px solid color-mix(in srgb,var(--hd) 10%,#fff)!important;box-shadow:0 14px 26px -18px color-mix(in srgb,var(--hd) 60%,transparent),inset 0 1px 0 #fff}
+html:not(.dk) .tile .tib{box-shadow:0 10px 20px -8px rgba(16,26,51,.45),inset 0 1px 0 rgba(255,255,255,.5)!important}
+html:not(.dk) .card:not(.today) .stat{background:linear-gradient(160deg,#fff,color-mix(in srgb,var(--lt) 70%,#fff));border:1px solid color-mix(in srgb,var(--hd) 10%,#fff);box-shadow:0 8px 18px -14px rgba(16,26,51,.4)}
+html:not(.dk) .card:not(.today) .stat:nth-child(4n+1) .ic{color:#d39b22}html:not(.dk) .card:not(.today) .stat:nth-child(4n+2) .ic{color:#0ea5c6}html:not(.dk) .card:not(.today) .stat:nth-child(4n+3) .ic{color:#e2467b}html:not(.dk) .card:not(.today) .stat:nth-child(4n+4) .ic{color:#16a34a}
+html:not(.dk) .big,html:not(.dk) .score b{background:linear-gradient(180deg,var(--hd) 30%,#c08a26);-webkit-background-clip:text;background-clip:text;color:transparent}
+html:not(.dk) input,html:not(.dk) select,html:not(.dk) textarea{background:#fff;border-color:color-mix(in srgb,var(--hd) 16%,#fff)}
+html:not(.dk) .sheet{background:rgba(255,255,255,.94)!important;border:1px solid #fff;box-shadow:0 -24px 60px -10px color-mix(in srgb,var(--hd) 40%,transparent)}
+html:not(.dk) .ov{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);background:rgba(20,24,60,.35)}
+html:not(.dk) .toast{box-shadow:0 12px 30px -8px rgba(16,26,51,.45),0 0 0 1px rgba(242,195,92,.6),0 0 20px -6px rgba(242,195,92,.7)}
+html:not(.dk) .bub.me{background:linear-gradient(135deg,var(--hd2),var(--hd))!important;color:#fff;border-color:transparent}
+html:not(.dk) .pr.now{background:linear-gradient(135deg,#fff0b8,#e0b24a)}
+html:not(.dk) nav{background:linear-gradient(135deg,color-mix(in srgb,var(--hd) 92%,transparent),color-mix(in srgb,var(--hd2) 88%,transparent))!important;border:1px solid rgba(255,255,255,.25);box-shadow:0 20px 40px -14px color-mix(in srgb,var(--hd) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.25)}
+html:not(.dk) nav button.on{opacity:1;background:linear-gradient(180deg,rgba(255,226,140,.3),rgba(255,226,140,.08))!important;box-shadow:inset 0 0 0 1px rgba(255,226,140,.55),0 0 20px -2px rgba(255,226,140,.45)!important}
+html:not(.dk) nav button.on .ic{color:#ffe08a;filter:drop-shadow(0 0 6px rgba(255,224,138,.9))}
+@media(prefers-reduced-motion:reduce){html:not(.dk) body::before,html:not(.dk) header::after{animation:none!important}}
+
+/* ================= v17.1 3D PRE-INTRO: warp tunnel → golden cube → cube collapses into a glowing dot → original opening grows from that same dot ================= */
+#intro.hold{display:none!important}
+#pre{position:fixed;inset:0;z-index:310;overflow:hidden;cursor:pointer;background:radial-gradient(120% 90% at 50% 42%,#0d1c4f 0%,#050a20 58%,#010207 100%);animation:pout .45s 2.3s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes pout{to{opacity:0;visibility:hidden}}
+#pre .pbg{position:absolute;inset:0;background:radial-gradient(130% 90% at 50% 35%,#10275e 0%,#071433 55%,#030918 100%);opacity:0;animation:pbgi .9s 1.45s ease forwards}
+@keyframes pbgi{to{opacity:1}}
+#pre .pv{position:absolute;inset:0;perspective:520px;perspective-origin:var(--ex,50%) var(--ey,42%)}
+#pre .tun{position:absolute;left:var(--ex,50%);top:var(--ey,42%);transform-style:preserve-3d;animation:tfly 1.45s cubic-bezier(.6,0,.25,1) forwards}
+@keyframes tfly{0%{transform:translateZ(-300px) rotateZ(0)}100%{transform:translateZ(4300px) rotateZ(170deg)}}
+#pre .tw{animation:tfade 1.45s linear forwards}
+@keyframes tfade{0%{opacity:0}12%{opacity:1}80%{opacity:1}100%{opacity:0}}
+#pre .tun i{position:absolute;left:-150px;top:-150px;width:300px;height:300px;border-radius:50%;border:2px solid rgba(242,195,92,.9);box-shadow:0 0 22px rgba(242,195,92,.55),inset 0 0 22px rgba(242,195,92,.25);transform:translateZ(calc(var(--i) * -270px)) rotate(calc(var(--i) * 12deg))}
+#pre .tun i:nth-child(3n+2){border-radius:30%;border-color:rgba(139,92,246,.9);box-shadow:0 0 22px rgba(139,92,246,.6),inset 0 0 22px rgba(139,92,246,.3)}
+#pre .tun i:nth-child(3n){border-radius:30%;border-color:rgba(56,189,248,.85);box-shadow:0 0 22px rgba(56,189,248,.55),inset 0 0 22px rgba(56,189,248,.25)}
+/* cube: flies in, spins, then whirls + shrinks into the centre (no cut, no explosion) */
+#pre .cubew{position:absolute;left:var(--ex,50%);top:var(--ey,42%);transform-style:preserve-3d;animation:cin3 1.15s .7s cubic-bezier(.15,.8,.2,1) backwards,csuck .5s 1.85s cubic-bezier(.6,0,.8,.4) forwards}
+@keyframes cin3{from{transform:translateZ(-1800px)}to{transform:translateZ(0)}}
+@keyframes csuck{0%{transform:translateZ(0) scale(1)}30%{transform:translateZ(0) scale(1.08)}100%{transform:translateZ(0) scale(.04)}}
+#pre .cube{position:absolute;transform-style:preserve-3d;animation:cspin 1.2s .7s cubic-bezier(.25,.75,.2,1) both,cwhirl .5s 1.85s cubic-bezier(.5,0,.8,.3) forwards}
+@keyframes cspin{from{transform:rotateX(-220deg) rotateY(340deg) rotateZ(40deg)}to{transform:rotateX(-16deg) rotateY(-30deg)}}
+@keyframes cwhirl{from{transform:rotateX(-16deg) rotateY(-30deg)}to{transform:rotateX(-16deg) rotateY(330deg) rotateZ(25deg)}}
+#pre .f{position:absolute;left:-60px;top:-60px;width:120px;height:120px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,#fff6d6,#f0c55a 42%,#9a6b16);box-shadow:inset 0 0 0 2px rgba(255,255,255,.45),inset 0 -14px 30px rgba(90,55,5,.35),0 0 40px rgba(242,195,92,.35);transform:var(--t) translateZ(60px);animation:fglow .5s 1.85s ease-in forwards}
+#pre .f b{font:800 62px Fraunces,'Noto Sans Devanagari',Georgia,serif;color:#3a2603;text-shadow:0 1px 0 rgba(255,255,255,.55)}
+#pre .f1{--t:rotateY(0deg)}#pre .f2{--t:rotateY(90deg)}#pre .f3{--t:rotateY(180deg)}#pre .f4{--t:rotateY(-90deg)}#pre .f5{--t:rotateX(90deg)}#pre .f6{--t:rotateX(-90deg)}
+@keyframes fglow{0%{filter:brightness(1)}70%{filter:brightness(1.9);opacity:1}100%{filter:brightness(2.6);opacity:0}}
+/* soft golden ring pulled inward while the cube collapses */
+#pre .pim{position:absolute;left:var(--ex,50%);top:var(--ey,42%);width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;border:1.5px solid rgba(255,220,130,.8);box-shadow:0 0 18px rgba(255,214,102,.5),inset 0 0 18px rgba(255,214,102,.3);opacity:0;transform:scale(1.7);animation:pim .5s 1.85s cubic-bezier(.6,0,.8,.4) forwards}
+@keyframes pim{25%{opacity:.9}100%{opacity:0;transform:scale(.06)}}
+/* glowing dot = exactly the opening's first dot, so the hand-off is seamless */
+#pre .pdt{position:absolute;left:var(--ex,50%);top:var(--ey,42%);width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff3c4;box-shadow:0 0 18px 6px rgba(255,214,102,.75),0 0 50px 16px rgba(255,190,70,.35);opacity:0;transform:scale(0);animation:pdt .5s 1.95s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes pdt{to{opacity:1;transform:scale(1.15)}}
+@media(prefers-reduced-motion:reduce){#pre{display:none!important}}
+
+/* ================= v17 stylish interface touches ================= */
+header .ht b{background:linear-gradient(100deg,#fff 30%,#ffe39a 52%,#fff 74%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hsh2 6s ease-in-out infinite}
+@keyframes hsh2{0%,60%{background-position:100% 0}100%{background-position:-60% 0}}
+main.enter::before{content:"";position:fixed;left:0;right:0;top:0;height:2.5px;z-index:60;pointer-events:none;background:linear-gradient(90deg,#f2c35c,#fff3c4,#8b5cf6,#22b8f0);transform-origin:left;animation:tprog .8s cubic-bezier(.2,.8,.2,1) forwards;box-shadow:0 0 10px rgba(242,195,92,.7)}
+@keyframes tprog{0%{transform:scaleX(0);opacity:1}70%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+.tilt{transition:transform .18s cubic-bezier(.2,.8,.2,1)!important;will-change:transform}
+@media(prefers-reduced-motion:reduce){header .ht b,main.enter::before{animation:none!important}}
 </style></head><body><div id="app"></div><div id="intro" aria-hidden="true"><div class="ib"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div><div class="ipt" id="ipt"></div>
 <div class="icx"><div class="iem" id="iem"><i class="irp"></i><i class="irp r2"></i><i class="irp r3"></i><i class="ihalo"></i><div class="isw"><i></i><b></b></div>
 <svg viewBox="0 0 200 200"><defs><linearGradient id="igg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset=".45" stop-color="#f2c75c"/><stop offset="1" stop-color="#a87a22"/></linearGradient></defs>
@@ -752,7 +822,7 @@ main.enter~nav button.on .ic{animation:nbo .55s var(--ease)}
 <div class="inm" aria-label="Akshar Vidya Griha"><span style="animation-delay:1.80s">A</span><span style="animation-delay:1.84s">k</span><span style="animation-delay:1.88s">s</span><span style="animation-delay:1.92s">h</span><span style="animation-delay:1.96s">a</span><span style="animation-delay:2.00s">r</span><span style="animation-delay:2.04s">&nbsp;</span><span style="animation-delay:2.08s">V</span><span style="animation-delay:2.12s">i</span><span style="animation-delay:2.16s">d</span><span style="animation-delay:2.20s">y</span><span style="animation-delay:2.24s">a</span><span style="animation-delay:2.28s">&nbsp;</span><span style="animation-delay:2.32s">G</span><span style="animation-delay:2.36s">r</span><span style="animation-delay:2.40s">i</span><span style="animation-delay:2.44s">h</span><span style="animation-delay:2.48s">a</span></div>
 <div class="itg"><span style="animation-delay:2.55s">बच्चों</span> <span style="animation-delay:2.65s">की</span> <span style="animation-delay:2.75s">मुस्कान</span> <span style="animation-delay:2.85s">राष्ट्र</span> <span style="animation-delay:2.95s">की</span> <span style="animation-delay:3.05s">मुस्कान</span> <span style="animation-delay:3.15s">है।</span></div>
 <div class="isn">Since 2011 · CBSE<br><span>Dardha, Goh, Aurangabad, Bihar</span></div><div class="ild"><i></i></div></div></div>
-<script>
+<div id="pre" aria-hidden="true"><i class="pbg"></i><div class="pv tw"><div class="tun"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i></div></div><div class="pv"><div class="cubew"><div class="cube"><div class="f f1"><b>अ</b></div><div class="f f2"><b>A</b></div><div class="f f3"><b>V</b></div><div class="f f4"><b>G</b></div><div class="f f5"><b>✦</b></div><div class="f f6"><b>✦</b></div></div></div></div><i class="pim"></i><i class="pdt"></i></div><script>(function(){var q=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,p=document.getElementById("pre"),i=document.getElementById("intro");if(q||!p||!i){if(p)p.parentNode.removeChild(p);window.PRE=0;return}window.PRE=2300;i.classList.add("hold");function mz(){try{var e=i.querySelector(".iem");if(!e)return;i.classList.remove("hold");var r=e.getBoundingClientRect();i.classList.add("hold");if(r.width>0){p.style.setProperty("--ex",(r.left+r.width/2)+"px");p.style.setProperty("--ey",(r.top+r.height/2)+"px")}}catch(x){i.classList.add("hold")}}mz();setTimeout(mz,1500);setTimeout(function(){i.classList.remove("hold")},2300);setTimeout(function(){if(p.parentNode)p.parentNode.removeChild(p)},2850);p.addEventListener("click",function(){window.PRE=0;if(p.parentNode)p.parentNode.removeChild(p);i.classList.remove("hold");setTimeout(function(){i.click()},30)})})();</script><script>
 var DB='https://akshar-vidya-griha-learn-default-rtdb.asia-southeast1.firebasedatabase.app',LSK='akshar_v3',CL=['Nursery','LKG','UKG','1','2','3','4','5','6','7','8','9','10'],SEC=['A','B','C'],S={},D={},LS={},U=null,tab='',timer=null,left=1500,PL=0,lw=0,cj='',am='in',ar='teacher',RL={owner:'Owner',mgmt:'Management',admin:'Admin',principal:'Principal',teacher:'Teacher',student:'Student',parent:'Parent'};
 /* PASTE YOUR FIREBASE REALTIME DATABASE URL ABOVE in DB, for example https://myschool-default-rtdb.firebaseio.com */
 /* PHONE NOTIFICATIONS: paste the values from the setup guide. vapid can stay empty (Firebase's own key is used). While worker or the fb values are empty, phone notifications stay off and nothing else changes. */
@@ -1568,7 +1638,7 @@ Object.assign(H,{'My routine':'मेरी दिनचर्या','Ready-mad
 /* ---------- v10 opening animation: particles + iris exit into the emblem ---------- */
 (function(){var e=document.getElementById('intro');if(!e)return;var p=document.getElementById('ipt'),h='';for(var i=0;i<34;i++){var z=(1+Math.random()*2.6).toFixed(1);h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;width:'+z+'px;height:'+z+'px;animation-duration:'+(4+Math.random()*5).toFixed(1)+'s;animation-delay:'+(Math.random()*4).toFixed(1)+'s"></i>'}p.innerHTML=h;
 var q=matchMedia('(prefers-reduced-motion: reduce)').matches,done=0,end=function(){if(done)return;done=1;var m=document.getElementById('iem');if(m){var r=m.getBoundingClientRect();e.style.setProperty('--cx',Math.round(r.left+r.width/2)+'px');e.style.setProperty('--cy',Math.round(r.top+r.height/2)+'px')}requestAnimationFrame(function(){e.classList.add('out')});setTimeout(function(){e.remove()},1150)};
-setTimeout(end,q?500:4300);e.addEventListener('click',end)})();
+setTimeout(end,q?500:4300+(window.PRE||0));e.addEventListener('click',end)})();
 norm();chk();R();loadV();pull();setInterval(pull,20000);(function(){var e=document.getElementById('spl'),q=matchMedia('(prefers-reduced-motion: reduce)').matches;var go=function(){if(!e||!e.parentNode)return;e.classList.add('out');setTimeout(function(){e.remove()},1000)};setTimeout(go,q?600:3400);e&&e.addEventListener('click',function(){setTimeout(function(){e.remove()},1000)})})();document.addEventListener('visibilitychange',pull);
 
 /* ================= v15: gallery, voice homework, QR ID + scan attendance, graphs, celebrations, weekly report, reminders ================= */
@@ -1919,5 +1989,12 @@ Object.assign(H,{'Chat settings':'चैट सेटिंग','Only the owner,
     if(!io)return;var H=innerHeight;
     Array.prototype.forEach.call(m.children,function(c){if(c.getBoundingClientRect().top>H*.92){c.classList.add('rv');io.observe(c)}})}
   new MutationObserver(fresh).observe(app,{childList:true});fresh();
+})();
+/* ===== v17: 3D tilt toward the finger on tiles, role cards, stats and the greeting card ===== */
+(function(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;var cur=null;
+  function off(){if(cur){cur.style.transform='';var c=cur;setTimeout(function(){c.classList.remove('tilt')},200);cur=null}}
+  document.addEventListener('pointerdown',function(e){var t=e.target.closest&&e.target.closest('.tile,.role,.stat,.card.today,.card.aiHm,.rtb button');if(!t)return;off();cur=t;var r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5,k=t.classList.contains('card')?5:12;
+    t.classList.add('tilt');t.style.transform='perspective(600px) rotateX('+(-y*k).toFixed(1)+'deg) rotateY('+(x*k).toFixed(1)+'deg) scale(.97)'},{passive:true});
+  ['pointerup','pointercancel','pointerleave','scroll'].forEach(function(n){document.addEventListener(n,off,{passive:true,capture:true})});
 })();
 </script></body></html>
