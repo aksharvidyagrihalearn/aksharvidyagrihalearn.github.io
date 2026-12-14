@@ -659,6 +659,89 @@ i.nw{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.3px;backgr
 .chsw.on{border-color:rgba(31,143,95,.45)}
 .chsw.on i{background:var(--ok)}
 .chsw.on i:after{transform:translateX(19px)}
+
+/* ================= v16 MIDNIGHT GOLD CINEMATIC LAYER =================
+   Dark premium base, royal gold accents, a few colourful highlights.
+   Strong dark styling is scoped to html.dk (set in ap()); the motion bits work in every theme. */
+::selection{background:rgba(242,195,92,.35)}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:rgba(242,195,92,.35);border-radius:3px}::-webkit-scrollbar-track{background:transparent}
+/* cinematic page change: fade up out of a soft blur */
+main.enter>*{animation:cin .55s var(--ease) both}main.enter.back>*{animation-name:cinb}
+@keyframes cin{from{opacity:0;transform:translateY(18px) scale(.985);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes cinb{from{opacity:0;transform:translateX(-22px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+/* tiles pop in one by one */
+main.enter .tile{animation:tpop .5s var(--ease) both}
+main.enter .tile:nth-child(2){animation-delay:.05s}main.enter .tile:nth-child(3){animation-delay:.1s}main.enter .tile:nth-child(4){animation-delay:.15s}main.enter .tile:nth-child(5){animation-delay:.2s}main.enter .tile:nth-child(6){animation-delay:.25s}main.enter .tile:nth-child(7){animation-delay:.3s}main.enter .tile:nth-child(8){animation-delay:.35s}main.enter .tile:nth-child(n+9){animation-delay:.4s}
+@keyframes tpop{from{opacity:0;transform:translateY(14px) scale(.9)}to{opacity:1;transform:none}}
+/* scroll reveal (added by script only on a fresh page) */
+.rv{animation:none!important;opacity:0;transform:translateY(26px) scale(.98);transition:opacity .6s var(--ease),transform .6s var(--ease)}.rv.in{opacity:1;transform:none}
+/* touch ripple */
+.rpl{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.45) 0,rgba(255,255,255,.18) 40%,transparent 70%);transform:scale(0);animation:rpl2 .65s ease-out forwards;z-index:3}
+@keyframes rpl2{to{transform:scale(1);opacity:0}}
+/* metallic shine on gold buttons */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn.y::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 66%);transform:translateX(-130%);animation:bsh 4.2s 1s ease-in-out infinite}
+@keyframes bsh{0%,62%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+
+/* ---------- dark premium ---------- */
+html.dk{background:#060916}
+html.dk body{background:#070a1a}
+html.dk body::before{inset:-20%;background:radial-gradient(42% 36% at 88% 8%,rgba(124,92,255,.30),transparent 70%),radial-gradient(40% 34% at 6% 92%,rgba(34,184,240,.20),transparent 72%),radial-gradient(30% 26% at 30% 46%,rgba(242,195,92,.10),transparent 75%),radial-gradient(36% 30% at 80% 70%,rgba(226,70,140,.12),transparent 72%);animation:aur6 26s ease-in-out infinite alternate;will-change:transform}
+@keyframes aur6{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-4%,3%,0) scale(1.08)}100%{transform:translate3d(3%,-3%,0) scale(1.03)}}
+html.dk body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 68% 12%,#ffe9a8,transparent),radial-gradient(1.3px 1.3px at 82% 44%,#fff,transparent),radial-gradient(1px 1px at 34% 64%,#cfe0ff,transparent),radial-gradient(1.2px 1.2px at 52% 86%,#ffe9a8,transparent),radial-gradient(1px 1px at 8% 76%,#fff,transparent),radial-gradient(1px 1px at 92% 92%,#cfe0ff,transparent),radial-gradient(1.4px 1.4px at 46% 30%,#fff,transparent);animation:twk 5s ease-in-out infinite alternate}
+@keyframes twk{to{opacity:.2}}
+/* header: frosted glass with a moving gold line */
+html.dk header{background:rgba(9,12,32,.72)!important;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-bottom:0!important;box-shadow:0 10px 30px -12px rgba(0,0,0,.8)}
+html.dk header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:linear-gradient(90deg,transparent,#9a7428 20%,#ffe39a 50%,#9a7428 80%,transparent);background-size:200% 100%;animation:hln 6s linear infinite;opacity:.9}
+@keyframes hln{to{background-position:-200% 0}}
+html.dk header .avt{box-shadow:0 0 0 2px #0b0f24,0 0 0 3.5px #f2c35c,0 0 18px rgba(242,195,92,.55)}
+html.dk .hb{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08)}
+/* cards: deep glass with a gold-to-violet hairline */
+html.dk .card:not(.today):not(.alert):not(.bdx):not(.tmr):not(.cd):not(.pask):not(.aiHm):not([style*="background"]){background:linear-gradient(165deg,rgba(26,31,66,.82),rgba(12,15,36,.86)) padding-box,linear-gradient(140deg,rgba(242,195,92,.55),rgba(255,255,255,.07) 30%,rgba(255,255,255,.04) 70%,rgba(124,92,255,.55)) border-box!important;border:1px solid transparent!important;box-shadow:0 22px 44px -26px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.06)!important;border-radius:24px}
+html.dk .card h2,html.dk .hx h2{color:#f5f2ff}
+html.dk .card>h2>.ic:first-child,html.dk .card .hx>h2>.ic:first-child{background:linear-gradient(135deg,#ffe39a,#c8962e)!important;color:#1a1205!important;box-shadow:0 6px 16px -4px rgba(242,195,92,.6)}
+html.dk .mut{color:#a9b3cf}
+html.dk .card.aiHm{box-shadow:0 20px 44px -20px rgba(192,38,211,.75),inset 0 1px 0 rgba(255,255,255,.25)!important}
+.card.aiHm{position:relative;overflow:hidden;isolation:isolate}.card.aiHm::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.2) 50%,transparent 65%);transform:translateX(-120%);animation:tsh 6s 2.5s ease-in-out infinite}
+/* today / greeting card: cinematic sheen */
+html.dk .card.today{box-shadow:0 24px 50px -22px rgba(109,40,217,.75),inset 0 1px 0 rgba(255,255,255,.18)!important}
+.card.today::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);transform:translateX(-120%);animation:tsh 7s 1.5s ease-in-out infinite}
+@keyframes tsh{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+/* numbers */
+html.dk .stat b,html.dk .big,html.dk .big2,html.dk .score b,html.dk .resx .rs b,html.dk .sfl b{color:#fff}
+html.dk .big,html.dk .score b{background:linear-gradient(180deg,#fff 30%,#f2c35c);-webkit-background-clip:text;background-clip:text;color:transparent}
+html.dk .stat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07)}
+html.dk .card:not(.today) .stat:nth-child(4n+1) .ic{color:#f2c35c}html.dk .card:not(.today) .stat:nth-child(4n+2) .ic{color:#5ee0ff}html.dk .card:not(.today) .stat:nth-child(4n+3) .ic{color:#ff7eb6}html.dk .card:not(.today) .stat:nth-child(4n+4) .ic{color:#7cf2a8}
+/* buttons */
+html.dk .btn:not(.g):not(.y):not(.red):not(.wab):not(.sm.g){background:linear-gradient(135deg,#8b5cf6,#5b6cff 55%,#22b8f0)!important;color:#fff!important;box-shadow:0 10px 24px -10px rgba(99,102,241,.9),inset 0 1px 0 rgba(255,255,255,.28)}
+html.dk .btn.g{background:rgba(255,255,255,.06)!important;color:#eef0ff!important;border:1px solid rgba(255,255,255,.12);box-shadow:none}
+html.dk .btn.y{background:linear-gradient(135deg,#fff0b8,#f2c35c 40%,#b8862a)!important;color:#1a1205!important;box-shadow:0 10px 24px -10px rgba(242,195,92,.85),inset 0 1px 0 rgba(255,255,255,.6)}
+/* chips, tags, toggles */
+html.dk .chip{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);color:#e6e8f5}
+html.dk .chip.on{background:linear-gradient(135deg,#8b5cf6,#5b6cff)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 6px 16px -6px rgba(124,92,255,.9)}
+html.dk .tag{background:rgba(124,92,255,.18);color:#d9d0ff}html.dk .tag.imp{background:linear-gradient(135deg,#ffe39a,#d8a332);color:#1a1205}
+html.dk .seg{background:rgba(255,255,255,.05)}html.dk .seg button.on{background:linear-gradient(135deg,#2a2f63,#1a1f45);color:#ffe39a;box-shadow:inset 0 0 0 1px rgba(242,195,92,.35)}
+/* tiles: glass with a coloured glow under each icon */
+html.dk .tile{background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.015))!important;border:1px solid rgba(255,255,255,.08)!important;color:#eef0ff!important;box-shadow:0 14px 26px -18px rgba(0,0,0,.9)}
+html.dk .tile .tib{filter:saturate(1.15);box-shadow:0 10px 22px -6px rgba(0,0,0,.6),0 0 22px -4px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.45)!important}
+/* lists, inputs, sheets, toast */
+html.dk .li,html.dk .item,html.dk .ev,html.dk .qb{border-top-color:rgba(255,255,255,.07)}
+html.dk input,html.dk select,html.dk textarea{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12);color:#eef0ff}
+html.dk .ov{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);background:rgba(3,5,14,.55)}
+html.dk .sheet{background:rgba(14,18,42,.9)!important;border:1px solid rgba(255,255,255,.08);box-shadow:0 -24px 60px rgba(0,0,0,.6)}
+html.dk .toast{background:rgba(14,18,42,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 12px 30px -8px rgba(0,0,0,.7),0 0 0 1px rgba(242,195,92,.5),0 0 22px -6px rgba(242,195,92,.6);border-color:transparent}
+html.dk .bub{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.08)}html.dk .bub.me{background:linear-gradient(135deg,#6d4cf0,#4f6cff)!important;color:#fff;border-color:transparent}
+html.dk .pr{background:rgba(255,255,255,.05)}html.dk .pr.now{background:linear-gradient(135deg,#ffe39a,#d8a332);color:#1a1205}
+html.dk .ev .db{background:rgba(124,92,255,.18);color:#e7e0ff}
+html.dk .cal button.sel{background:linear-gradient(135deg,#8b5cf6,#5b6cff);color:#fff}
+/* bottom navigation: floating glass with a glowing gold pill */
+html.dk nav{background:rgba(9,12,32,.78)!important;border:1px solid rgba(255,255,255,.08);box-shadow:0 20px 44px -12px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.07)}
+html.dk nav button{color:#cfd4ee}
+html.dk nav button.on{opacity:1;color:#fff;background:linear-gradient(180deg,rgba(242,195,92,.24),rgba(242,195,92,.05))!important;box-shadow:inset 0 0 0 1px rgba(242,195,92,.4),0 0 22px -2px rgba(242,195,92,.35)!important}
+html.dk nav button.on .ic{color:#ffd76a;filter:drop-shadow(0 0 6px rgba(255,215,106,.85))}
+main.enter~nav button.on .ic{animation:nbo .55s var(--ease)}
+@keyframes nbo{30%{transform:translateY(-5px) scale(1.18)}60%{transform:translateY(1px) scale(.96)}}
+@media(prefers-reduced-motion:reduce){html.dk body::before,html.dk body::after,html.dk header::after,.btn.y::before,.card.today::before{animation:none!important}.rv{opacity:1;transform:none}}
 </style></head><body><div id="app"></div><div id="intro" aria-hidden="true"><div class="ib"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div><div class="ipt" id="ipt"></div>
 <div class="icx"><div class="iem" id="iem"><i class="irp"></i><i class="irp r2"></i><i class="irp r3"></i><i class="ihalo"></i><div class="isw"><i></i><b></b></div>
 <svg viewBox="0 0 200 200"><defs><linearGradient id="igg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset=".45" stop-color="#f2c75c"/><stop offset="1" stop-color="#a87a22"/></linearGradient></defs>
@@ -833,12 +916,14 @@ function vK(){var h=hrs();return'<div class="card"><h2>Study mode hours</h2><p c
 function svK(){cset('users/'+U.sid+'/from',+V('kf'));cset('users/'+U.sid+'/to',+V('kt'));alert(tx('Saved'))}
 var PAL=[['Navy','#0f2a5c','#3b5bdb','#f5c542'],['Forest','#0b5d3b','#12a36b','#ff8a65'],['Maroon','#7a1530','#c2185b','#4dd0e1'],['Violet','#4c1d95','#7c3aed','#c6f432'],
 ['Diwali','#4a148c','#e65100','#ffca28'],['Holi','#c2185b','#7b1fa2','#00e5ff'],['Eid','#00695c','#00897b','#ffe082'],['Christmas','#b71c1c','#2e7d32','#f1f8e9'],['Navratri','#d50000','#e64a19','#ff80ab'],['Tiranga','#0d47a1','#e65100','#a5f3a1'],['Chhath','#bf360c','#e65100','#fff176'],['Ganesh','#e65100','#c2185b','#ffe57f'],['Rakhi','#ad1457','#d81b60','#80deea'],['Sankranti','#1565c0','#6a1b9a','#ffab40'],
-['Ocean','#01579b','#00838f','#64ffda'],['Teal','#004d40','#00897b','#ff8a80'],['Royal','#311b92','#5e35b1','#ffd740'],['Graphite','#212121','#455a64','#00e5ff'],['Rose','#880e4f','#e91e63','#f8bbd0'],['Saffron','#9a4a00','#ef6c00','#b9f6ca'],['Onam','#1b5e20','#558b2f','#fff9c4'],['Durga Puja','#b71c1c','#e53935','#fff59d'],['Gurpurab','#0d47a1','#ef6c00','#ffcc80'],['Coffee','#4e342e','#8d6e63','#ffcc80']];
+['Ocean','#01579b','#00838f','#64ffda'],['Teal','#004d40','#00897b','#ff8a80'],['Royal','#311b92','#5e35b1','#ffd740'],['Graphite','#212121','#455a64','#00e5ff'],['Rose','#880e4f','#e91e63','#f8bbd0'],['Saffron','#9a4a00','#ef6c00','#b9f6ca'],['Onam','#1b5e20','#558b2f','#fff9c4'],['Durga Puja','#b71c1c','#e53935','#fff59d'],['Gurpurab','#0d47a1','#ef6c00','#ffcc80'],['Coffee','#4e342e','#8d6e63','#ffcc80'],['Midnight Gold ✨','#3b45c4','#6d28d9','#f2c35c']];
+/* v16: switch every phone once to the new cinematic Midnight Gold dark look (users can still pick any theme later) */
+(function(){var i=PAL.length-1;if(!LS.v16){P.c=i;P.m='dark';LS.v16=1;LS.pf=P;try{localStorage.setItem(LSK,JSON.stringify(LS))}catch(e){}}})();
 function hx(c){c=c.replace('#','');return[parseInt(c.slice(0,2),16),parseInt(c.slice(2,4),16),parseInt(c.slice(4,6),16)]}
 function mix(a,b,t){var x=hx(a),y=hx(b);return'#'+x.map(function(v,i){return('0'+Math.round(v+(y[i]-v)*t).toString(16)).slice(-2)}).join('')}
 function ap(){var p=P||(P={c:0,m:'auto',z:17});if(!PAL[p.c])p.c=0;var c=PAL[p.c],d=p.m=='dark'||(p.m=='auto'&&matchMedia('(prefers-color-scheme: dark)').matches),r=document.documentElement.style,
 v=d?{'--bg':mix('#090c14',c[1],.16),'--card':mix('#141824',c[1],.18),'--ink':'#eef1f8','--mut':'#a7b0c4','--nv':mix(c[1],'#ffffff',.6),'--on':'#0b0e16','--hd':mix(c[1],'#000000',.35),'--hd2':mix(c[2],'#000000',.4),'--gold':c[3],'--lt':mix('#141824',c[1],.38),'--bd':mix('#232838',c[1],.35),'--glass':mix('#141824',c[1],.18)+'e0','--gb':'rgba(255,255,255,.07)','--blob1':c[2]+'40','--blob2':c[3]+'22'}
-:{'--bg':mix('#ffffff',c[1],.06),'--card':'#ffffff','--ink':'#101a33','--mut':'#5f6b86','--nv':c[1],'--on':'#ffffff','--hd':c[1],'--hd2':c[2],'--gold':c[3],'--lt':mix('#ffffff',c[1],.12),'--bd':mix('#ffffff',c[1],.2),'--glass':'rgba(255,255,255,.86)','--gb':'rgba(255,255,255,.8)','--blob1':c[2]+'2e','--blob2':c[3]+'55'};for(var k in v)r.setProperty(k,v[k]);document.body.style.fontSize=p.z+'px'}
+:{'--bg':mix('#ffffff',c[1],.06),'--card':'#ffffff','--ink':'#101a33','--mut':'#5f6b86','--nv':c[1],'--on':'#ffffff','--hd':c[1],'--hd2':c[2],'--gold':c[3],'--lt':mix('#ffffff',c[1],.12),'--bd':mix('#ffffff',c[1],.2),'--glass':'rgba(255,255,255,.86)','--gb':'rgba(255,255,255,.8)','--blob1':c[2]+'2e','--blob2':c[3]+'55'};for(var k in v)r.setProperty(k,v[k]);document.body.style.fontSize=p.z+'px';document.documentElement.classList.toggle('dk',!!d);var tm=document.querySelector('meta[name=theme-color]');if(tm)tm.content=d?'#0b0f24':c[1]}
 function sty0(){var p=P;function g(a){return'<div class="days" style="margin:6px 0 14px">'+a+'</div>'}return'<div class="card"><h2>Customise</h2><div class="mut">Colour theme</div>'+'<div class="th">'+PAL.map(function(c,i){return'<button class="'+(p.c==i?'on':'')+'" onclick="pf(\'c\','+i+')"><i style="width:14px;height:14px;border-radius:50%;flex:0 0 auto;background:linear-gradient(135deg,'+c[1]+','+c[2]+' 62%,'+c[3]+' 62%)"></i>'+tx(c[0])+'</button>'}).join('')+'</div>'+'<div class="mut">Mode</div>'+g(['auto','light','dark'].map(function(m){return'<button class="'+(p.m==m?'on':'')+'" onclick="pf(\'m\',\''+m+'\')">'+m[0].toUpperCase()+m.slice(1)+'</button>'}).join(''))+'<div class="mut">Text size</div>'+g([[15,'Small'],[17,'Medium'],[19,'Large']].map(function(z){return'<button class="'+(p.z==z[0]?'on':'')+'" onclick="pf(\'z\','+z[0]+')">'+z[1]+'</button>'}).join(''))+'<div class="mut">'+tx('Sound and vibration')+'</div>'+g([[1,'On'],[0,'Off']].map(function(z){return'<button class="'+((P.snd===0?0:1)==z[0]?'on':'')+'" onclick="pf(\'snd\','+z[0]+')">'+tx(z[1])+'</button>'}).join(''))+'</div>'+pushCard()+avCard()+alarmCard()}
 function pf(k,v){P[k]=v;save();R()}
 function vX(){return sty()}
@@ -1814,4 +1899,25 @@ Object.assign(H,{'Chat settings':'चैट सेटिंग','Only the owner,
 'Students can chat with each other':'छात्र आपस में चैट कर सकते हैं','Turn this off to let students message only teachers and staff.':'इसे बंद करने पर छात्र सिर्फ़ शिक्षकों और स्टाफ़ को मैसेज कर पाएँगे।',
 'Done':'हो गया','Student chat is turned off by the school.':'छात्रों की चैट विद्यालय ने बंद कर रखी है।','conversations':'बातचीत','Private and locked':'निजी और लॉक','Search chats':'चैट खोजें',
 'No chats yet. Tap New chat to start.':'अभी कोई चैट नहीं। शुरू करने के लिए "नई चैट" दबाएँ।','Messages here are locked. Only you and the other person can read them.':'यहाँ के मैसेज लॉक हैं। सिर्फ़ आप और सामने वाला ही पढ़ सकते हैं।','Group':'ग्रुप'});
+</script><script>
+/* ===== v16 cinematic helpers: touch ripple, count-up numbers, scroll reveal ===== */
+(function(){
+  var app=document.getElementById('app');if(!app)return;
+  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.addEventListener('pointerdown',function(e){
+    var t=e.target.closest&&e.target.closest('.btn,.tile,.role,.chip,nav button,.stat,.qopt,.rtb button');if(!t||RM)return;
+    var r=t.getBoundingClientRect(),s=Math.max(r.width,r.height)*2.2,el=document.createElement('span');el.className='rpl';
+    el.style.width=el.style.height=s+'px';el.style.left=(e.clientX-r.left-s/2)+'px';el.style.top=(e.clientY-r.top-s/2)+'px';
+    if(getComputedStyle(t).position=='static')t.style.position='relative';t.style.overflow='hidden';t.appendChild(el);setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},700);
+    try{if(typeof P!='undefined'&&P.snd!==0&&navigator.vibrate)navigator.vibrate(6)}catch(_){}
+  },{passive:true});
+  function countUp(el){var txt=el.textContent.trim();if(!/^\d{1,6}$/.test(txt))return;var end=+txt;if(end<2)return;var t0=performance.now(),d=Math.min(1100,450+end*12);
+    (function f(now){if(!el.isConnected)return;var k=Math.min(1,(now-t0)/d),v=Math.round(end*(1-Math.pow(1-k,3)));el.textContent=v;if(k<1)requestAnimationFrame(f);else el.textContent=txt})(t0)}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{rootMargin:'0px 0px -8% 0px'}):null;
+  function fresh(){var m=app.querySelector('main.enter');if(!m||m.__v16)return;m.__v16=1;if(RM)return;
+    Array.prototype.forEach.call(m.querySelectorAll('.stat b,.big,.big2,.score b,.resx .rs b,.cdn b,.rkb b,.sfl b'),countUp);
+    if(!io)return;var H=innerHeight;
+    Array.prototype.forEach.call(m.children,function(c){if(c.getBoundingClientRect().top>H*.92){c.classList.add('rv');io.observe(c)}})}
+  new MutationObserver(fresh).observe(app,{childList:true});fresh();
+})();
 </script></body></html>
