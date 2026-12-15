@@ -681,6 +681,94 @@ i.mstr{font-style:normal;font-size:10px;font-weight:900;letter-spacing:.6px;back
 .mcd{aspect-ratio:1;border-radius:14px;border:0;font-size:26px;display:grid;place-items:center;cursor:pointer;background:linear-gradient(135deg,#1e46a0,#0f2a5c);color:#fff;transition:transform .18s,background .18s}
 .mcd.up{background:var(--card);border:1.5px solid var(--bd);transform:rotateY(0)}
 .mcd.ok{background:rgba(31,143,95,.14);border:1.5px solid rgba(31,143,95,.45)}
+
+/* ===== v20: opening animation (light and smooth), role welcome, theme packs ===== */
+/* ---- role welcome ---- */
+#wel{position:fixed;inset:0;z-index:420;display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden;cursor:pointer;transition:opacity .45s,transform .45s}
+#wel.out{opacity:0;transform:scale(1.05);pointer-events:none}
+#wel .wbg{position:absolute;inset:0;animation:v2fi .45s both}
+#wel .wsp{position:absolute;bottom:-10px;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.8);opacity:0;animation:v2sp linear infinite}
+#wel .wc{position:relative;z-index:2;padding:0 26px;animation:welup .7s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes welup{from{opacity:0;transform:translateY(26px) scale(.92)}to{opacity:1;transform:none}}
+#wel .wic{position:relative;width:112px;height:112px;margin:0 auto 20px;border-radius:38px;display:grid;place-items:center;font-size:52px;box-shadow:0 20px 50px -14px rgba(0,0,0,.6);animation:welpop .8s .1s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes welpop{from{transform:scale(.3) rotate(-14deg)}to{transform:none}}
+#wel .wic span{position:relative;z-index:2;animation:welbob 2.4s 1s ease-in-out infinite}
+@keyframes welbob{50%{transform:translateY(-6px)}}
+#wel .wr{position:absolute;inset:0;border-radius:38px;border:2px solid rgba(255,255,255,.55);opacity:0;animation:welr 1.8s cubic-bezier(.1,.6,.3,1) infinite}
+@keyframes welr{0%{opacity:.75;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+#wel b{display:block;font:600 27px Fraunces,Georgia,serif;margin-bottom:8px;animation:v2fu .6s .35s both}
+#wel p{margin:0;font-size:15.5px;color:rgba(255,255,255,.85);max-width:300px;margin:0 auto;animation:v2fu .6s .5s both}
+#wel .wl{width:120px;height:3px;border-radius:3px;background:rgba(255,255,255,.2);margin:22px auto 0;overflow:hidden}
+#wel .wl i{display:block;height:100%;width:0;background:#fff;border-radius:3px;animation:v2ld 2.2s linear forwards}
+/* ---- theme packs ---- */
+.pks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pk{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:var(--rad,16px);border:1.5px solid var(--bd);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;text-align:left}
+.pk:active{transform:scale(.97)}
+.pkd{flex:0 0 auto;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.12)}
+/* ---- background patterns ---- */
+#pat{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5}
+body.pt-dots #pat{background-image:radial-gradient(var(--bd) 1.4px,transparent 1.4px);background-size:20px 20px}
+body.pt-grid #pat{background-image:linear-gradient(var(--bd) 1px,transparent 1px),linear-gradient(90deg,var(--bd) 1px,transparent 1px);background-size:30px 30px;opacity:.35}
+body.pt-waves #pat{background-image:repeating-radial-gradient(circle at 50% 120%,transparent 0 28px,var(--bd) 28px 29px);opacity:.3}
+body.pt-stars #pat{background-image:radial-gradient(1.6px 1.6px at 20% 30%,var(--gold),transparent),radial-gradient(1.4px 1.4px at 70% 18%,var(--nv),transparent),radial-gradient(1.8px 1.8px at 42% 72%,var(--gold),transparent),radial-gradient(1.4px 1.4px at 86% 60%,var(--nv),transparent);background-size:220px 220px}
+body.pt-rang #pat{background-image:radial-gradient(circle at 0 0,transparent 14px,var(--bd) 14px 15px,transparent 15px),radial-gradient(circle at 36px 36px,transparent 14px,var(--gold) 14px 15px,transparent 15px);background-size:36px 36px;opacity:.28}
+/* ---- corner styles ---- */
+body.cr-r{--rad:26px}body.cr-x{--rad:6px}
+body.cr-r .card,body.cr-r .gmc,body.cr-r .lupI,body.cr-r .aiB,body.cr-r .chsw,body.cr-r .pk,body.cr-r .tile,body.cr-r .item{border-radius:26px}
+body.cr-r .btn,body.cr-r .chip{border-radius:30px}
+body.cr-x .card,body.cr-x .gmc,body.cr-x .lupI,body.cr-x .aiB,body.cr-x .chsw,body.cr-x .pk,body.cr-x .tile,body.cr-x .item{border-radius:6px}
+body.cr-x .btn,body.cr-x .chip,body.cr-x .av2,body.cr-x .gme{border-radius:6px}
+/* ---- fonts ---- */
+body.fn-r{font-family:'Figtree',ui-rounded,'Noto Sans Devanagari','Segoe UI',system-ui,sans-serif;letter-spacing:.2px}
+body.fn-r .card h2,body.fn-r header .ht b{font-family:'Figtree','Noto Sans Devanagari',system-ui,sans-serif;letter-spacing:0}
+body.fn-c{font-family:Georgia,'Noto Sans Devanagari',serif}
+body.fn-c .btn,body.fn-c .chip,body.fn-c nav{font-family:'Figtree','Noto Sans Devanagari',system-ui,sans-serif}
+/* ---- card styles ---- */
+body.cs-f .card,body.cs-f .gmc,body.cs-f .lupI,body.cs-f .pk{box-shadow:none!important;border-width:1.5px}
+body.cs-g .card,body.cs-g .gmc,body.cs-g .pk{background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#wel .wrp{display:inline-block;font-style:normal;font-size:11.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:4px 14px;margin-bottom:12px;animation:v2fu .5s .3s both}
+@keyframes v2fi{from{opacity:0}to{opacity:1}}
+@keyframes v2fu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes v2ld{to{width:100%}}
+@keyframes v2sp{0%{opacity:0;transform:translateY(0)}12%{opacity:.85}100%{opacity:0;transform:translateY(-105vh)}}
+
+/* ===== v21: prizes + AI extras ===== */
+.przB{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;margin-bottom:12px;border:0;cursor:pointer;color:#101a33;border-radius:var(--rad,20px);background:linear-gradient(135deg,#fde8b4,#f3c969 55%,#e0a33a);box-shadow:0 14px 30px -14px rgba(201,162,74,.9)}
+.przB b{display:block;font-size:16px}.przB small{display:block;font-size:12.5px;opacity:.78}
+.przB>span:nth-child(2){flex:1;min-width:0}
+.przB .ic{stroke:#6b4d10;flex:0 0 auto}
+.przR{flex:0 0 auto;width:50px;height:50px;border-radius:17px;display:grid;place-items:center;font-size:27px;background:rgba(255,255,255,.55)}
+.przR.sm{width:46px;height:46px;font-size:24px}
+.przH{display:flex;align-items:center;gap:12px;padding:16px;margin-bottom:12px;border-radius:24px;color:#101a33;background:linear-gradient(135deg,#fff1cc,#f3c969 60%,#dc9b2d);box-shadow:0 16px 34px -14px rgba(201,162,74,.9)}
+.przH b{display:block;font:600 21px Fraunces,Georgia,serif}
+.przH small{display:block;font-size:13px;opacity:.8}
+.przT{width:100%;border-collapse:collapse;font-size:14px}
+.przT th{text-align:center;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);padding:6px 2px;font-weight:800}
+.przT th:first-child{text-align:left}
+.przT td{text-align:center;padding:8px 2px;border-top:1px solid var(--bd);font-size:19px}
+.przT td:first-child{text-align:left;font-size:14px;font-weight:600}
+.przT td span{font-size:17px;margin-right:3px}
+.dsh{color:var(--bd);font-style:normal;font-size:16px}
+.przL{margin:4px 0 10px;padding-left:18px;line-height:1.8;font-size:14.5px}
+.rnk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rnk div{text-align:center;padding:10px 4px;border-radius:14px;border:1.5px solid var(--bd);background:var(--card)}
+.rnk div.on{border-color:var(--gold);background:linear-gradient(180deg,rgba(201,162,74,.16),transparent)}
+.rnk span{font-size:22px;display:block}
+.rnk b{display:block;font-size:12.5px;margin-top:2px;line-height:1.25}
+.rnk small{display:block;font-size:11px;color:var(--mut)}
+.przW{text-align:center}
+.przM{font-size:74px;line-height:1;margin:6px 0 2px;animation:przp .85s cubic-bezier(.2,1.5,.4,1) both;filter:drop-shadow(0 10px 18px rgba(0,0,0,.25))}
+.przM.nw{animation:przp .85s cubic-bezier(.2,1.5,.4,1) both,przs 1.6s 1s ease-in-out infinite}
+.przM.sad{font-size:56px;opacity:.8}
+@keyframes przp{0%{transform:scale(0) rotate(-30deg)}60%{transform:scale(1.18) rotate(6deg)}100%{transform:none}}
+@keyframes przs{50%{transform:scale(1.08) rotate(-4deg)}}
+.przT2{display:block;font:600 23px Fraunces,Georgia,serif;color:var(--nv)}
+.aiQA{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+.aiQA::-webkit-scrollbar{display:none}
+.aiQA button{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:7px 13px;border-radius:20px;border:1.5px solid var(--bd);background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.aiQA button:active{transform:scale(.96)}
+.aiQA em{font-style:normal;font-size:15px}
+.aiAg{display:flex;margin:4px auto 0}
 </style></head><body><div id="app"></div><div id="intro" aria-hidden="true"><div class="ib"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div><div class="ipt" id="ipt"></div>
 <div class="icx"><div class="iem" id="iem"><i class="irp"></i><i class="irp r2"></i><i class="irp r3"></i><i class="ihalo"></i><div class="isw"><i></i><b></b></div>
 <svg viewBox="0 0 200 200"><defs><linearGradient id="igg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset=".45" stop-color="#f2c75c"/><stop offset="1" stop-color="#a87a22"/></linearGradient></defs>
@@ -1940,7 +2028,7 @@ R(1);scrollTo(0,0)}
 function gPick(v){if(!G2||G2.pick!=null)return;var q=G2.q[G2.i];G2.pick=v;if(v===q.c)G2.sc++;R(1);
 setTimeout(function(){if(!G2)return;G2.i++;G2.pick=null;if(G2.i>=G2.q.length)gDone();R(1)},620)}
 function gDone(){G2.done=Math.round((Date.now()-G2.t)/1000);var tot=G2.mem?G2.np:G2.q.length;
-gSetBest(G2.k,G2.L,G2.sc);studied();if(G2.sc==tot&&U)celebrate({name:(typeof kid=='function'&&kid())||U.label,role:'student'},'quiz')}
+gSetBest(G2.k,G2.L,G2.sc);studied();if(G2.sc==tot&&G2.nw&&U)celebrate({name:(typeof kid=='function'&&kid())||U.label,role:'student'},'quiz')}
 function gFlip(i){if(!G2||!G2.mem||G2.busy)return;var c=G2.cd[i];if(c.up||c.ok)return;c.up=1;G2.open.push(i);
 if(G2.open.length==2){G2.mv++;G2.busy=1;var a=G2.cd[G2.open[0]],b=G2.cd[G2.open[1]];
 setTimeout(function(){if(!G2)return;if(a.e==b.e){a.ok=b.ok=1;G2.sc++;sfx('ok')}else{a.up=b.up=0}G2.open=[];G2.busy=0;if(G2.sc>=G2.np)gDone();R(1)},a.e==b.e?260:700)}
@@ -1975,4 +2063,151 @@ Object.assign(H,{'Play, learn and beat your best score.':'खेलें, स�
 'Secret code':'सीक्रेट कोड','Have a secret code? Type it here to unlock the hidden Master level.':'सीक्रेट कोड है? यहाँ लिखकर छिपा हुआ मास्टर लेवल खोलें।','Unlock':'खोलें',
 'That code did not work.':'यह कोड काम नहीं किया।','Master level unlocked! 🏆':'मास्टर लेवल खुल गया! 🏆','All Master levels unlocked! 🏆':'सारे मास्टर लेवल खुल गए! 🏆',
 'A hidden Master level is locked. Open it with a secret code.':'एक छिपा हुआ मास्टर लेवल बंद है। सीक्रेट कोड से खोलें।'});
+
+/* ---- keep the original opening animation; only remove the exit jump ---- */
+(function(){var e=document.getElementById('intro'),m=document.getElementById('iem');if(!e||!m)return;
+var r=m.getBoundingClientRect();if(!r.width)return;
+e.style.setProperty('--cx',Math.round(r.left+r.width/2)+'px');
+e.style.setProperty('--cy',Math.round(r.top+r.height/2)+'px')})();
+/* ---- a welcome animation made for each role ---- */
+var WRL={student:['🎒','#2563d9','#0891b2','Welcome back','Ready to learn something new today?','Student'],
+parent:['👪','#d97706','#e11d48','Welcome','Here is how your child is doing.','Parent'],
+teacher:['📚','#16a34a','#0d9488','Welcome','Your class is waiting for you.','Teacher'],
+admin:['🛡️','#7c3aed','#c026d3','Welcome','The whole school at your fingertips.','Admin'],
+principal:['🎓','#0f2a5c','#2563d9','Welcome','Have a great day at school.','Principal']};
+function wRole(u){var r=u.role=='parent'?'parent':u.role=='teacher'?'teacher':u.role=='student'?'student':u.role=='principal'?'principal':'admin';return WRL[r]}
+function roleWelcome(u){if(!u||document.getElementById('wel'))return;var w=wRole(u),n=String(u.name||'').split(' ')[0],d=document.createElement('div');d.id='wel';
+var ring='';for(var i=0;i<3;i++)ring+='<i class="wr" style="animation-delay:'+(i*.45)+'s"></i>';
+var sp='';for(var i=0;i<10;i++)sp+='<i class="wsp" style="left:'+Math.round(Math.random()*100)+'%;animation-delay:'+(Math.random()*1.2).toFixed(2)+'s;animation-duration:'+(1.6+Math.random()*1.4).toFixed(2)+'s"></i>';
+d.innerHTML='<div class="wbg" style="background:radial-gradient(circle at 50% 38%,'+w[1]+',#07122c 68%)"></div>'+sp+
+'<div class="wc"><div class="wic" style="background:linear-gradient(135deg,'+w[1]+','+w[2]+')">'+ring+'<span>'+w[0]+'</span></div>'+
+'<i class="wrp">'+esc(tx(w[5]))+'</i><b>'+esc(tx(w[3]))+(n?', '+esc(n):'')+'!</b><p>'+esc(tx(w[4]))+'</p><div class="wl"><i></i></div></div>';
+document.body.appendChild(d);sfx('ok');
+var go=function(){if(!d.parentNode)return;d.classList.add('out');setTimeout(function(){if(d.parentNode)d.remove()},460)};
+setTimeout(go,2300);d.addEventListener('click',go)}
+var WELS=0,WELD=0,toast20=toast;
+toast=function(m,t){if(WELS&&/^(Welcome, |स्वागत है, )/.test(String(m))){WELS=0;return}return toast20(m,t)};
+var chk20=chk;
+chk=function(){var had=!!(U&&U.id),r=chk20.apply(this,arguments);if(!had&&U&&U.id&&WELD!=U.id){var u=U;WELS=1;setTimeout(function(){if(!U||U.id!=u.id||WELD==u.id)return;if(document.getElementById('cel')||document.getElementById('wel'))return;WELD=u.id;roleWelcome(u)},140)}return r};
+var cel20=celebrate;
+celebrate=function(u,k){if(k=='in'&&u&&u.id){if(WELD!=u.id){WELD=u.id;roleWelcome(u)}return}var r=cel20.apply(this,arguments);if(u&&u.id&&u.role&&WELD!=u.id&&k=='up'){var n=0,iv=setInterval(function(){n++;if(n>60||WELD==u.id){clearInterval(iv);return}if(!document.getElementById('cel')){clearInterval(iv);WELD=u.id;roleWelcome(u)}},300)}return r};
+/* ---- theme packs: colour + pattern + corners + font + cards ---- */
+var PAT=[['None','none'],['Dots','dots'],['Grid','grid'],['Waves','waves'],['Stars','stars'],['Rangoli','rang']];
+var CRN=[['Soft','s'],['Round','r'],['Sharp','x']];
+var FNT=[['Default','d'],['Rounded','r'],['Classic','c']];
+var CST=[['Shadow','s'],['Flat','f'],['Glass','g']];
+var PACK=[['Royal Navy',0,0,0,0,0],['Festival',4,5,1,0,0],['Night Study',17,4,0,0,0],['Fresh Green',1,2,1,1,1],['Kids Fun',11,1,1,1,0],['Minimal White',18,0,2,0,1],['Ocean Calm',14,3,1,0,2],['Sunset',19,3,0,2,0]];
+function thC(){var p=P||{};return'pt-'+(PAT[p.pt||0]||PAT[0])[1]+' cr-'+(CRN[p.cr||0]||CRN[0])[1]+' fn-'+(FNT[p.fn||0]||FNT[0])[1]+' cs-'+(CST[p.cs||0]||CST[0])[1]}
+var ap20=ap;
+ap=function(){ap20.apply(this,arguments);var b=document.body;b.className=b.className.replace(/\b(pt|cr|fn|cs)-\w+/g,'').trim()+' '+thC()}
+function thPack(i){var k=PACK[i];P.c=k[1];P.pt=k[2];P.cr=k[3];P.fn=k[4];P.cs=k[5];save();ap();R();toast(tx('Theme set')+': '+tx(k[0]));sfx('ok')}
+function thRow(ttl,arr,key){var p=P||{};return'<div class="mut">'+tx(ttl)+'</div><div class="days" style="margin:6px 0 14px;flex-wrap:wrap">'+arr.map(function(a,i){return'<button class="'+((p[key]||0)==i?'on':'')+'" onclick="pf(\''+key+'\','+i+')">'+tx(a[0])+'</button>'}).join('')+'</div>'}
+var sty020=sty0;
+sty0=function(){var h=sty020.apply(this,arguments),add='<div class="card"><h2>'+ic('palette')+tx('Theme packs')+'</h2><p class="mut" style="margin:0 0 10px">'+tx('One tap changes the colour, background, corners and font together.')+'</p><div class="pks">'+
+PACK.map(function(k,i){var c=PAL[k[1]];return'<button class="pk" onclick="thPack('+i+')"><span class="pkd" style="background:linear-gradient(135deg,'+c[1]+' 0 50%,'+c[2]+' 50% 78%,'+c[3]+' 78%)"></span>'+tx(k[0])+'</button>'}).join('')+'</div></div>'+
+'<div class="card"><h2>'+ic('brush')+tx('More theme settings')+'</h2>'+thRow('Background pattern',PAT,'pt')+thRow('Corners',CRN,'cr')+thRow('Font',FNT,'fn')+thRow('Card style',CST,'cs')+'</div>';
+return add+h};
+Object.assign(IC,{palette:'M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 0-4 2 2 0 0 1 2-2h2a3 3 0 0 0 3-3 9 9 0 0 0-9-9zM7.5 10.5h.01M11 7.5h.01M15.5 9h.01',brush:'M4 20c2-1 2-4 5-4 2 0 3 1 3 3s-2 3-4 3-4-1-4-2zM9 15l8.5-8.5a2.1 2.1 0 0 1 3 3L12 18'});
+Object.assign(H,{'Welcome back':'वापसी पर स्वागत है','Ready to learn something new today?':'आज कुछ नया सीखने के लिए तैयार हैं?','Welcome':'स्वागत है','Here is how your child is doing.':'आपका बच्चा कैसा कर रहा है, देखिए।',
+'Teacher':'शिक्षक','Student':'छात्र','Parent':'अभिभावक','Admin':'एडमिन','Principal':'प्रिंसिपल','Your class is waiting for you.':'आपकी कक्षा आपका इंतज़ार कर रही है।','The whole school at your fingertips.':'पूरा विद्यालय आपकी उँगलियों पर।',
+'Have a great day at school.':'आपका दिन शुभ हो।',
+'Theme packs':'थीम पैक','One tap changes the colour, background, corners and font together.':'एक टैप में रंग, बैकग्राउंड, कोने और फ़ॉन्ट सब बदल जाते हैं।','More theme settings':'और थीम सेटिंग','Theme set':'थीम लग गई',
+'Background pattern':'बैकग्राउंड डिज़ाइन','Corners':'कोने','Font':'फ़ॉन्ट','Card style':'कार्ड का रूप','None':'कुछ नहीं','Dots':'बिंदु','Grid':'जाली','Waves':'लहरें','Stars':'तारे','Rangoli':'रंगोली',
+'Soft':'हल्का','Round':'गोल','Sharp':'नुकीला','Default':'सामान्य','Rounded':'गोल','Classic':'क्लासिक','Shadow':'छाया','Flat':'सपाट','Glass':'काँच',
+'Royal Navy':'रॉयल नेवी','Festival':'त्योहार','Night Study':'रात की पढ़ाई','Fresh Green':'हरा-भरा','Kids Fun':'बच्चों की मस्ती','Minimal White':'सादा सफ़ेद','Ocean Calm':'शांत समंदर','Sunset':'सूर्यास्त'});
+(function(){if(!document.getElementById('pat')){var d=document.createElement('div');d.id='pat';document.body.insertBefore(d,document.body.firstChild)}try{ap()}catch(e){}})();
+
+/* ================= v21: two more games, prizes, better AI screen ================= */
+Object.assign(IC,{medal:'M8 3h8l-2 6h-4zM12 22a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 14.5l1 2 2 .3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2L9 16.8l2-.3z',bus:'M4 7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 10h16M8 17v2M16 17v2M8 13h.01M16 13h.01',rupee:'M7 4h10M7 8h10M15 4c0 4-3.5 4.5-6 4.5h-1L15 20'});
+/* ---------- two more games ---------- */
+var ODD=[[
+['apple|banana|mango|table','सेब|केला|आम|मेज़'],['cat|dog|cow|chair','बिल्ली|कुत्ता|गाय|कुर्सी'],['red|blue|green|bread','लाल|नीला|हरा|रोटी'],
+['one|two|three|rice','एक|दो|तीन|चावल'],['eye|ear|nose|book','आँख|कान|नाक|किताब'],['bus|car|train|shirt','बस|कार|रेल|कमीज़'],
+['rose|lotus|jasmine|spoon','गुलाब|कमल|चमेली|चम्मच'],['pen|pencil|eraser|potato','पेन|पेंसिल|रबर|आलू'],['rain|cloud|wind|pencil','बारिश|बादल|हवा|पेंसिल'],
+['tea|milk|water|brick','चाय|दूध|पानी|ईंट'],['head|hand|leg|plate','सिर|हाथ|पैर|थाली'],['hen|duck|parrot|shoe','मुर्गी|बत्तख|तोता|जूता']],[
+['square|circle|triangle|monday','वर्ग|वृत्त|त्रिभुज|सोमवार'],['iron|copper|silver|cotton','लोहा|ताँबा|चाँदी|कपास'],['Ganga|Yamuna|Godavari|Everest','गंगा|यमुना|गोदावरी|एवरेस्ट'],
+['Hindi|Tamil|Bengali|Cricket','हिंदी|तमिल|बंगाली|क्रिकेट'],['lion|tiger|leopard|sparrow','शेर|बाघ|तेंदुआ|गौरैया'],['Bihar|Odisha|Kerala|Nepal','बिहार|ओडिशा|केरल|नेपाल'],
+['heart|lung|liver|hammer','हृदय|फेफड़ा|यकृत|हथौड़ा'],['addition|division|subtraction|adjective','जोड़|भाग|घटाव|विशेषण'],['guitar|flute|tabla|camera','गिटार|बाँसुरी|तबला|कैमरा'],
+['Mercury|Venus|Mars|Moon','बुध|शुक्र|मंगल|चंद्रमा'],['wheat|rice|maize|cement','गेहूँ|चावल|मक्का|सीमेंट'],['doctor|teacher|farmer|hospital','डॉक्टर|शिक्षक|किसान|अस्पताल']],[
+['2|3|5|9','2|3|5|9'],['16|25|36|40','16|25|36|40'],['Delhi|Patna|Jaipur|Kathmandu','दिल्ली|पटना|जयपुर|काठमांडू'],
+['oxygen|nitrogen|hydrogen|granite','ऑक्सीजन|नाइट्रोजन|हाइड्रोजन|ग्रेनाइट'],['noun|verb|adverb|fraction','संज्ञा|क्रिया|क्रियाविशेषण|भिन्न'],['Tagore|Premchand|Kabir|Tendulkar','टैगोर|प्रेमचंद|कबीर|तेंदुलकर'],
+['12|18|24|29','12|18|24|29'],['solid|liquid|gas|energy','ठोस|तरल|गैस|ऊर्जा'],['Amazon|Nile|Sahara|Ganga','अमेज़न|नील|सहारा|गंगा'],
+['triangle|rectangle|pentagon|sphere','त्रिभुज|आयत|पंचभुज|गोला'],['January|March|July|Monday','जनवरी|मार्च|जुलाई|सोमवार'],['kilogram|gram|tonne|litre','किलोग्राम|ग्राम|टन|लीटर']]];
+var TFQ=[[
+['The sun rises in the east.','सूरज पूरब में उगता है।',1],['A week has 8 days.','सप्ताह में 8 दिन होते हैं।',0],['Water freezes into ice.','पानी जमकर बर्फ़ बनता है।',1],
+['Fish can live on land.','मछली ज़मीन पर रह सकती है।',0],['Cow gives us milk.','गाय हमें दूध देती है।',1],['The moon makes its own light.','चंद्रमा अपनी रोशनी खुद बनाता है।',0],
+['Plants need sunlight.','पौधों को धूप चाहिए।',1],['2 + 2 = 5','2 + 2 = 5',0],['An elephant is bigger than a dog.','हाथी कुत्ते से बड़ा होता है।',1],
+['Ice is hot.','बर्फ़ गर्म होती है।',0],['Birds have feathers.','पक्षियों के पंख होते हैं।',1],['We write with our feet.','हम पैरों से लिखते हैं।',0]],[
+['India has 28 states.','भारत में 28 राज्य हैं।',1],['Patna is the capital of Bihar.','पटना बिहार की राजधानी है।',1],['The heart pumps blood.','हृदय रक्त पंप करता है।',1],
+['The Ganga flows in Kerala.','गंगा केरल में बहती है।',0],['Sound travels faster than light.','ध्वनि प्रकाश से तेज़ चलती है।',0],['Plants give out oxygen in daylight.','पौधे दिन में ऑक्सीजन छोड़ते हैं।',1],
+['A triangle has four sides.','त्रिभुज की चार भुजाएँ होती हैं।',0],['Diamond is the hardest natural material.','हीरा सबसे कठोर प्राकृतिक पदार्थ है।',1],['Mount Everest is in Africa.','माउंट एवरेस्ट अफ़्रीका में है।',0],
+['Water boils at 100 degrees Celsius.','पानी 100 डिग्री सेल्सियस पर उबलता है।',1],['There are 7 days in a week.','सप्ताह में 7 दिन होते हैं।',1],['The Earth is flat.','पृथ्वी चपटी है।',0]],[
+['India became free in 1947.','भारत 1947 में आज़ाद हुआ।',1],['Dr. Ambedkar wrote the Indian Constitution.','डॉ. अंबेडकर ने भारतीय संविधान लिखा।',1],['The square root of 169 is 13.','169 का वर्गमूल 13 है।',1],
+['Jupiter is smaller than Earth.','बृहस्पति पृथ्वी से छोटा है।',0],['An adult human has 206 bones.','वयस्क मनुष्य में 206 हड्डियाँ होती हैं।',1],['Gold has the symbol Ag.','सोने का चिह्न Ag है।',0],
+['1 is a prime number.','1 एक अभाज्य संख्या है।',0],['The Nile is the longest river in the world.','नील दुनिया की सबसे लंबी नदी है।',1],['Vitamin D comes from sunlight.','विटामिन D धूप से मिलता है।',1],
+['A cricket team has 12 players.','क्रिकेट टीम में 12 खिलाड़ी होते हैं।',0],['Light travels about 3 lakh km per second.','प्रकाश लगभग 3 लाख किमी प्रति सेकंड चलता है।',1],['Rabindranath Tagore wrote the national anthem.','राष्ट्रगान रवींद्रनाथ टैगोर ने लिखा।',1]]];
+function mkOdd(L){var hi=LS.lang=='hi';return shuf(ODD[L>2?2:L]).slice(0,L==3?15:GQS).map(function(x){var o=(hi?x[1]:x[0]).split('|');return{p:tx('Which one is different?'),o:shuf(o),c:o[3]}})}
+function mkTf(L){var hi=LS.lang=='hi',Y=tx('True'),N=tx('False');return shuf(TFQ[L>2?2:L]).slice(0,L==3?15:GQS).map(function(x){return{p:hi?x[1]:x[0],o:[Y,N],c:x[2]?Y:N,tf:1}})}
+GAMES.push({k:'odd',e:'🧩',n:'Odd One Out',d:'Find the one that does not belong',lv:['Easy','Medium','Hard'],mk:mkOdd});
+GAMES.push({k:'tf',e:'⚡',n:'True or False',d:'Quick yes-no questions',lv:['Easy','Medium','Hard'],mk:mkTf});
+GSEC.odd='1yfejdh';GSEC.tf='hnidvs';
+/* ---------- prizes for winners ---------- */
+var MED=[['','',''],['🥇','Gold','Perfect! Every answer right.'],['🥈','Silver','Great going!'],['🥉','Bronze','Good try, keep playing!']];
+var RANK=[[0,'New player','🌱'],[1,'Rising star','⭐'],[4,'Star player','🌟'],[9,'Champion','🏅'],[15,'Champion of AVG','🏆'],[22,'Legend','👑']];
+function medFor(sc,tot){var p=tot?sc/tot:0;return p>=1?1:p>=.8?2:p>=.6?3:0}
+function gMed(){return LS.gmd||(LS.gmd={})}
+function gSetMed(k,L,m){if(!m)return 0;var g=gMed(),key=gKey(k,L),old=g[key]||9;if(m<old){g[key]=m;save();return 1}return 0}
+function medCount(){var g=gMed(),n=0;for(var k in g)if(g[k])n++;return n}
+function goldCount(){var g=gMed(),n=0;for(var k in g)if(g[k]==1)n++;return n}
+function myRank(){var n=medCount(),r=RANK[0];RANK.forEach(function(x){if(n>=x[0])r=x});return r}
+var gDone21=gDone;
+gDone=function(){var tot=G2.mem?G2.np:G2.q.length,m=medFor(G2.sc,tot);G2.med=m;G2.nw=gSetMed(G2.k,G2.L,m);gDone21.apply(this,arguments)};
+function vPrz(){var g=gMed(),r=myRank(),tot=GAMES.length*3,n=medCount();
+var h='<div class="przH"><div class="przR">'+r[2]+'</div><div><b>'+tx(r[1])+'</b><small>'+n+' '+tx('medals won')+' · '+goldCount()+' 🥇</small></div></div>'+
+'<div class="card"><h2>'+ic('trophy')+tx('My prize shelf')+'</h2><div class="bar"><i style="width:'+Math.round(n/tot*100)+'%"></i></div><p class="mut" style="margin:8px 0 0">'+n+' / '+tot+' '+tx('levels won')+'</p></div>';
+h+='<div class="card"><h2>'+ic('medal')+tx('Medals')+'</h2><table class="przT"><tr><th>'+tx('Game')+'</th><th>'+tx('Easy')+'</th><th>'+tx('Medium')+'</th><th>'+tx('Hard')+'</th><th>🏆</th></tr>'+
+GAMES.map(function(x){return'<tr><td><span>'+x.e+'</span> '+tx(x.n)+'</td>'+[0,1,2,3].map(function(L){var m=g[gKey(x.k,L)];return'<td>'+(m?MED[m][0]:'<i class="dsh">–</i>')+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>';
+h+='<div class="card"><h2>'+ic('spark')+tx('How to win')+'</h2><ul class="przL"><li><b>🥇 '+tx('Gold')+'</b> — '+tx('every answer right')+'</li><li><b>🥈 '+tx('Silver')+'</b> — '+tx('8 out of 10 or better')+'</li><li><b>🥉 '+tx('Bronze')+'</b> — '+tx('6 out of 10 or better')+'</li></ul><p class="mut">'+tx('Your best medal for each level is kept forever.')+'</p></div>';
+h+='<div class="card"><h2>'+ic('star')+tx('Titles')+'</h2><div class="rnk">'+RANK.map(function(x){return'<div class="'+(x[1]==r[1]?'on':'')+'"><span>'+x[2]+'</span><b>'+tx(x[1])+'</b><small>'+x[0]+'+</small></div>'}).join('')+'</div></div>';
+return h+'<button class="btn g full" onclick="G2=null;R(1)">'+ic('back','s')+tx('All games')+'</button>'}
+var gHome21=gHome;
+gHome=function(){var r=myRank(),n=medCount();
+return'<div class="card today"><h2>'+ic('game')+tx('Games')+'</h2><div class="sub">'+tx('Play, learn and beat your best score.')+'</div></div>'+
+'<button class="przB" onclick="G2={prz:1};R(1);scrollTo(0,0)"><span class="przR sm">'+r[2]+'</span><span><b>'+tx(r[1])+'</b><small>'+n+' '+tx('medals won')+' · '+tx('tap to see your prizes')+'</small></span>'+ic('trophy')+'</button>'+
+gHome21.apply(this,arguments).replace('<div class="card today"><h2>'+ic('game')+tx('Games')+'</h2><div class="sub">'+tx('Play, learn and beat your best score.')+'</div></div>','')};
+var vGame21=vGame;
+vGame=function(){if(G2&&G2.prz)return vPrz();
+if(G2&&G2.done!=null&&!G2.mem===false){}
+if(G2&&G2.done!=null){var tot=G2.mem?G2.np:G2.q.length,m=G2.med||0,pf=m==1;
+return'<div class="card przW">'+(m?'<div class="przM'+(G2.nw?' nw':'')+'">'+MED[m][0]+'</div>':'<div class="przM sad">🎯</div>')+
+'<b class="przT2">'+tx(m?MED[m][1]+' medal!':'Nice try!')+'</b><div class="score" style="margin:6px 0"><b>'+G2.sc+'/'+tot+'</b></div>'+
+'<p class="mut">'+tx(m?MED[m][2]:'Play again to win a medal.')+'</p>'+
+(G2.nw?'<div class="mstr" style="display:inline-block;margin:6px 0">'+tx('NEW BEST')+'</div>':'')+
+'<div class="mut" style="font-size:13px">'+G2.done+' '+tx('seconds')+(G2.mem?' · '+G2.mv+' '+tx('moves'):'')+(G2.L==3?' · '+tx('MASTER'):'')+'</div>'+
+'<div class="row" style="margin-top:14px"><button class="btn g" onclick="G2={pre:\''+G2.k+'\'};R(1)">'+tx('Back')+'</button><button class="btn" onclick="gStart(\''+G2.k+'\','+G2.L+')">'+tx('Play again')+'</button></div>'+
+'<button class="btn y full" style="margin-top:10px" onclick="G2={prz:1};R(1)">'+ic('trophy','s')+tx('My prize shelf')+'</button></div>'}
+return vGame21.apply(this,arguments)};
+/* ---------- better AI screen ---------- */
+var AIQA=[['📖','Explain this simply','इसे आसान भाषा में समझाओ'],['🪜','Solve it step by step','स्टेप बाय स्टेप हल करो'],['❓','Make 5 practice questions','5 अभ्यास प्रश्न बनाओ'],['✅','Check my answer','मेरा जवाब जाँचो']];
+function aiQA(i){var x=AIQA[i],q=document.getElementById('aiq');if(!q)return;var t=LS.lang=='hi'?x[2]:x[1];q.value=q.value?q.value.replace(/\s*$/,'')+'\n'+t:t;q.focus();aiGrow(q)}
+function aiAgain(){var l=AIM&&AIM.l||[],i=l.length-1;while(i>=0&&l[i].r!='u')i--;if(i<0)return;var t=l[i].t;aiSend(t+'\n\n'+(LS.lang=='hi'?'कृपया इसे और आसान शब्दों में, अलग तरीके से समझाओ।':'Please explain this again in a different, simpler way.'))}
+var vAI21=vAI;
+vAI=function(){var h=vAI21.apply(this,arguments);if(!aiOK())return h;
+var qa='<div class="aiQA">'+AIQA.map(function(x,i){return'<button onclick="aiQA('+i+')"><em>'+x[0]+'</em>'+esc(LS.lang=='hi'?x[2]:x[1])+'</button>'}).join('')+'</div>';
+h=h.replace('<div class="aiBar">',qa+'<div class="aiBar">');
+var last=AIM&&AIM.l&&AIM.l[AIM.l.length-1];
+if(last&&last.r=='a')h=h.replace('<p class="aiNote">','<button class="btn g sm aiAg" onclick="aiAgain()">'+ic('spark','s')+tx('Explain differently')+'</button><p class="aiNote">');
+return h};
+/* ---------- two more things in Coming soon ---------- */
+SOON.push(['School bus live location','bus']);SOON.push(['Talk to the AI helper by voice','mic']);
+Object.assign(H,{'Odd One Out':'अलग कौन','Find the one that does not belong':'जो मेल न खाए उसे ढूँढ़ें','Which one is different?':'इनमें से अलग कौन सा है?',
+'True or False':'सही या ग़लत','Quick yes-no questions':'झटपट हाँ-ना वाले सवाल','True':'सही','False':'ग़लत',
+'My prize shelf':'मेरी इनाम अलमारी','medals won':'पदक जीते','levels won':'लेवल जीते','Medals':'पदक','Game':'खेल','How to win':'कैसे जीतें','Gold':'स्वर्ण','Silver':'रजत','Bronze':'काँस्य',
+'every answer right':'हर जवाब सही','8 out of 10 or better':'10 में 8 या उससे ज़्यादा','6 out of 10 or better':'10 में 6 या उससे ज़्यादा','Your best medal for each level is kept forever.':'हर लेवल का सबसे अच्छा पदक हमेशा सुरक्षित रहता है।',
+'Titles':'उपाधियाँ','New player':'नया खिलाड़ी','Rising star':'उभरता सितारा','Star player':'स्टार खिलाड़ी','Champion':'चैंपियन','Champion of AVG':'AVG का चैंपियन','Legend':'दिग्गज',
+'tap to see your prizes':'इनाम देखने के लिए दबाएँ','Gold medal!':'स्वर्ण पदक!','Silver medal!':'रजत पदक!','Bronze medal!':'काँस्य पदक!','Nice try!':'अच्छी कोशिश!',
+'Perfect! Every answer right.':'शानदार! हर जवाब सही।','Great going!':'बहुत बढ़िया!','Good try, keep playing!':'अच्छा प्रयास, खेलते रहिए!','Play again to win a medal.':'पदक जीतने के लिए फिर खेलें।','NEW BEST':'नया रिकॉर्ड',
+'Explain this simply':'इसे आसान भाषा में समझाओ','Solve it step by step':'स्टेप बाय स्टेप हल करो','Make 5 practice questions':'5 अभ्यास प्रश्न बनाओ','Check my answer':'मेरा जवाब जाँचो','Explain differently':'दूसरे तरीके से समझाओ',
+'School bus live location':'स्कूल बस की लाइव लोकेशन','Talk to the AI helper by voice':'AI सहायक से बोलकर बात करें'});
+V5.Z=function(){return vAI()};
 </script></body></html>
