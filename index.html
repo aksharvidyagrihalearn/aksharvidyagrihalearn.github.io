@@ -769,6 +769,84 @@ body.cs-g .card,body.cs-g .gmc,body.cs-g .pk{background:var(--glass);backdrop-fi
 .aiQA button:active{transform:scale(.96)}
 .aiQA em{font-style:normal;font-size:15px}
 .aiAg{display:flex;margin:4px auto 0}
+/* ---- v22: APK download ---- */
+.apkC .apkT{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.apkC .apkT h2{margin:0 0 2px;display:block}
+.apkC .apkI{flex:0 0 auto;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#16a34a,#0d9488);box-shadow:0 6px 16px rgba(13,148,136,.3)}
+.apkC .apkI svg{width:24px;height:24px}
+.apkS{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--lt,rgba(127,127,127,.09))}
+.apkS b{display:block;font-size:13px;margin-bottom:6px}
+.apkS ol{margin:0;padding-left:18px;font-size:13.5px;line-height:1.75}
+.apkS .mut{margin:8px 0 0;font-size:12.5px}
+.apkR{margin-top:12px;align-items:center}
+.apkR .mut{align-self:center;font-size:12.5px}
+.apkLn{margin-top:18px;padding-top:14px;border-top:1px dashed rgba(127,127,127,.3)}
+.apkLn b{display:block;font-size:13.5px;margin-bottom:4px}
+.apkPb{height:6px;border-radius:6px;background:rgba(127,127,127,.18);overflow:hidden;margin:10px 0 4px}
+.apkPb i{display:block;height:100%;width:40%;border-radius:6px;background:linear-gradient(90deg,#16a34a,#0d9488);animation:apkpb 1.1s ease-in-out infinite}
+@keyframes apkpb{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+/* ---- v23: secret rewards ---- */
+.rwHd{text-align:center}
+.rwHd h2{justify-content:center}
+.rwBig{font:600 52px Fraunces,Georgia,serif;line-height:1;margin:6px 0 4px}
+.rwBig small{font-size:22px;opacity:.5}
+.rwDe{font-size:26px;letter-spacing:4px;margin-bottom:6px}
+.rwBar{height:8px;border-radius:8px;background:rgba(127,127,127,.18);overflow:hidden;margin:10px 0 8px}
+.rwBar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#f59e0b,#f2d27f,#fff6d6);transition:width .6s cubic-bezier(.3,0,.2,1)}
+.rwG{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.rwC{border-radius:16px;padding:14px 12px;text-align:center;background:var(--cd,#fff);border:1px solid rgba(127,127,127,.18);opacity:.6}
+.rwC.on{opacity:1;cursor:pointer;border-color:rgba(245,158,11,.45);box-shadow:0 4px 14px rgba(245,158,11,.14)}
+.rwC.on:active{transform:scale(.97)}
+.rwC .rwE{display:block;font-size:30px;line-height:1.3}
+.rwC b{display:block;font-size:13.5px;margin:2px 0 3px}
+.rwC small{display:block;font-size:11.5px;opacity:.72;line-height:1.45}
+.rwPop{text-align:center;padding:4px 2px}
+.rwPop span{display:block;font-size:54px;line-height:1.2}
+.rwPop h2{justify-content:center;margin:4px 0 6px}
+.rwBx .rwBm{font:600 16px Fraunces,Georgia,serif;margin:6px 0}
+.rwB{margin-bottom:12px}
+.ghr{display:flex;justify-content:flex-end;margin:0 0 8px}
+.qopt.gone{opacity:.22;text-decoration:line-through;pointer-events:none}
+.rcBig{font:700 24px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:2px;padding:12px;border-radius:14px;background:var(--lt,rgba(127,127,127,.1));margin:10px 0}
+.rcL{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.rcI{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:14px;background:var(--lt,rgba(127,127,127,.09))}
+.rcI b{display:block;font:700 15px ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px}
+.rcI small{display:block;font-size:11.5px;opacity:.72}
+.rcI .row{flex:0 0 auto;gap:6px}
+body.rw-gold .rwBig,body.rw-gold .hb b,body.rw-gold .me b{background:linear-gradient(180deg,#fff6d6,#e0a92a);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.rw-crown .av2.bg::after{content:'👑';position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:18px}
+body.rw-crown .av2.bg{position:relative;overflow:visible}
+body.rw-fire .av2.bg{box-shadow:0 0 0 2px #f59e0b,0 0 14px 2px rgba(245,158,11,.55)}
+/* ---- v24: grouped More menu + Today's classes ---- */
+.mgh{display:flex;align-items:center;gap:7px;font:800 11.5px Figtree,sans-serif;letter-spacing:1.4px;text-transform:uppercase;opacity:.55;margin:20px 0 9px}
+.mgh:first-of-type{margin-top:2px}
+.mgh svg{width:14px;height:14px}
+.tdc .cl3{display:flex;align-items:center;gap:12px;padding:9px 2px;border-bottom:1px solid rgba(127,127,127,.11)}
+.tdc .cl3:last-of-type{border-bottom:0}
+.tdc .tm3{font:600 12.5px Figtree,sans-serif;opacity:.6;width:50px;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.tdc .sj3{flex:1;min-width:0}
+.tdc .sj3 b{display:block;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tdc .nw{background:linear-gradient(90deg,rgba(37,99,217,.12),transparent 85%);border-radius:12px;padding-left:9px;margin-left:-9px;border-bottom-color:transparent}
+.tdc .nw .tm3{color:#2563d9;opacity:1}
+.tdc .pill3{font:800 9.5px Figtree,sans-serif;letter-spacing:1px;text-transform:uppercase;background:#2563d9;color:#fff;border-radius:20px;padding:3px 9px;flex:0 0 auto}
+.tdc .dn{opacity:.42}
+.tdc .dn .sj3 b{text-decoration:line-through}
+/* ---- v25: marks graph ---- */
+.mkTop{display:flex;align-items:flex-end;gap:16px;margin:2px 0 12px}
+.mkBig{font:600 38px/1 Fraunces,Georgia,serif}
+.mkBig small{display:block;font:600 11px Figtree,sans-serif;letter-spacing:.8px;text-transform:uppercase;opacity:.55;color:var(--tx,inherit);margin-top:4px}
+.mkDl{font:700 15px Figtree,sans-serif;padding-bottom:4px;opacity:.7}
+.mkDl.up{color:#16a34a;opacity:1}
+.mkDl.dn{color:#e11d48;opacity:1}
+.mkDl small{display:block;font-weight:600;font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;opacity:.6;color:var(--tx,inherit);margin-top:3px}
+.mkSeg{margin-bottom:14px}
+.mkBars{display:flex;flex-direction:column;gap:9px}
+.mkR{display:flex;align-items:center;gap:10px}
+.mkN{flex:0 0 84px;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mkT{flex:1;height:9px;border-radius:9px;background:rgba(127,127,127,.15);overflow:hidden}
+.mkT i{display:block;height:100%;border-radius:9px;transition:width .6s cubic-bezier(.3,0,.2,1)}
+.mkR b{flex:0 0 40px;text-align:right;font:700 13px Figtree,sans-serif;font-variant-numeric:tabular-nums}
+.mkFt{font-size:12.5px;margin-top:12px}
 </style></head><body><div id="app"></div><div id="intro" aria-hidden="true"><div class="ib"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div><div class="ipt" id="ipt"></div>
 <div class="icx"><div class="iem" id="iem"><i class="irp"></i><i class="irp r2"></i><i class="irp r3"></i><i class="ihalo"></i><div class="isw"><i></i><b></b></div>
 <svg viewBox="0 0 200 200"><defs><linearGradient id="igg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset=".45" stop-color="#f2c75c"/><stop offset="1" stop-color="#a87a22"/></linearGradient></defs>
@@ -2210,4 +2288,356 @@ Object.assign(H,{'Odd One Out':'अलग कौन','Find the one that does not
 'Explain this simply':'इसे आसान भाषा में समझाओ','Solve it step by step':'स्टेप बाय स्टेप हल करो','Make 5 practice questions':'5 अभ्यास प्रश्न बनाओ','Check my answer':'मेरा जवाब जाँचो','Explain differently':'दूसरे तरीके से समझाओ',
 'School bus live location':'स्कूल बस की लाइव लोकेशन','Talk to the AI helper by voice':'AI सहायक से बोलकर बात करें'});
 V5.Z=function(){return vAI()};
+/* ================= v22: APK download section ================= */
+var APKMAX=5200000,APKUP=0;
+(function(){var t={'Download the app':'ऐप डाउनलोड करें','App download (APK)':'ऐप डाउनलोड (APK)','How to install':'कैसे इंस्टॉल करें','Share with others':'दूसरों को भेजें','downloads':'डाउनलोड','Downloading…':'डाउनलोड हो रहा है…','Uploading… keep this page open.':'अपलोड हो रहा है… यह पेज खुला रखें।','Choose APK file':'APK फ़ाइल चुनें','Remove':'हटाएँ','Version':'वर्ज़न','Save':'सेव करें','Save link':'लिंक सेव करें','Android app':'एंड्रॉइड ऐप',
+'Install the app on your phone. Notices and homework come faster and you do not need to open the website every time.':'ऐप को फ़ोन में इंस्टॉल करें। सूचना और गृहकार्य जल्दी मिलते हैं और हर बार वेबसाइट खोलने की ज़रूरत नहीं पड़ती।',
+'Press Download. The file is saved in Downloads.':'डाउनलोड दबाएँ। फ़ाइल Downloads में सेव हो जाएगी।',
+'Open the file. The phone will ask to allow install from this source — press Allow.':'फ़ाइल खोलें। फ़ोन पूछेगा कि इस जगह से इंस्टॉल करने दें — Allow दबाएँ।',
+'Press Install. The app is ready.':'Install दबाएँ। ऐप तैयार है।',
+'This app is not on the Play Store, so the phone shows a warning. That is normal.':'यह ऐप प्ले स्टोर पर नहीं है, इसलिए फ़ोन चेतावनी दिखाता है। यह सामान्य है।',
+'On iPhone the APK does not work. Open this page in Safari, press Share and choose Add to Home Screen.':'आईफ़ोन पर APK नहीं चलता। इस पेज को Safari में खोलें, Share दबाएँ और Add to Home Screen चुनें।',
+'Saved in Downloads. Open the file to install.':'Downloads में सेव हो गया। इंस्टॉल करने के लिए फ़ाइल खोलें।',
+'Download failed. Check the internet and try again.':'डाउनलोड नहीं हुआ। इंटरनेट देखकर दोबारा कोशिश करें।',
+'The app file is missing. Ask the school to upload it again.':'ऐप फ़ाइल नहीं मिली। विद्यालय से दोबारा अपलोड करने को कहें।',
+'Choose a file whose name ends in .apk':'ऐसी फ़ाइल चुनें जिसका नाम .apk पर ख़त्म होता है',
+'The file is too big. Keep it under 5 MB.':'फ़ाइल बहुत बड़ी है। 5 MB से कम रखें।',
+'App file uploaded.':'ऐप फ़ाइल अपलोड हो गई।',
+'Upload failed. Check the internet and try again.':'अपलोड नहीं हुआ। इंटरनेट देखकर दोबारा कोशिश करें।',
+'Link copied.':'लिंक कॉपी हो गया।',
+'Remove the app download':'ऐप डाउनलोड हटाएँ',
+'Keep the file under 5 MB. A bigger file is slow for parents on a weak network.':'फ़ाइल 5 MB से कम रखें। बड़ी फ़ाइल कमज़ोर नेटवर्क वाले अभिभावकों के लिए धीमी पड़ती है।',
+'Nothing is set yet, so the download section is hidden.':'अभी कुछ सेट नहीं है, इसलिए डाउनलोड सेक्शन छिपा है।',
+'A file is uploaded.':'एक फ़ाइल अपलोड है।','A link is set.':'एक लिंक सेट है।',
+'Or use a link instead (recommended)':'या इसकी जगह लिंक दें (बेहतर)',
+'Put the APK in your GitHub repo next to index.html, then paste its link here. It costs no database space and downloads faster.':'APK को GitHub में index.html के बगल में रखें, फिर उसका लिंक यहाँ डालें। इससे डेटाबेस की जगह नहीं लगती और डाउनलोड तेज़ होता है।',
+'The link must start with https://':'लिंक https:// से शुरू होना चाहिए',
+'Short note (optional)':'छोटा नोट (ज़रूरी नहीं)','What is new in this version':'इस वर्ज़न में क्या नया है','No internet.':'इंटरनेट नहीं है।'};
+for(var k in t)if(!H[k])H[k]=t[k]})();
+function apkA(){return(D.cfg||{}).apk||null}
+function apkOn(){var a=apkA();return a&&(a.has||a.url)?a:null}
+function apkMB(n){n=+n||0;return n>=1048576?(n/1048576).toFixed(1)+' MB':n?Math.round(n/1024)+' KB':''}
+function apkStd(){try{return!!(matchMedia('(display-mode: standalone)').matches||navigator.standalone||String(document.referrer).indexOf('android-app://')==0)}catch(e){return false}}
+function apkIos(){return/iphone|ipad|ipod/i.test(navigator.userAgent||'')}
+function apkDate(){try{return new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}catch(e){return new Date().toDateString()}}
+function apkCard(){var a=apkOn();if(!a||apkStd())return'';
+var io=apkIos(),v=a.v?'v'+esc(String(a.v)):'',sz=a.has?apkMB(a.sz):'',
+meta=[tx('Android app'),v,sz,a.d?esc(a.d):''].filter(function(x){return x}).join(' • '),
+steps=io?'<li>'+tx('On iPhone the APK does not work. Open this page in Safari, press Share and choose Add to Home Screen.')+'</li>'
+:'<li>'+tx('Press Download. The file is saved in Downloads.')+'</li><li>'+tx('Open the file. The phone will ask to allow install from this source — press Allow.')+'</li><li>'+tx('Press Install. The app is ready.')+'</li>';
+return'<div class="card apkC"><div class="apkT"><span class="apkI">'+ic('download')+'</span><div><h2>'+tx('Download the app')+'</h2><div class="mut">'+meta+'</div></div></div>'+
+'<p class="mut">'+(a.note?esc(a.note):tx('Install the app on your phone. Notices and homework come faster and you do not need to open the website every time.'))+'</p>'+
+(io?'':'<button class="btn full" id="apkbt" onclick="apkGet()">'+ic('download','s')+tx('Download the app')+'</button>')+
+'<div class="apkS"><b>'+tx('How to install')+'</b><ol>'+steps+'</ol>'+(io?'':'<p class="mut">'+tx('This app is not on the Play Store, so the phone shows a warning. That is normal.')+'</p>')+'</div>'+
+'<div class="row apkR"><button class="btn g sm" onclick="apkShare()">'+ic('send','s')+tx('Share with others')+'</button>'+(a.n?'<span class="mut">'+a.n+' '+tx('downloads')+'</span>':'')+'</div></div>'}
+function apkRst(b){if(!b)return;b.disabled=false;b.innerHTML=ic('download','s')+tx('Download the app')}
+function apkGet(){var a=apkOn();if(!a)return;
+if(a.url){try{window.open(a.url,'_blank','noopener')}catch(e){location.href=a.url}apkBump();return}
+if(!DB){toast(tx('No internet.'));return}
+var b=document.getElementById('apkbt'),set=function(t){if(b)b.innerHTML=t};
+if(b)b.disabled=true;set(tx('Downloading…'));
+var x=new XMLHttpRequest();x.open('GET',DB+'/pics/apkfile.json');
+x.onprogress=function(e){var p=e.lengthComputable&&e.total?Math.round(e.loaded/e.total*100)+'%':apkMB(e.loaded);set(tx('Downloading…')+' '+p)};
+x.onerror=function(){apkRst(b);toast(tx('Download failed. Check the internet and try again.'))};
+x.onload=function(){apkRst(b);var d;try{d=JSON.parse(x.responseText)}catch(e){d=null}
+if(typeof d!='string'||d.indexOf('base64,')<0){toast(tx('The app file is missing. Ask the school to upload it again.'));return}
+try{var i=d.indexOf(','),bs=atob(d.slice(i+1)),n=bs.length,u=new Uint8Array(n),j=0;
+for(;j<n;j++)u[j]=bs.charCodeAt(j);
+var bl=new Blob([u],{type:'application/vnd.android.package-archive'}),ur=URL.createObjectURL(bl),el=document.createElement('a');
+el.href=ur;el.download='AksharVidyaGriha'+(a.v?'-v'+String(a.v).replace(/[^\w.-]/g,''):'')+'.apk';
+document.body.appendChild(el);el.click();el.parentNode.removeChild(el);
+setTimeout(function(){try{URL.revokeObjectURL(ur)}catch(e){}},90000);
+toast(tx('Saved in Downloads. Open the file to install.'));apkBump()}
+catch(e){toast(tx('Download failed. Check the internet and try again.'))}};
+x.send()}
+function apkBump(){if(!DB)return;var a=apkA();if(!a)return;var n=(+a.n||0)+1;a.n=n;
+fetch(DB+'/cfg/apk/n.json',{method:'PUT',body:JSON.stringify(n)}).catch(function(){})}
+function apkShare(){var u=String(location.href).split('#')[0],t='Akshar Vidya Griha',m=tx('Download the app')+' — '+t+'\n'+u;
+if(navigator.share){navigator.share({title:t,text:tx('Download the app'),url:u}).catch(function(){});return}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){toast(tx('Link copied.'))},function(){prompt(t,u)});return}
+prompt(t,u)}
+/* ---- owner / admin side ---- */
+function apkAdmOk(){return!!(U&&(U.own||U.role=='admin'))}
+function apkAdm(){if(!apkAdmOk())return'';var a=apkA()||{},
+st=a.has?tx('A file is uploaded.')+' '+apkMB(a.sz):a.url?tx('A link is set.'):tx('Nothing is set yet, so the download section is hidden.');
+return'<div class="card"><h2>'+ic('download')+tx('App download (APK)')+'</h2>'+
+'<p class="mut">'+st+(a.d?' • '+esc(a.d):'')+(a.n?' • '+a.n+' '+tx('downloads'):'')+'</p>'+
+(APKUP?'<div class="apkPb"><i></i></div><p class="mut">'+tx('Uploading… keep this page open.')+'</p>'
+:'<div class="row"><span class="btn sm fp">'+ic('plus','s')+tx('Choose APK file')+'<input type="file" accept=".apk,application/vnd.android.package-archive" onchange="apkUp(this)"></span>'+((a.has||a.url)?'<button class="btn g sm" id="apkrm" onclick="apkDel()">'+tx('Remove')+'</button>':'')+'</div>')+
+'<p class="mut" style="margin-top:10px">'+tx('Keep the file under 5 MB. A bigger file is slow for parents on a weak network.')+'</p>'+
+'<label class="f">'+tx('Version')+'</label>'+fI('apkv','hash','1.0','',' value="'+esc(a.v||'')+'"')+
+'<label class="f">'+tx('Short note (optional)')+'</label>'+fI('apkn','info',tx('What is new in this version'),'',' value="'+esc(a.note||'')+'"')+
+'<button class="btn g sm" id="apksv" onclick="apkSv()">'+tx('Save')+'</button>'+
+'<div class="apkLn"><b>'+tx('Or use a link instead (recommended)')+'</b><p class="mut">'+tx('Put the APK in your GitHub repo next to index.html, then paste its link here. It costs no database space and downloads faster.')+'</p>'+
+fI('apku','globe','https://aksharvidyagrihalearn.github.io/app.apk','',' value="'+esc(a.url||'')+'"')+
+'<button class="btn g sm" id="apklk" onclick="apkLk()">'+tx('Save link')+'</button></div></div>'}
+function apkUp(el){var f=el.files&&el.files[0];el.value='';if(!f)return;
+if(!/\.apk$/i.test(f.name||'')){toast(tx('Choose a file whose name ends in .apk'));return}
+if(f.size>APKMAX){toast(tx('The file is too big. Keep it under 5 MB.'));return}
+if(!DB){toast(tx('No internet.'));return}
+var r=new FileReader();APKUP=1;R();
+r.onerror=function(){APKUP=0;R();toast(tx('Upload failed. Check the internet and try again.'))};
+r.onload=function(){fetch(DB+'/pics/apkfile.json',{method:'PUT',body:JSON.stringify(r.result)}).then(function(x){
+if(!x.ok)throw 0;var a=Object.assign({},apkA()||{});a.has=1;a.sz=f.size;a.t=Date.now();a.d=apkDate();delete a.url;if(!a.v)a.v='1.0';
+APKUP=0;cset('cfg/apk',a);toast(tx('App file uploaded.'))},function(){APKUP=0;R();toast(tx('Upload failed. Check the internet and try again.'))})};
+r.readAsDataURL(f)}
+function apkSv(){var a=Object.assign({},apkA()||{});a.v=V('apkv')||'1.0';a.note=V('apkn');if(!a.note)delete a.note;cset('cfg/apk',a);toast(tx('Save')+' ✓')}
+function apkLk(){var u=V('apku'),a=Object.assign({},apkA()||{});
+if(u&&!/^https:\/\//i.test(u)){toast(tx('The link must start with https://'));return}
+if(!u){delete a.url;cset('cfg/apk',a);toast(tx('Save')+' ✓');return}
+a.url=u;a.has=0;a.sz=0;a.t=Date.now();a.d=apkDate();if(!a.v)a.v='1.0';
+cset('cfg/apk',a);if(DB)fetch(DB+'/pics/apkfile.json',{method:'PUT',body:'null'}).catch(function(){});
+toast(tx('Save')+' ✓')}
+function apkDel(){cfm(tx('Remove the app download')+'?',function(){cset('cfg/apk',null);
+if(DB)fetch(DB+'/pics/apkfile.json',{method:'PUT',body:'null'}).catch(function(){})})}
+/* ---- put the cards on screen ---- */
+var vAb22=vAb;vAb=function(){return vAb22()+apkCard()};
+var login22=login;login=function(){var h=login22(),k='</main>',i=h.lastIndexOf(k);return i<0?h+apkCard():h.slice(0,i)+apkCard()+h.slice(i)};
+var vI22=vI;vI=function(){var h=vI22(),k='<div class="card"><h2>New accounts</h2>',i=h.indexOf(k);return i<0?h+apkAdm():h.slice(0,i)+apkAdm()+h.slice(i)};
+/* ================= v23: 15 secret rewards, teacher codes, hidden features ================= */
+var RSEC={gold:'qpv5ti',crown:'ucdvth',star2:'lscqt',fire:'wacwkg',aurora:'wyga81',galaxy:'j2l998',night:'4r9uis',master:'n16q8a',retry:'dehx5h',hint:'1nfifev',cbreak:'ru7207',cert2:'1348rmj',shield:'p5mrwv',box:'1bv7ppq',sound:'cfk911'};
+var RWD=[
+{k:'gold',e:'🏅',n:'Golden name',d:'Your name shines gold.'},
+{k:'crown',e:'👑',n:'Crown',d:'A crown sits on your photo.'},
+{k:'star2',e:'🌟',n:'Star student',d:'A star badge next to your name.'},
+{k:'fire',e:'🔥',n:'Fire ring',d:'A burning ring around your photo.'},
+{k:'aurora',e:'🌈',n:'Aurora theme',d:'A hidden rainbow theme in Settings.'},
+{k:'galaxy',e:'🌌',n:'Galaxy theme',d:'A hidden deep-space theme in Settings.'},
+{k:'night',e:'🦉',n:'Night owl',d:'A soft dark theme for reading at night.'},
+{k:'master',e:'🗝️',n:'Master key',d:'The Master level opens in every game.'},
+{k:'retry',e:'🔁',n:'Second chance',d:'One wrong answer is forgiven in every game.'},
+{k:'hint',e:'💡',n:'Hint power',d:'Three hints in every game.'},
+{k:'cbreak',e:'🕹️',n:'Code Breaker',d:'A hidden ninth game.'},
+{k:'cert2',e:'📜',n:'Player certificate',d:'Print a certificate with your own name.'},
+{k:'shield',e:'🛡️',n:'Streak shield',d:'One missed day will not break your streak.'},
+{k:'box',e:'🎁',n:'Mystery box',d:'A surprise waiting every day.'},
+{k:'sound',e:'🎵',n:'Sound pack',d:'Softer, nicer sounds for taps and wins.'}];
+function rwById(k){for(var i=0;i<RWD.length;i++)if(RWD[i].k==k)return RWD[i];return null}
+function rwMine(){var a=(U&&(byId(U.id)||{}).rwd)||LS.rwd||[];if(typeof a=='string')a=a.split(',');return Array.isArray(a)?a.filter(Boolean):[]}
+function rwHas(k){if(gOwn())return 1;return rwMine().indexOf(k)>=0}
+function rwCount(){return gOwn()?RWD.length:rwMine().filter(function(k){return!!rwById(k)}).length}
+function rwGive(k){if(!rwById(k))return 0;var a=rwMine().slice();if(a.indexOf(k)>=0)return 0;a.push(k);LS.rwd=a;save();if(U&&U.id)cset('users/'+U.id+'/rwd',a);ap();return 1}
+function rwDeco(){var s='';['crown','gold','star2','fire'].forEach(function(k){if(rwHas(k))s+=rwById(k).e});return s}
+/* ---- one box takes a game code, a reward code or a code a teacher made ---- */
+function gCode(){sheet('<div class="grab"></div><h2 style="margin:0 0 4px">'+ic('key')+tx('Secret code')+'</h2><p class="mut" style="margin:0 0 14px">'+tx('Type a code to unlock a Master level or a secret reward. Your teacher can give you one.')+'</p><input id="gsc" placeholder="AVG-••••-••••" autocomplete="off" style="text-transform:uppercase"><div id="gscm" class="mut" style="min-height:20px;font-size:13px"></div><button class="btn full" id="gscb" onclick="gCodeGo()">'+ic('key','s')+tx('Unlock')+'</button><button class="btn g full" style="margin-top:8px" onclick="closeOv()">'+tx('Close')+'</button>')}
+function gcMsg(t,bad){var m=document.getElementById('gscm');if(m){m.textContent=t;m.style.color=bad?'#b91c1c':'#15803d'}}
+function gcWin(t){gcMsg(t);sfx('ok');vib(30);R(1);setTimeout(closeOv,1400)}
+function gCodeGo(){var v=String(V('gsc')||'').trim().toUpperCase().replace(/\s+/g,''),h=gHash(v),hit='',rw='';
+if(!v){gcMsg(tx('Type the code first.'),1);return}
+Object.keys(GSEC).forEach(function(k){if(GSEC[k]==h)hit=k});
+Object.keys(RSEC).forEach(function(k){if(RSEC[k]==h)rw=k});
+if(rw){if(rwHas(rw)&&!gOwn()){gcMsg(tx('You already have this one.'),1);return}rwGive(rw);var r=rwById(rw);gcWin(r.e+' '+tx(r.n)+' — '+tx('unlocked!'));return}
+if(hit){var u=LS.gsec||(LS.gsec={});u[hit]=1;save();gcWin('🏆 '+tx(hit=='all'?'Every Master level is open!':'Master level unlocked!'));return}
+if(!/^AVG-[A-Z0-9-]{3,14}$/.test(v)){gcMsg(tx('That code did not work.'),1);sfx('err');return}
+if(!DB||!U){gcMsg(tx('That code did not work.'),1);sfx('err');return}
+var b=document.getElementById('gscb');if(b)b.disabled=true;gcMsg(tx('Checking…'));
+fetch(DB+'/rc/'+encodeURIComponent(v)+'.json').then(function(r){return r.json()}).then(function(o){
+if(b)b.disabled=false;
+if(!o||!rwById(o.r)){gcMsg(tx('That code did not work.'),1);sfx('err');return}
+var us=o.u||{};
+if(us[U.id]){gcMsg(tx('You have already used this code.'),1);return}
+if(Object.keys(us).length>=(+o.n||1)){gcMsg(tx('This code is finished. Ask for a new one.'),1);return}
+if(rwHas(o.r)&&!gOwn()){gcMsg(tx('You already have this one.'),1);return}
+fetch(DB+'/rc/'+encodeURIComponent(v)+'/u/'+U.id+'.json',{method:'PUT',body:'1'}).catch(function(){});
+rwGive(o.r);var r2=rwById(o.r);gcWin(r2.e+' '+tx(r2.n)+' — '+tx('unlocked!'))
+},function(){if(b)b.disabled=false;gcMsg(tx('No internet. Try again.'),1)})}
+/* ---- the reward vault ---- */
+function vRwd(){var n=rwCount(),pc=Math.round(n/RWD.length*100),de=rwDeco();
+var h='<button class="btn g sm" style="margin-bottom:12px" onclick="G2=null;R(1);scrollTo(0,0)">← '+tx('Back')+'</button>'+
+'<div class="card rwHd"><h2>'+ic('key')+tx('Secret rewards')+'</h2><div class="rwBig">'+n+'<small>/'+RWD.length+'</small></div>'+
+(de?'<div class="rwDe">'+de+'</div>':'')+
+'<div class="rwBar"><i style="width:'+pc+'%"></i></div><div class="sub">'+tx('Unlock these with a secret code from your teacher.')+'</div>'+
+'<button class="btn full" style="margin-top:12px" onclick="gCode()">'+ic('key','s')+tx('I have a code')+'</button></div>';
+if(rwHas('box'))h+=rwBoxCard();
+h+='<div class="rwG">'+RWD.map(function(r){var on=rwHas(r.k);
+return'<div class="rwC'+(on?' on':'')+'"'+(on?' onclick="rwOpen(\''+r.k+'\')"':'')+'><span class="rwE">'+(on?r.e:'🔒')+'</span><b>'+(on?tx(r.n):'• • • • •')+'</b><small>'+(on?tx(r.d):tx('Locked'))+'</small></div>'}).join('')+'</div>';
+return h}
+function rwOpen(k){var r=rwById(k);if(!r)return;
+var extra=k=='cert2'?'<button class="btn full" style="margin-top:12px" onclick="rwCert()">'+ic('cert','s')+tx('Print my certificate')+'</button>':
+k=='aurora'||k=='galaxy'||k=='night'?'<p class="mut">'+tx('Open Settings, Theme packs, and pick it.')+'</p>':
+k=='cbreak'?'<button class="btn full" style="margin-top:12px" onclick="closeOv();G2={pre:\'cbr\'};R(1)">'+tx('Play Code Breaker')+'</button>':'';
+sheet('<div class="grab"></div><div class="rwPop"><span>'+r.e+'</span><h2>'+tx(r.n)+'</h2><p class="mut">'+tx(r.d)+'</p>'+extra+'</div><button class="btn g full" style="margin-top:10px" onclick="closeOv()">'+tx('Close')+'</button>')}
+/* ---- mystery box ---- */
+var RBX=['Keep going, you are doing well.','A small step today beats a big plan tomorrow.','Ask one question in class today.','Teach something to a friend — you will learn it twice.','Read for ten minutes before bed.','Your best score is waiting to be beaten.','Hard sums get easy with practice.','Write neatly today and see the difference.'];
+function rwBoxCard(){var t=today(),done=(LS.rbx||{}).d==t,m=(LS.rbx||{}).m||'';
+return'<div class="card rwBx"><h2>🎁 '+tx('Mystery box')+'</h2>'+(done?'<p class="rwBm">'+tx(m)+'</p><p class="mut">'+tx('Come back tomorrow for a new one.')+'</p>':'<p class="mut">'+tx('Today’s box is still closed.')+'</p><button class="btn full" onclick="rwBox()">'+tx('Open the box')+'</button>')+'</div>'}
+function rwBox(){var m=RBX[Math.floor(Math.random()*RBX.length)],b=LS.rbx||(LS.rbx={});b.d=today();b.m=m;b.n=(+b.n||0)+1;save();sfx('ok');vib(30);celebrate({name:'🎁 '+tx(m),role:''},'quiz');R(1)}
+/* ---- the player certificate ---- */
+function rwCert(){closeOv();var nm=(typeof kid=='function'&&kid())||(U&&U.name)||'Student',
+n=rwCount(),g=typeof goldCount=='function'?goldCount():0,md=typeof medCount=='function'?medCount():0,
+r=typeof myRank=='function'?myRank():[0,'Player','⭐'],
+lg=(S.info||{}).logo?picSrc('logo'):'',dt=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}),
+d=document.createElement('div');d.id='prt';
+d.innerHTML='<div class="pg cert">'+(lg?'<img src="'+lg+'" alt="" style="width:70px;height:70px;object-fit:contain;display:block;margin:0 auto">':'')+
+'<h1>Akshar Vidya Griha</h1><div class="ad">Vill + PO - Dardha, PS - Goh, Dist. - Aurangabad, Bihar - 824203</div>'+
+'<h2 style="text-align:center;margin:26px 0 6px;font-family:Fraunces,Georgia,serif">Certificate of Achievement</h2>'+
+'<p style="text-align:center;font-size:15px">This is to certify that</p><p style="text-align:center;font:700 26px Fraunces,Georgia,serif;margin:6px 0">'+esc(nm)+'</p>'+
+'<p style="text-align:center;line-height:1.9;font-size:15px">has earned the title of <b>'+esc(r[2]+' '+r[1])+'</b> in the school learning games,<br>winning <b>'+md+'</b> medals, <b>'+g+'</b> of them gold, and unlocking <b>'+n+' of '+RWD.length+'</b> secret rewards.</p>'+
+'<p style="text-align:center;margin-top:22px;font-size:13px">Date: '+dt+'</p>'+
+'<div style="display:flex;justify-content:space-between;margin-top:46px;font-size:13px"><span>_____________<br>Class teacher</span><span>_____________<br>Principal</span></div></div>'+
+'<div class="bar3"><button class="btn g" onclick="document.getElementById(\'prt\').remove()">'+tx('Close')+'</button><button class="btn" onclick="print()">'+tx('Print')+'</button></div>';
+document.body.appendChild(d)}
+/* ---- teachers and admins hand out codes ---- */
+function rcOk(){return!!(U&&(U.own||U.role=='teacher'||U.role=='admin'||U.role=='principal'||U.lv=='mgmt'))}
+function rcRnd(n){var s='ACDEFGHJKMNPQRTUVWXY34679',o='';for(var i=0;i<n;i++)o+=s.charAt(Math.floor(Math.random()*s.length));return o}
+var RCL=null,RCB=0;
+function rcLoad(){if(!DB||RCB)return;RCB=1;fetch(DB+'/rc.json').then(function(r){return r.json()}).then(function(o){RCB=0;RCL=o||{};R(1)},function(){RCB=0;RCL={}})}
+function rcCard(){if(!rcOk())return'';
+if(RCL==null){rcLoad();}
+var mine=[];if(RCL)Object.keys(RCL).forEach(function(c){var o=RCL[c];if(o&&(o.by==U.id||U.own))mine.push([c,o])});
+mine.sort(function(a,b){return(b[1].t||0)-(a[1].t||0)});
+return'<div class="card"><h2>'+ic('key')+tx('Give a secret code')+'</h2><p class="mut">'+tx('Make a code and give it to a student. When they type it in the app, the reward opens.')+'</p>'+
+'<label class="f">'+tx('Reward')+'</label><select id="rcr" aria-label="Reward">'+RWD.map(function(r){return'<option value="'+r.k+'">'+r.e+' '+tx(r.n)+'</option>'}).join('')+'</select>'+
+'<label class="f">'+tx('How many students can use it')+'</label><select id="rcn" aria-label="Uses">'+[1,5,10,30,60].map(function(n){return'<option value="'+n+'">'+n+'</option>'}).join('')+'</select>'+
+'<button class="btn full" style="margin-top:10px" onclick="rcMake()">'+ic('plus','s')+tx('Make the code')+'</button>'+
+(RCL==null?'<p class="mut" style="margin-top:12px">'+tx('Loading…')+'</p>':mine.length?'<div class="rcL">'+mine.slice(0,20).map(function(x){var o=x[1],used=Object.keys(o.u||{}).length,r=rwById(o.r)||{e:'🎁',n:o.r};
+return'<div class="rcI"><div><b>'+esc(x[0])+'</b><small>'+r.e+' '+tx(r.n)+' · '+used+'/'+(+o.n||1)+' '+tx('used')+'</small></div><div class="row"><button class="btn g sm" onclick="rcCopy(\''+esc(x[0])+'\')">'+tx('Copy')+'</button><button class="btn g sm" onclick="rcDel(\''+esc(x[0])+'\')">'+ic('trash','s')+'</button></div></div>'}).join('')+'</div>':'<p class="mut" style="margin-top:12px">'+tx('You have not made a code yet.')+'</p>')+'</div>'}
+function rcMake(){if(!DB){toast(tx('No internet.'));return}
+var r=V('rcr'),n=+V('rcn')||1,c='AVG-'+rcRnd(4)+'-'+rcRnd(4),o={r:r,n:n,by:U.id,bn:U.label||U.name||'',t:Date.now(),k:U.k||''};
+fetch(DB+'/rc/'+c+'.json',{method:'PUT',body:JSON.stringify(o)}).then(function(x){if(!x.ok)throw 0;
+if(!RCL)RCL={};RCL[c]=o;R(1);var w=rwById(r)||{e:'🎁',n:r};
+sheet('<div class="grab"></div><div class="rwPop"><span>'+w.e+'</span><h2>'+tx(w.n)+'</h2><p class="mut">'+tx('Give this code to the student')+'</p><div class="rcBig">'+esc(c)+'</div><p class="mut">'+n+' '+tx('students can use it')+'</p><button class="btn full" onclick="rcCopy(\''+esc(c)+'\')">'+tx('Copy the code')+'</button></div><button class="btn g full" style="margin-top:10px" onclick="closeOv()">'+tx('Close')+'</button>');sfx('ok')},
+function(){toast(tx('Could not make the code. Check the internet.'))})}
+function rcCopy(c){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(c).then(function(){toast(tx('Copied')+': '+c)},function(){prompt(tx('Secret code'),c)});else prompt(tx('Secret code'),c)}
+function rcDel(c){cfm(tx('Delete this code')+'?',function(){if(RCL)delete RCL[c];R(1);if(DB)fetch(DB+'/rc/'+encodeURIComponent(c)+'.json',{method:'PUT',body:'null'}).catch(function(){})})}
+/* ================= what each reward actually does ================= */
+/* 8. master key */
+var gUnl23=gUnl;gUnl=function(k){return rwHas('master')?1:gUnl23.apply(this,arguments)};
+/* 9. second chance */
+var gPick23=gPick;gPick=function(v){if(!G2||G2.pick!=null)return;var q=G2.q&&G2.q[G2.i];
+if(q&&String(v)!==String(q.c)&&rwHas('retry')&&!G2.rtU){G2.rtU=1;sfx('err');vib(20);toast('🔁 '+tx('Second chance! Try again.'));return}
+return gPick23.apply(this,arguments)};
+/* 10. hint power */
+function gHint(){if(!G2||!G2.q||!G2.q[G2.i]||G2.pick!=null)return;
+if(G2.hn==null)G2.hn=3;if(G2.hn<=0){toast(tx('No hints left in this game.'));return}
+var q=G2.q[G2.i],es=document.querySelectorAll('.qopt'),out=[];
+for(var i=0;i<es.length;i++){var e=es[i];if(e.disabled||e.classList.contains('gone'))continue;if(e.textContent.trim()!==String(q.c).trim())out.push(e)}
+if(!out.length){toast(tx('No hints left in this game.'));return}
+var pick=out[Math.floor(Math.random()*out.length)];pick.classList.add('gone');pick.disabled=true;
+G2.hn--;sfx('tap');var b=document.getElementById('ghb');if(b)b.innerHTML='💡 '+tx('Hint')+' '+G2.hn}
+/* 11. a hidden ninth game: Code Breaker (A=1, B=2 … read the word) */
+var CBW=[['CAT','बिल्ली'],['SUN','सूरज'],['BOOK','किताब'],['MILK','दूध'],['TREE','पेड़'],['FISH','मछली'],['RAIN','बारिश'],['STAR','तारा'],['BIRD','चिड़िया'],['MOON','चाँद'],['HAND','हाथ'],['DOOR','दरवाज़ा'],['RICE','चावल'],['LION','शेर'],['ROAD','सड़क'],['GOAT','बकरी'],['SCHOOL','विद्यालय'],['FLOWER','फूल'],['PENCIL','पेंसिल'],['GARDEN','बग़ीचा'],['TEACHER','शिक्षक'],['MORNING','सुबह'],['VILLAGE','गाँव'],['NUMBER','संख्या']];
+function cbCode(w){var o=[],i;for(i=0;i<w.length;i++)o.push(w.charCodeAt(i)-64);return o.join('-')}
+function mkCb(L){var pool=CBW.filter(function(w){return L==0?w[0].length<=4:L==1?w[0].length<=5:1}),n=L>=3?15:12,q=[],used={};
+while(q.length<n){var w=pool[Math.floor(Math.random()*pool.length)];if(used[w[0]]&&q.length<pool.length)continue;used[w[0]]=1;
+var wrong=shuf(CBW.filter(function(x){return x[0]!=w[0]})).slice(0,2).map(function(x){return x[0]});
+q.push({p:'🔐 '+cbCode(w[0]),sub:tx('A=1, B=2, C=3 … which word is this?'),c:w[0],o:shuf([w[0]].concat(wrong)),big:1})}
+return q}
+GAMES.push({k:'cbr',e:'🕹️',n:'Code Breaker',d:'Break the number code and read the word.',lv:['Easy','Medium','Hard'],mk:mkCb,hid:1});
+GSEC.cbr='ds9qca';
+function gVis(){return GAMES.filter(function(g){return!g.hid||rwHas('cbreak')})}
+function gSwap(f){return function(){var all=GAMES;GAMES=gVis();try{return f.apply(this,arguments)}finally{GAMES=all}}}
+gHome=gSwap(gHome);vPrz=gSwap(vPrz);
+/* 13. streak shield */
+var studied23=studied;studied=function(){if(rwHas('shield')&&U&&U.role=='student'){var u=byId(U.id);
+if(u&&u.sk&&u.sk.l){var d=Math.round((Date.parse(today())-Date.parse(u.sk.l))/864e5);
+if(d==2){var s=LS.rsh||{},wk=Math.floor(Date.now()/6048e5);
+if(s.w!=wk){s.w=wk;LS.rsh=s;save();var sk=Object.assign({},u.sk);sk.l=ymdOf(new Date(Date.now()-864e5));u.sk=sk;toast('🛡️ '+tx('Streak shield used. Your streak is safe.'))}}}}
+return studied23.apply(this,arguments)};
+/* 15. sound pack */
+var sfx23=sfx;sfx=function(k){if(!rwHas('sound'))return sfx23.apply(this,arguments);
+if(P&&P.snd===0)return;try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume();
+var t=AC.currentTime,f={tap:[520,780,.016,.05],ok:[523,1046,.055,.26],send:[660,990,.05,.2],err:[300,200,.05,.22]}[k]||[600,600,.018,.05],i;
+for(i=0;i<2;i++){var o=AC.createOscillator(),g=AC.createGain();o.type=i?'triangle':'sine';o.connect(g);g.connect(AC.destination);
+o.frequency.setValueAtTime(f[0]*(i?2:1),t);o.frequency.exponentialRampToValueAtTime(f[1]*(i?2:1),t+f[3]);
+g.gain.setValueAtTime(f[2]/(i+1),t);g.gain.exponentialRampToValueAtTime(.0001,t+f[3]);o.start(t);o.stop(t+f[3]+.02)}}catch(e){}};
+/* 1-4. the look of your name and photo */
+var ap23=ap;ap=function(){ap23.apply(this,arguments);var b=document.body;
+b.className=b.className.replace(/\brw-\w+/g,'').trim()+['gold','crown','star2','fire'].filter(rwHas).map(function(k){return' rw-'+k}).join('')};
+/* 5-7. three hidden themes */
+PACK.push(['Aurora',12,3,1,1,2]);PACK.push(['Galaxy',16,4,1,0,0]);PACK.push(['Night Owl',17,0,0,2,1]);
+var PKH={Aurora:'aurora',Galaxy:'galaxy','Night Owl':'night'};
+var sty023=sty0;sty0=function(){var h=sty023.apply(this,arguments);
+Object.keys(PKH).forEach(function(nm){if(rwHas(PKH[nm]))return;
+var i=h.indexOf('>'+nm+'</button>');if(i<0)return;var a=h.lastIndexOf('<button class="pk"',i),e=h.indexOf('</button>',i);if(a>=0&&e>i)h=h.slice(0,a)+h.slice(e+9)});
+return h};
+/* put the vault and the hint button on screen */
+var vGame23=vGame;vGame=function(){if(G2&&G2.rwd)return vRwd();
+var h=vGame23.apply(this,arguments);
+if(G2&&G2.q&&!G2.done&&rwHas('hint')){if(G2.hn==null)G2.hn=3;
+var k='<div class="g2x">';if(h.indexOf(k)>0)h=h.replace(k,'<div class="ghr"><button class="btn g sm" id="ghb" onclick="gHint()">💡 '+tx('Hint')+' '+G2.hn+'</button></div>'+k)}
+return h};
+var gHome23b=gHome;gHome=function(){var h=gHome23b.apply(this,arguments),n=rwCount(),
+b='<button class="przB rwB" onclick="G2={rwd:1};R(1);scrollTo(0,0)"><span class="przR sm">'+(n?'🔑':'🔒')+'</span><span><b>'+tx('Secret rewards')+'</b><small>'+n+' / '+RWD.length+' '+tx('unlocked')+'</small></span><span class="przA">›</span></button>';
+var i=h.indexOf('<div class="gml">');return i<0?b+h:h.slice(0,i)+b+h.slice(i)};
+var vStar23=vStar;vStar=function(){var h=vStar23.apply(this,arguments);
+if(rcOk())h=h+rcCard();
+else if(U&&(U.role=='student'||U.role=='parent'))h=h+'<button class="przB rwB" onclick="tab=\'G\';G2={rwd:1};R(1);scrollTo(0,0)"><span class="przR sm">🔑</span><span><b>'+tx('Secret rewards')+'</b><small>'+rwCount()+' / '+RWD.length+' '+tx('unlocked')+'</small></span><span class="przA">›</span></button>';
+return h};
+Object.assign(H,{'Secret rewards':'गुप्त इनाम','I have a code':'मेरे पास कोड है','unlocked':'खुले','Locked':'बंद है','unlocked!':'खुल गया!','Mystery box':'रहस्य बक्सा','Open the box':'बक्सा खोलें','Come back tomorrow for a new one.':'कल नया बक्सा मिलेगा।','Give a secret code':'गुप्त कोड दें','Make the code':'कोड बनाएँ','Reward':'इनाम','Copy':'कॉपी','used':'इस्तेमाल','Copied':'कॉपी हो गया','Delete this code':'यह कोड हटाएँ','Checking…':'जाँच हो रही है…','Loading…':'लोड हो रहा है…','Hint':'संकेत','Second chance! Try again.':'एक और मौका! फिर कोशिश करें।','Code Breaker':'कोड ब्रेकर','Print my certificate':'मेरा प्रमाणपत्र प्रिंट करें','Play Code Breaker':'कोड ब्रेकर खेलें','Close':'बंद करें','Print':'प्रिंट','You already have this one.':'यह आपके पास पहले से है।','You have already used this code.':'आप यह कोड पहले इस्तेमाल कर चुके हैं।','This code is finished. Ask for a new one.':'यह कोड ख़त्म हो गया। नया माँगें।','That code did not work.':'यह कोड नहीं चला।','Type the code first.':'पहले कोड लिखें।','No internet. Try again.':'इंटरनेट नहीं है। दोबारा कोशिश करें।','No hints left in this game.':'इस खेल में अब संकेत नहीं बचे।','Master level unlocked!':'मास्टर लेवल खुल गया!','Every Master level is open!':'सारे मास्टर लेवल खुल गए!','Unlock these with a secret code from your teacher.':'इन्हें शिक्षक से मिले गुप्त कोड से खोलें।','Type a code to unlock a Master level or a secret reward. Your teacher can give you one.':'मास्टर लेवल या गुप्त इनाम खोलने के लिए कोड लिखें। शिक्षक आपको कोड दे सकते हैं।','Make a code and give it to a student. When they type it in the app, the reward opens.':'कोड बनाकर छात्र को दें। ऐप में लिखते ही इनाम खुल जाएगा।','Give this code to the student':'यह कोड छात्र को दें','Copy the code':'कोड कॉपी करें','students can use it':'छात्र इसे इस्तेमाल कर सकते हैं','You have not made a code yet.':'आपने अभी कोई कोड नहीं बनाया।','How many students can use it':'कितने छात्र इसे इस्तेमाल कर सकते हैं','Could not make the code. Check the internet.':'कोड नहीं बना। इंटरनेट देखें।','Open Settings, Theme packs, and pick it.':'सेटिंग्स में Theme packs खोलकर इसे चुनें।','Streak shield used. Your streak is safe.':'स्ट्रीक शील्ड लगी। आपकी स्ट्रीक सुरक्षित है।','Break the number code and read the word.':'संख्या का कोड तोड़कर शब्द पढ़ें।','Back':'वापस'});
+Object.assign(H,{'A=1, B=2, C=3 … which word is this?':'A=1, B=2, C=3 … यह कौन-सा शब्द है?'});
+/* ================= v24: grouped More menu + Today's classes ================= */
+/* ---- 1. the More menu, grouped ---- */
+var MG=[['Academics','book',['Homework','Marks','Exams','Timetable','Calendar','Syllabus','Study material','Quiz','Doubts','Report','Classes','Students','Attendance','Study','AI Helper']],
+['School','school',['Notices','Staff','Achievements','Certificates','Admit cards','Polls','Stars','Remarks','Enquiries','About school','Approve','Staff attendance','Staff leave','House']],
+['My things','star',['Games','Habits','My routine','ID card','Leave','My leave','Suggestions','Add to Home screen']],
+['Personal','user',['Me','Profile','Controls','Style','Child']]];
+function mgOf(label){for(var i=0;i<MG.length;i++)if(MG[i][2].indexOf(label)>=0)return i;return 1}
+function more(){var tl=tabs().slice(4).concat([['o','About school']]),box=[[],[],[],[]],i;
+tl.forEach(function(t){box[mgOf(t[1])].push('<button class="tile" onclick="go(\''+t[0]+'\')">'+tib(t[0])+tx(t[1])+dot(bdg(t[0]))+'</button>')});
+box[2].push('<button class="tile" onclick="installHelp()">'+tib('I','install')+tx('Add to Home screen')+'</button>');
+var h='<div class="grab"></div><h2 style="margin:0 0 14px">'+tx('More')+'</h2>';
+for(i=0;i<MG.length;i++)if(box[i].length)h+='<div class="mgh">'+ic(MG[i][1],'s')+tx(MG[i][0])+'</div><div class="grid4">'+box[i].join('')+'</div>';
+h+=lupBlk();
+h+='<div class="mgh">'+ic('rocket','s')+tx('Coming soon')+'</div><div class="grid4">'+SOON.map(function(x,n){return'<button class="tile soonT" onclick="soon('+n+')">'+ic(x[1])+tx(x[0])+'<i class="sb">'+tx('Soon')+'</i></button>'}).join('')+'</div>';
+sheet(h)}
+/* ---- 2. Today's classes on Home ---- */
+function tdcKey(){if(!U)return'';if(U.role=='student')return U.key;if(U.role=='parent'){var c=(byId(U.sid)||{}).cls;return c||U.key}if(U.role=='teacher'){var m=typeof myc=='function'?myc(U.id):[];return m[0]||''}return''}
+function tdcMin(t){var a=String(t||'').split(':');return(+a[0]||0)*60+(+a[1]||0)}
+function tdcGap(n){var h=Math.floor(n/60),m=n%60;return h?h+' '+tx(h==1?'hour':'hours')+(m?' '+m+' '+tx('min'):''):m+' '+tx('min')}
+function tdcCard(){var k=tdcKey();if(!k)return'';
+var dy=new Date().getDay();if(!dy||dy>6)dy=0;
+var p=dy?(ttOf(k)[dy]||[]):[];
+if(!p.length)return'';
+var nw=tdcMin(nowHM()),now=-1,nx=-1,i;
+for(i=0;i<p.length;i++){var a=tdcMin(p[i].t),b=i+1<p.length?tdcMin(p[i+1].t):a+45;
+if(nw>=a&&nw<b){now=i;break}}
+for(i=0;i<p.length;i++)if(tdcMin(p[i].t)>nw){nx=i;break}
+var sub=now>=0&&nx>=0?tx('Next')+': '+esc(p[nx].s)+' '+tx('in')+' '+tdcGap(tdcMin(p[nx].t)-nw)
+:now>=0?tx('Last class of the day.')
+:nx>=0?tx('Starts in')+' '+tdcGap(tdcMin(p[nx].t)-nw)+' — '+esc(p[nx].s)
+:tx('Classes are over for today.');
+return'<div class="card tdc"><h2>'+ic('clock')+tx('Today’s classes')+'</h2><div class="sub">'+sub+'</div>'+
+p.map(function(r,n){var cl=n==now?' nw':tdcMin(r.t)+45<=nw&&n!=now&&n<(nx<0?p.length:nx)?' dn':'';
+return'<div class="cl3'+cl+'"><span class="tm3">'+esc(r.t||'')+'</span><span class="sj3"><b class="nt">'+esc(r.s||'')+'</b></span>'+(n==now?'<span class="pill3">'+tx('Now')+'</span>':'')+'</div>'}).join('')+
+'<button class="btn g sm" style="margin-top:12px" onclick="go(\'t\')">'+ic('clock','s')+tx('Full timetable')+'</button></div>'}
+var vH24=vH;vH=function(){var h=vH24.apply(this,arguments);if(U&&U.role=='student'){var c=tdcCard();if(c)h=c+h}return h};
+var vP24=vP;vP=function(){var h=vP24.apply(this,arguments);if(U&&U.role=='parent'){var c=tdcCard();if(c)h=c+h}return h};
+Object.assign(H,{'Academics':'पढ़ाई','School':'विद्यालय','My things':'मेरी चीज़ें','Personal':'निजी','Today’s classes':'आज की कक्षाएँ','Full timetable':'पूरा टाइमटेबल','Next':'अगली','in':'में','min':'मिनट','hour':'घंटा','hours':'घंटे','Starts in':'शुरू होगी','Last class of the day.':'आज की आख़िरी कक्षा।','Classes are over for today.':'आज की कक्षाएँ ख़त्म हो गईं।'});
+/* ================= v25: marks — subject bars + progress line ================= */
+var MGV=0;
+function mkPct(s,x){return x?Math.max(0,Math.min(100,Math.round(s/x*100))):0}
+function mkCol(p){return p>=80?'#16a34a':p>=60?'#d97706':p>=40?'#ea580c':'#e11d48'}
+function mkBySub(l){var o={},k=[];l.forEach(function(m){var s=String(m.sub||'?').trim();if(!s)s='?';var j=s.toLowerCase();
+if(!o[j]){o[j]={n:s,s:0,x:0,c:0};k.push(j)}o[j].s+=+m.sc||0;o[j].x+=+m.max||0;o[j].c++});
+return k.map(function(j){var r=o[j];r.p=mkPct(r.s,r.x);return r}).sort(function(a,b){return b.p-a.p})}
+function mkByTest(l){var o={},k=[];l.slice().sort(function(a,b){return a.id-b.id}).forEach(function(m){var t=String(m.test||'Test').trim();
+if(!o[t]){o[t]={n:t,s:0,x:0};k.push(t)}o[t].s+=+m.sc||0;o[t].x+=+m.max||0});
+return k.map(function(t){var r=o[t];r.p=mkPct(r.s,r.x);return r})}
+function mkLine(ts){var a=ts.slice(-8);if(a.length<2)return'';
+var w=320,h=132,pl=26,pr=10,pt=12,pb=26,iw=w-pl-pr,ih=h-pt-pb,
+X=function(i){return pl+(a.length==1?iw/2:i*iw/(a.length-1))},Y=function(p){return pt+ih-p/100*ih},
+pts=a.map(function(t,i){return X(i)+','+Y(t.p)}).join(' '),
+area='M'+X(0)+','+(pt+ih)+' L'+a.map(function(t,i){return X(i)+','+Y(t.p)}).join(' L')+' L'+X(a.length-1)+','+(pt+ih)+' Z',
+grid=[0,50,100].map(function(v){return'<line x1="'+pl+'" x2="'+(w-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--bd)" stroke-dasharray="2 4"/><text x="'+(pl-5)+'" y="'+(Y(v)+3.5)+'" text-anchor="end" font-size="9" fill="var(--mut)">'+v+'</text>'}).join('');
+return'<svg viewBox="0 0 '+w+' '+h+'" style="width:100%;height:auto;overflow:visible" role="img" aria-label="Progress over tests">'+
+'<defs><linearGradient id="mkg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--pr,#2563d9)" stop-opacity=".26"/><stop offset="1" stop-color="var(--pr,#2563d9)" stop-opacity="0"/></linearGradient></defs>'+
+grid+'<path d="'+area+'" fill="url(#mkg)"/><polyline points="'+pts+'" fill="none" stroke="var(--pr,#2563d9)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>'+
+a.map(function(t,i){return'<circle cx="'+X(i)+'" cy="'+Y(t.p)+'" r="4" fill="#fff" stroke="var(--pr,#2563d9)" stroke-width="2.4"/><text x="'+X(i)+'" y="'+(Y(t.p)-9)+'" text-anchor="middle" font-size="10" font-weight="700" fill="var(--nv)">'+t.p+'</text><text x="'+X(i)+'" y="'+(h-8)+'" text-anchor="middle" font-size="8.5" fill="var(--mut)">'+esc(t.n.slice(0,7))+'</text>'}).join('')+'</svg>'}
+function mkGraph2(l){if(!l||l.length<2)return'';
+var subs=mkBySub(l),ts=mkByTest(l),all=l.reduce(function(a,m){a.s+=+m.sc||0;a.x+=+m.max||0;return a},{s:0,x:0}),ov=mkPct(all.s,all.x),
+d=ts.length>1?ts[ts.length-1].p-ts[ts.length-2].p:null,
+best=subs[0],weak=subs[subs.length-1];
+var h='<div class="card mkC"><h2>'+ic('chart')+tx('Progress')+'</h2>'+
+'<div class="mkTop"><div class="mkBig" style="color:'+mkCol(ov)+'">'+ov+'%<small>'+tx('overall')+'</small></div>'+
+(d!=null?'<div class="mkDl '+(d>0?'up':d<0?'dn':'')+'">'+(d>0?'▲ +':d<0?'▼ ':'= ')+(d?Math.abs(d)+'%':'')+'<small>'+tx('vs last test')+'</small></div>':'')+'</div>'+
+'<div class="seg mkSeg" role="tablist"><button class="'+(MGV?'':'on')+'" onclick="MGV=0;R(1)">'+tx('By subject')+'</button><button class="'+(MGV?'on':'')+'" onclick="MGV=1;R(1)">'+tx('Over time')+'</button></div>';
+if(!MGV){h+='<div class="mkBars">'+subs.map(function(s){return'<div class="mkR"><span class="mkN">'+esc(s.n)+'</span><span class="mkT"><i style="width:'+s.p+'%;background:'+mkCol(s.p)+'"></i></span><b style="color:'+mkCol(s.p)+'">'+s.p+'%</b></div>'}).join('')+'</div>'+
+(subs.length>1?'<div class="mut mkFt">'+tx('Strongest')+': <b>'+esc(best.n)+'</b> · '+tx('Needs work')+': <b>'+esc(weak.n)+'</b></div>':'')}
+else{h+=(ts.length>1?mkLine(ts)+'<div class="mut mkFt">'+tx('Total percent in each test, oldest first')+'</div>':'<div class="mut mkFt">'+tx('Two tests are needed to draw a line. Only one so far.')+'</div>')}
+return h+'</div>'}
+Object.assign(H,{'By subject':'विषय के हिसाब से','Over time':'समय के साथ','overall':'कुल','vs last test':'पिछले टेस्ट से','Strongest':'सबसे मज़बूत','Needs work':'मेहनत चाहिए','Total percent in each test, oldest first':'हर टेस्ट का कुल प्रतिशत, पुराने से नए','Two tests are needed to draw a line. Only one so far.':'रेखा बनाने के लिए दो टेस्ट चाहिए। अभी एक ही है।'});
+
+function mkGraph(l){return mkGraph2(l)}
+var progCard25=progCard;progCard=function(){var l=(U&&U.sid)?S.marks.filter(function(m){return m.uid==U.sid}):[],g=mkGraph2(l);return g||progCard25.apply(this,arguments)};
 </script></body></html>
