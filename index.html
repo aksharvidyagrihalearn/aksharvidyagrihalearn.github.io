@@ -847,6 +847,104 @@ body.rw-fire .av2.bg{box-shadow:0 0 0 2px #f59e0b,0 0 14px 2px rgba(245,158,11,.
 .mkT i{display:block;height:100%;border-radius:9px;transition:width .6s cubic-bezier(.3,0,.2,1)}
 .mkR b{flex:0 0 40px;text-align:right;font:700 13px Figtree,sans-serif;font-variant-numeric:tabular-nums}
 .mkFt{font-size:12.5px;margin-top:12px}
+/* ---- v26: homework tracker + library ---- */
+.asRow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 12px}
+.asN{text-align:center;padding:9px 2px;border-radius:14px;background:rgba(127,127,127,.08)}
+.asN b{display:block;font:600 24px/1 Fraunces,Georgia,serif}
+.asN small{display:block;font-size:10px;letter-spacing:.3px;opacity:.62;margin-top:4px}
+.asN.bad{background:rgba(225,29,72,.1)}.asN.bad b{color:#e11d48}
+.asN.warn{background:rgba(217,119,6,.12)}.asN.warn b{color:#d97706}
+.asN.good{background:rgba(22,163,74,.1)}.asN.good b{color:#16a34a}
+.asBar{height:8px;border-radius:8px;background:rgba(127,127,127,.16);overflow:hidden}
+.asBar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#16a34a,#4ade80);transition:width .6s cubic-bezier(.3,0,.2,1)}
+.asPc{font-size:12px;margin-top:6px;text-align:right}
+.asSeg{margin-bottom:10px}
+.asCh{margin-bottom:12px}
+.asL{display:flex;flex-direction:column;gap:9px}
+.asI{display:flex;align-items:flex-start;gap:11px;padding:11px 12px;border-radius:16px;background:var(--lt,rgba(127,127,127,.07));border:1px solid transparent;transition:opacity .25s,background .25s}
+.asI.late{border-color:rgba(225,29,72,.3);background:rgba(225,29,72,.06)}
+.asI.dn{opacity:.5}
+.asI.dn .asB b{text-decoration:line-through}
+.asCk{flex:0 0 auto;width:26px;height:26px;border-radius:9px;border:2px solid rgba(127,127,127,.4);background:transparent;display:grid;place-items:center;margin-top:1px;transition:all .2s}
+.asCk.on{background:#16a34a;border-color:#16a34a;color:#fff}
+.asCk.on svg{width:15px;height:15px}
+.asCk:active{transform:scale(.88)}
+.asB{flex:1;min-width:0}
+.asB b{display:block;font-size:14.5px}
+.asX{font-size:13px;opacity:.72;margin:2px 0 5px;line-height:1.5}
+.asT{font-style:normal;display:inline-block;font:700 10.5px Figtree,sans-serif;letter-spacing:.4px;border-radius:20px;padding:3px 9px;background:rgba(127,127,127,.14);opacity:.85}
+.asT.late{background:rgba(225,29,72,.15);color:#e11d48;opacity:1}
+.asT.now{background:rgba(217,119,6,.16);color:#b45309;opacity:1}
+.asT.soon{background:rgba(37,99,217,.13);color:#2563d9;opacity:1}
+.asT.ok{background:rgba(22,163,74,.14);color:#16a34a;opacity:1}
+.asP{flex:0 0 auto;opacity:.45;margin-top:3px}
+.lbL{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+.lbI{display:flex;align-items:center;gap:8px}
+.lbA{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:16px;background:var(--lt,rgba(127,127,127,.07));text-decoration:none;color:inherit;transition:transform .15s,background .2s}
+.lbA:active{transform:scale(.985)}
+.lbE{flex:0 0 auto;font-size:24px;line-height:1}
+.lbT{flex:1;min-width:0}
+.lbT b{display:block;font-size:14.5px}
+.lbT small{display:block;font-size:11.5px;opacity:.62;margin-top:2px}
+.lbD{flex:0 0 auto;padding:8px 10px}
+/* ---- v27: AI modes ---- */
+.aiMd{display:flex;gap:7px;overflow-x:auto;padding:2px 14px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.aiMd::-webkit-scrollbar{display:none}
+.aiMd button{flex:0 0 auto;display:flex;align-items:center;gap:5px;font:600 12.5px Figtree,sans-serif;padding:7px 12px;border-radius:20px;border:1px solid rgba(127,127,127,.26);background:var(--cd,#fff);color:inherit;white-space:nowrap;transition:all .18s}
+.aiMd button em{font-style:normal;font-size:14px}
+.aiMd button.on{background:#7c3aed;border-color:#7c3aed;color:#fff;box-shadow:0 3px 10px rgba(124,58,237,.3)}
+.aiMd button:active{transform:scale(.95)}
+/* ================= v28: design polish ================= */
+/* --- 1. consistent card rhythm --- */
+.card{transition:box-shadow .25s ease,transform .18s ease}
+main>.card+.card{margin-top:12px}
+.card h2{letter-spacing:-.2px}
+.mut{line-height:1.6}
+/* --- 2. tap feedback that feels physical --- */
+.btn,.tile,.chip,.gmc,.li,.item,.lbA,.asI,.rwC.on{-webkit-tap-highlight-color:transparent}
+.btn:active:not(:disabled){transform:scale(.97)}
+.tile:active,.gmc:active,.rwC.on:active{transform:scale(.96)}
+.chip:active{transform:scale(.94)}
+.btn,.chip{transition:transform .14s cubic-bezier(.3,0,.3,1),background .2s,border-color .2s,box-shadow .2s}
+.tile,.gmc{transition:transform .16s cubic-bezier(.3,0,.3,1),box-shadow .22s}
+/* ripple */
+.btn{position:relative;overflow:hidden}
+.btn .rp{position:absolute;border-radius:50%;background:currentColor;opacity:.22;transform:scale(0);animation:rpl .55s cubic-bezier(.2,.6,.3,1) forwards;pointer-events:none}
+@keyframes rpl{to{transform:scale(2.6);opacity:0}}
+/* --- 3. the bottom nav --- */
+nav button{position:relative;transition:color .22s}
+nav button .nvd{position:absolute;left:50%;bottom:4px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:currentColor;opacity:0;transform:scale(.3);transition:opacity .25s,transform .3s cubic-bezier(.2,.9,.3,1.4)}
+nav button.on .nvd{opacity:1;transform:scale(1)}
+nav button svg{transition:transform .3s cubic-bezier(.2,.9,.3,1.5)}
+nav button.on svg{transform:translateY(-2px) scale(1.08)}
+nav button:active svg{transform:scale(.88)}
+/* --- 4. page and list entrance --- */
+main.enter>*{animation:pgIn .38s cubic-bezier(.2,.75,.3,1) both}
+main.enter>*:nth-child(1){animation-delay:0s}
+main.enter>*:nth-child(2){animation-delay:.045s}
+main.enter>*:nth-child(3){animation-delay:.09s}
+main.enter>*:nth-child(4){animation-delay:.13s}
+main.enter>*:nth-child(5){animation-delay:.165s}
+main.enter>*:nth-child(n+6){animation-delay:.2s}
+@keyframes pgIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* --- 5. reveal on scroll --- */
+.rvl{opacity:0;transform:translateY(16px)}
+.rvl.in{opacity:1;transform:none;transition:opacity .5s ease,transform .5s cubic-bezier(.2,.75,.3,1)}
+/* --- 6. nicer skeletons --- */
+.sk{border-radius:14px;background:linear-gradient(100deg,rgba(127,127,127,.1) 30%,rgba(127,127,127,.2) 50%,rgba(127,127,127,.1) 70%);background-size:220% 100%;animation:skw 1.3s linear infinite}
+@keyframes skw{to{background-position:-220% 0}}
+/* --- 7. sheets and overlays --- */
+.ov{animation:ovf .22s ease both}
+@keyframes ovf{from{opacity:0}to{opacity:1}}
+/* --- 8. counters --- */
+.cnU{display:inline-block;animation:cnu .45s cubic-bezier(.2,.9,.3,1.5) both}
+@keyframes cnu{from{opacity:0;transform:translateY(8px) scale(.85)}to{opacity:1;transform:none}}
+/* --- 9. focus ring that is visible but not ugly --- */
+.btn:focus-visible,.tile:focus-visible,.chip:focus-visible,nav button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--pr,#2563d9);outline-offset:2px}
+/* --- 10. respect the user --- */
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+.rvl{opacity:1;transform:none}}
 </style></head><body><div id="app"></div><div id="intro" aria-hidden="true"><div class="ib"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div><div class="ipt" id="ipt"></div>
 <div class="icx"><div class="iem" id="iem"><i class="irp"></i><i class="irp r2"></i><i class="irp r3"></i><i class="ihalo"></i><div class="isw"><i></i><b></b></div>
 <svg viewBox="0 0 200 200"><defs><linearGradient id="igg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset=".45" stop-color="#f2c75c"/><stop offset="1" stop-color="#a87a22"/></linearGradient></defs>
@@ -2639,5 +2737,181 @@ return h+'</div>'}
 Object.assign(H,{'By subject':'विषय के हिसाब से','Over time':'समय के साथ','overall':'कुल','vs last test':'पिछले टेस्ट से','Strongest':'सबसे मज़बूत','Needs work':'मेहनत चाहिए','Total percent in each test, oldest first':'हर टेस्ट का कुल प्रतिशत, पुराने से नए','Two tests are needed to draw a line. Only one so far.':'रेखा बनाने के लिए दो टेस्ट चाहिए। अभी एक ही है।'});
 
 function mkGraph(l){return mkGraph2(l)}
-var progCard25=progCard;progCard=function(){var l=(U&&U.sid)?S.marks.filter(function(m){return m.uid==U.sid}):[],g=mkGraph2(l);return g||progCard25.apply(this,arguments)};
+var progCard25=progCard;progCard=function(){var l=(U&&U.sid)?S.marks.filter(function(m){return m.uid==U.sid}):[],g=mkGraph2(l);return g+progCard25.apply(this,arguments)};
+/* ================= v26: assignment tracker, digital library, better search ================= */
+/* ---------- 1. Assignment tracker ---------- */
+var ASF='all',ASS='';
+function asDays(d){if(!d)return null;var a=Date.parse(d+'T00:00:00'),b=Date.parse(today()+'T00:00:00');return isNaN(a)?null:Math.round((a-b)/864e5)}
+function asList(){if(!U)return[];var k=U.role=='parent'?((byId(U.sid)||{}).cls||U.key):U.key;
+return S.hw.filter(function(h){return h.key==k}).map(dn).sort(function(a,b){
+var x=asDays(a.due),y=asDays(b.due);
+if(a.done!=b.done)return a.done-b.done;
+if(x==null&&y==null)return b.id-a.id;
+if(x==null)return 1;if(y==null)return-1;return x-y})}
+function asStat(l){var o={all:l.length,todo:0,today:0,late:0,done:0};
+l.forEach(function(h){if(h.done){o.done++;return}var d=asDays(h.due);
+if(d!=null&&d<0)o.late++;else if(d===0)o.today++;o.todo++});return o}
+function asTag(h){if(h.done)return'<i class="asT ok">'+tx('Done')+'</i>';
+var d=asDays(h.due);if(d==null)return'';
+return d<0?'<i class="asT late">'+tx('Late by')+' '+(-d)+' '+tx(-d==1?'day':'days')+'</i>'
+:d===0?'<i class="asT now">'+tx('Due today')+'</i>'
+:d==1?'<i class="asT soon">'+tx('Due tomorrow')+'</i>'
+:'<i class="asT">'+tx('Due')+' '+fmtD(h.due)+'</i>'}
+function asSubs(l){var a=[];l.forEach(function(h){var s=String(h.sub||'').trim();if(s&&a.indexOf(s)<0)a.push(s)});return a.sort()}
+function vAsg(){var l=asList(),st=asStat(l),subs=asSubs(l);
+if(ASS&&subs.indexOf(ASS)<0)ASS='';
+var f=l.filter(function(h){
+if(ASS&&String(h.sub||'').trim()!=ASS)return 0;
+if(ASF=='todo')return!h.done;
+if(ASF=='late')return!h.done&&asDays(h.due)!=null&&asDays(h.due)<0;
+if(ASF=='done')return!!h.done;
+return 1});
+var pc=st.all?Math.round(st.done/st.all*100):0;
+var h='<div class="card asHd"><h2>'+ic('book')+tx('My homework')+'</h2>'+
+'<div class="asRow"><div class="asN"><b>'+st.todo+'</b><small>'+tx('left')+'</small></div>'+
+'<div class="asN'+(st.late?' bad':'')+'"><b>'+st.late+'</b><small>'+tx('overdue')+'</small></div>'+
+'<div class="asN'+(st.today?' warn':'')+'"><b>'+st.today+'</b><small>'+tx('due today')+'</small></div>'+
+'<div class="asN good"><b>'+st.done+'</b><small>'+tx('done')+'</small></div></div>'+
+'<div class="asBar"><i style="width:'+pc+'%"></i></div><div class="mut asPc">'+pc+'% '+tx('finished')+'</div></div>';
+h+='<div class="card"><div class="seg asSeg" role="tablist">'+
+[['all','All'],['todo','To do'],['late','Overdue'],['done','Done']].map(function(x){
+return'<button class="'+(ASF==x[0]?'on':'')+'" onclick="ASF=\''+x[0]+'\';R(1)">'+tx(x[1])+'</button>'}).join('')+'</div>'+
+(subs.length>1?'<div class="chips asCh">'+['' ].concat(subs).map(function(s){
+return'<button class="chip'+(ASS==s?' on':'')+'" onclick="ASS='+JSON.stringify(s).replace(/"/g,'&quot;')+';R(1)">'+(s?esc(s):tx('All subjects'))+'</button>'}).join('')+'</div>':'')+
+(f.length?'<div class="asL">'+f.map(function(x){var d=asDays(x.due);
+return'<div class="asI'+(x.done?' dn':d!=null&&d<0?' late':'')+'">'+
+'<button class="asCk'+(x.done?' on':'')+'" aria-label="'+tx('Mark done')+'" onclick="asTog('+x.id+')">'+(x.done?ic('check','s'):'')+'</button>'+
+'<div class="asB"><b class="nt">'+esc(x.sub||tx('General'))+'</b><div class="asX">'+esc(String(x.txt||'').slice(0,120))+'</div>'+asTag(x)+'</div>'+
+(x.pic?'<span class="asP">'+ic('eye','s')+'</span>':'')+'</div>'}).join('')+'</div>'
+:empty('book',ASF=='done'?tx('Nothing finished yet.'):ASF=='late'?tx('Nothing is overdue. Well done.'):tx('No homework here.')))+'</div>';
+return h}
+function asTog(id){var h=S.hw.filter(function(x){return x.id==id})[0];if(!h||!U||!U.sid)return;
+var was=h.dn&&h.dn[U.sid]?1:0;cset('hw/'+id+'/dn/'+U.sid,was?null:1);sfx(was?'tap':'ok');if(!was)vib(14)}
+/* ---------- 2. Digital library ---------- */
+var LIB=null,LIBB=0,LBF='',LBS='';
+function libLoad(force){if(!DB||LIBB)return;if(LIB&&!force)return;LIBB=1;
+fetch(DB+'/lib.json').then(function(r){return r.json()}).then(function(o){LIBB=0;LIB=o||{};R(1)},function(){LIBB=0;LIB={}})}
+function libOk(){return!!(U&&(U.own||U.role=='teacher'||U.role=='admin'||U.role=='principal'||U.lv=='mgmt'))}
+function libAll(){if(!LIB)return[];return Object.keys(LIB).map(function(k){var o=LIB[k]||{};o.id=k;return o}).filter(function(o){return o.t&&o.u}).sort(function(a,b){return(b.t2||0)-(a.t2||0)})}
+function libMine(){var k=U.role=='parent'?((byId(U.sid)||{}).cls||U.key):U.key;
+return libAll().filter(function(o){return U.role=='admin'||U.own||o.cls=='All'||!o.cls||o.cls==k||(U.role=='teacher'&&typeof myc=='function'&&myc(U.id).indexOf(o.cls)>=0)})}
+function libIc(u){u=String(u||'').toLowerCase();
+return/\.pdf($|\?)/.test(u)?['📕','PDF']:/youtube|youtu\.be|vimeo|\.mp4/.test(u)?['🎬',tx('Video')]:/docs\.google\.com\/document/.test(u)?['📄',tx('Document')]:/docs\.google\.com\/spreadsheets/.test(u)?['📊',tx('Sheet')]:/drive\.google\.com/.test(u)?['📁',tx('Drive')]:['🔗',tx('Link')]}
+function vLib(){libLoad();var l=libMine(),subs=[];l.forEach(function(o){var s=String(o.sub||'').trim();if(s&&subs.indexOf(s)<0)subs.push(s)});subs.sort();
+if(LBS&&subs.indexOf(LBS)<0)LBS='';
+var q=String(LBF||'').trim().toLowerCase();
+var f=l.filter(function(o){if(LBS&&String(o.sub||'').trim()!=LBS)return 0;
+return!q||String(o.t).toLowerCase().indexOf(q)>=0||String(o.sub||'').toLowerCase().indexOf(q)>=0});
+var h='<div class="card today"><h2>'+ic('book')+tx('Digital library')+'</h2><div class="sub">'+tx('Books, notes and videos your teachers have shared.')+'</div></div>';
+if(libOk())h+='<div class="card"><h2>'+ic('plus')+tx('Add to the library')+'</h2>'+
+'<label class="f">'+tx('Title')+'</label><input id="lbt" maxlength="70" placeholder="'+tx('For example, Class 8 Science chapter 3')+'">'+
+'<label class="f">'+tx('Link')+'</label><input id="lbu" placeholder="https://drive.google.com/...">'+
+'<p class="mut" style="margin:6px 0 10px;font-size:12.5px">'+tx('In Google Drive open the file, press Share, and set it to “Anyone with the link”. Otherwise students cannot open it.')+'</p>'+
+'<div class="row"><div style="flex:1"><label class="f">'+tx('Subject')+'</label><input id="lbs" maxlength="24" placeholder="'+tx('Science')+'"></div>'+
+'<div style="flex:1"><label class="f">'+tx('Class')+'</label><select id="lbc">'+opts([['All',tx('All classes')]].concat(keys().map(function(k){return[k,kl(k)]})),(U.role=='teacher'?(U.k||'All'):'All'),1)+'</select></div></div>'+
+'<button class="btn full" style="margin-top:10px" onclick="libAdd()">'+ic('plus','s')+tx('Add')+'</button></div>';
+h+='<div class="card"><div class="inp">'+ic('search','s')+'<input id="lbq" autocomplete="off" placeholder="'+tx('Search the library')+'" value="'+esc(LBF)+'" oninput="LBF=this.value;clearTimeout(window.__lbt);window.__lbt=setTimeout(function(){R(1);var e=document.getElementById(\'lbq\');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}},260)"></div>'+
+(subs.length>1?'<div class="chips">'+[''].concat(subs).map(function(s){return'<button class="chip'+(LBS==s?' on':'')+'" onclick="LBS='+JSON.stringify(s).replace(/"/g,'&quot;')+';R(1)">'+(s?esc(s):tx('All'))+'</button>'}).join('')+'</div>':'')+
+(LIB==null?'<div class="sk" style="height:58px"></div><div class="sk" style="height:58px"></div>'
+:f.length?'<div class="lbL">'+f.map(function(o){var ii=libIc(o.u);
+return'<div class="lbI"><a class="lbA" href="'+esc(o.u)+'" target="_blank" rel="noopener"><span class="lbE">'+ii[0]+'</span><span class="lbT"><b class="nt">'+esc(o.t)+'</b><small>'+ii[1]+(o.sub?' · '+esc(o.sub):'')+(o.cls&&o.cls!='All'?' · '+kl(o.cls):'')+(o.bn?' · '+esc(o.bn):'')+'</small></span></a>'+
+(libOk()?'<button class="btn g sm lbD" aria-label="'+tx('Delete')+'" onclick="libDel('+JSON.stringify(String(o.id)).replace(/"/g,'&quot;')+')">'+ic('trash','s')+'</button>':'')+'</div>'}).join('')+'</div>'
+:empty('book',q||LBS?tx('Nothing matches that.'):tx('Nothing in the library yet.')))+'</div>';
+return h}
+function libAdd(){var t=V('lbt'),u=V('lbu'),s=V('lbs'),c=V('lbc');
+if(!t){toast(tx('Enter a title.'));return}
+if(!/^https?:\/\//i.test(u)){toast(tx('The link must start with https://'));return}
+if(!DB){toast(tx('No internet.'));return}
+var id='L'+Date.now(),o={t:t,u:u,sub:s||'',cls:c||'All',by:U.id,bn:U.label||U.name||'',t2:Date.now(),d:today()};
+fetch(DB+'/lib/'+id+'.json',{method:'PUT',body:JSON.stringify(o)}).then(function(x){if(!x.ok)throw 0;
+if(!LIB)LIB={};LIB[id]=o;R(1);toast('📚 '+tx('Added to the library'));sfx('ok');
+var a=document.getElementById('lbt'),b2=document.getElementById('lbu');if(a)a.value='';if(b2)b2.value=''},
+function(){toast(tx('Could not save. Check the internet.'))})}
+function libDel(id){cfm(tx('Remove this from the library')+'?',function(){if(LIB)delete LIB[id];R(1);
+if(DB)fetch(DB+'/lib/'+encodeURIComponent(id)+'.json',{method:'PUT',body:'null'}).catch(function(){})})}
+/* ---------- 3. search everything ---------- */
+var srch26=srch;
+srch=function(q){var s=String(q||'').trim().toLowerCase();if(s.length<2)return srch26.apply(this,arguments);
+var base=srch26.apply(this,arguments),add=[],has=function(x){return String(x||'').toLowerCase().indexOf(s)>=0},
+k=U.role=='parent'?((byId(U.sid)||{}).cls||U.key):U.key;
+(S.sm||[]).forEach(function(x){if((U.role=='admin'||x.key==k||U.role=='teacher')&&(has(x.t)||has(x.sub)))add.push(['book',x.t||tx('Study material'),tx('Study material')+(x.sub?' · '+x.sub:''),'u'])});
+(S.ac||[]).forEach(function(x){if(has(x.n)||has(x.t))add.push(['star',x.n||'',tx('Achievement')+' · '+(x.t||''),'P'])});
+S.marks.filter(function(m){return m.uid==U.sid}).forEach(function(m){if(has(m.sub)||has(m.test))add.push(['chart',m.sub||'',tx('Marks')+' · '+(m.test||'')+' · '+m.sc+'/'+m.max,'m'])});
+libMine().forEach(function(o){if(has(o.t)||has(o.sub))add.push(['book',o.t,tx('Library')+(o.sub?' · '+o.sub:''),'LB'])});
+asList().forEach(function(x){if(!x.done&&x.due&&(has(x.sub)||has(x.txt)))add.push(['clock',x.sub||tx('Homework'),tx('Due')+' '+fmtD(x.due),'HW'])});
+if(!add.length)return base;
+var extra=add.slice(0,20).map(function(x){return'<div class="li" style="cursor:pointer" onclick="go(\''+x[3]+'\')"><span class="av2">'+ic(x[0],'s')+'</span><div class="t"><b class="nt">'+esc(x[1]||'')+'</b><div class="mut nt">'+esc(x[2]||'')+'</div></div></div>'}).join('');
+return(/No results/i.test(base)||base.indexOf('class="li"')<0?'':base)+extra};
+/* ---------- wire them in ---------- */
+Object.assign(V5,{HW:function(){return vAsg()},LB:function(){return vLib()}});
+Object.assign(TI6||{},{HW:'clock',LB:'book'});
+var tIc26=tIc;tIc=function(k){return k=='HW'?'clock':k=='LB'?'book':tIc26(k)};
+TCOL.HW='#0891b2';TCOL.LB='#16a34a';
+var tabs26=tabs;tabs=function(){var l=tabs26();if(!U)return l;
+var has=function(x){return l.some(function(t){return t[0]==x})};
+if((U.role=='student'||U.role=='parent')&&!has('HW'))l=l.concat([['HW','My homework']]);
+if(!has('LB'))l=l.concat([['LB','Library']]);
+return l};
+MG[0][2].push('My homework');MG[0][2].push('Library');
+Object.assign(H,{'My homework':'मेरा गृहकार्य','left':'बाक़ी','overdue':'देर','due today':'आज देना है','done':'हो गया','finished':'पूरा','To do':'करना है','Overdue':'देर हो गई','Done':'हो गया','All subjects':'सभी विषय','Mark done':'हो गया चिह्नित करें','Due today':'आज देना है','Due tomorrow':'कल देना है','Late by':'देर','day':'दिन','days':'दिन','Due':'देना है','Nothing finished yet.':'अभी कुछ पूरा नहीं हुआ।','Nothing is overdue. Well done.':'कुछ भी देर से नहीं है। शाबाश।','No homework here.':'यहाँ कोई गृहकार्य नहीं।','General':'सामान्य',
+'Digital library':'डिजिटल पुस्तकालय','Library':'पुस्तकालय','Books, notes and videos your teachers have shared.':'शिक्षकों की साझा की हुई किताबें, नोट्स और वीडियो।','Add to the library':'पुस्तकालय में जोड़ें','Title':'शीर्षक','Link':'लिंक','Subject':'विषय','Class':'कक्षा','All classes':'सभी कक्षाएँ','Add':'जोड़ें','Search the library':'पुस्तकालय में खोजें','Nothing in the library yet.':'पुस्तकालय अभी खाली है।','Nothing matches that.':'इससे कुछ नहीं मिला।','Added to the library':'पुस्तकालय में जुड़ गया','Remove this from the library':'इसे पुस्तकालय से हटाएँ','Enter a title.':'शीर्षक लिखें।','Could not save. Check the internet.':'सेव नहीं हुआ। इंटरनेट देखें।','In Google Drive open the file, press Share, and set it to “Anyone with the link”. Otherwise students cannot open it.':'Google Drive में फ़ाइल खोलें, Share दबाएँ और “Anyone with the link” करें। वरना छात्र नहीं खोल पाएँगे।','Video':'वीडियो','Document':'दस्तावेज़','Sheet':'शीट','Drive':'ड्राइव','Link ':'लिंक','Study material':'अध्ययन सामग्री','Achievement':'उपलब्धि','Marks':'अंक','For example, Class 8 Science chapter 3':'जैसे, कक्षा 8 विज्ञान अध्याय 3','Science':'विज्ञान'});
+/* ================= v27: AI answer modes ================= */
+var AIMD=[
+['normal','💬','Normal','सामान्य',''],
+['notes','📝','Notes','नोट्स','Answer as clean study notes the student can copy into a notebook. Use a short bold heading, then 5-9 short bullet points, one idea each, no long paragraphs. Bold every key word or formula. End with a one-line summary that begins with "In short:".'],
+['mind','🧠','Mind map','माइंड मैप','Answer as a text mind map. Put the main topic on the first line. Under it use indented branches with ├─ and └─ characters, two or three levels deep, a few words per branch, no sentences. After the map add 2-3 lines explaining how the branches connect.'],
+['trick','🎯','Memory trick','याद रखने की ट्रिक','Answer with memory tricks. Give a short mnemonic or acronym the student can actually remember, say what each letter stands for, and add a simple picture-in-the-mind story or a rhyme. Keep it playful and under 120 words. If the topic has no natural mnemonic, say so and give a simple pattern or rhyme instead.'],
+['step','🪜','Step by step','स्टेप बाय स्टेप','Solve it step by step. Number every step. On each step show the working and one short line saying why that step is taken. At the end put the final answer on its own line, in bold, after the word "Answer:".'],
+['exam','📄','Exam answer','परीक्षा का उत्तर','Write the answer the way a CBSE examiner expects. Start with a one-line definition, then the main points as numbered points with the key terms in bold, then a short conclusion. Keep it to the length of a 3 to 5 mark answer. Use the vocabulary of the textbook.'],
+['quiz','❓','Quiz me','मुझसे सवाल पूछो','Do not explain. Ask the student 5 questions on this topic, one at a time is not possible, so number them 1 to 5, mixing easy and hard. After the questions, put a line of dashes, then the answers with one line of reasoning each.'],
+['check','✅','Check my answer','मेरा जवाब जाँचो','The student is showing you their own answer. Mark it. Say clearly whether it is right, partly right or wrong. Point out each mistake and why it is a mistake. Then write the corrected answer. Be kind but honest, and give a mark out of 5 at the end.'],
+['simple','📖','Explain simply','आसान भाषा में','Explain as if to a 10 year old. Short sentences. Everyday words only. Use one example from Indian village or school life. No technical terms unless you explain them in the same sentence.']];
+function aiMd2(){var k=LS.aimd||'normal';for(var i=0;i<AIMD.length;i++)if(AIMD[i][0]==k)return AIMD[i];return AIMD[0]}
+function aiSetMd(k){LS.aimd=k;save();R(1);sfx('tap');var m=aiMd2();if(k!='normal')toast(m[1]+' '+tx(m[2]))}
+function aiMdRow(){return'<div class="aiMd">'+AIMD.map(function(x){var on=aiMd2()[0]==x[0];
+return'<button class="'+(on?'on':'')+'" onclick="aiSetMd(\''+x[0]+'\')"><em>'+x[1]+'</em>'+esc(LS.lang=='hi'?x[3]:x[2])+'</button>'}).join('')+'</div>'}
+var aiSend27=aiSend;
+aiSend=function(t){var m=aiMd2();if(!m[4])return aiSend27.apply(this,arguments);
+var q=document.getElementById('aiq'),txt=String(t||(q?q.value:'')).trim();
+if(!txt&&!AIPIC)return aiSend27.apply(this,arguments);
+if(!txt)txt=LS.lang=='hi'?'इस फ़ोटो वाला सवाल समझाओ।':'Please explain the question in this photo.';
+return aiSend27.call(this,txt+'\n\n[HOW TO ANSWER — '+m[2].toUpperCase()+' MODE] '+m[4])};
+var vAI27=vAI;
+vAI=function(){var h=vAI27.apply(this,arguments);if(!aiOK())return h;
+var i=h.indexOf('<div class="aiQA">');if(i<0)i=h.indexOf('<div class="aiBar">');
+if(i>=0)h=h.slice(0,i)+aiMdRow()+h.slice(i);
+return h};
+Object.assign(H,{'Notes':'नोट्स','Mind map':'माइंड मैप','Memory trick':'याद रखने की ट्रिक','Step by step':'स्टेप बाय स्टेप','Exam answer':'परीक्षा का उत्तर','Quiz me':'मुझसे सवाल पूछो','Explain simply':'आसान भाषा में','Normal':'सामान्य'});
+/* ================= v28: design polish ================= */
+/* 1. a ripple on every button press */
+document.addEventListener('pointerdown',function(e){
+if(P&&P.anim===0)return;
+try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(x){}
+var b=e.target.closest&&e.target.closest('.btn');if(!b||b.disabled)return;
+var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),i=document.createElement('i');
+i.className='rp';i.style.width=i.style.height=d+'px';
+i.style.left=(e.clientX-r.left-d/2)+'px';i.style.top=(e.clientY-r.top-d/2)+'px';
+b.appendChild(i);setTimeout(function(){if(i.parentNode)i.parentNode.removeChild(i)},600)},true);
+/* 2. a dot under the active tab */
+function navDot(){var n=document.querySelector('nav');if(!n)return;
+var bs=n.querySelectorAll('button');for(var i=0;i<bs.length;i++)if(!bs[i].querySelector('.nvd')){var s=document.createElement('i');s.className='nvd';bs[i].appendChild(s)}}
+/* 3. reveal cards as they scroll in */
+var RVO=null;
+function rvlScan(){if(P&&P.anim===0)return;
+try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(x){}
+if(!window.IntersectionObserver)return;
+if(!RVO)RVO=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');RVO.unobserve(en.target)}})},{rootMargin:'0px 0px -40px 0px',threshold:.04});
+var m=document.querySelector('main');if(!m)return;
+var cs=m.children,n=0;
+for(var i=5;i<cs.length;i++){var c=cs[i];
+if(c.classList.contains('rvl')||c.classList.contains('in'))continue;
+if(c.getBoundingClientRect().top<innerHeight-30)continue;
+c.classList.add('rvl');RVO.observe(c);if(++n>40)break}}
+/* 4. hook into every render */
+var R28=R;
+R=function(){var r=R28.apply(this,arguments);
+try{navDot();rvlScan()}catch(e){}
+return r};
+document.addEventListener('scroll',function(){clearTimeout(window.__rv);window.__rv=setTimeout(rvlScan,90)},{passive:true});
+setTimeout(function(){try{navDot();rvlScan()}catch(e){}},400);
 </script></body></html>
