@@ -3955,6 +3955,10 @@ var SCART='<svg class="sc" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax s
 '<rect x="0" y="80" width="400" height="220" fill="url(#s8v)"/>'+
 '</svg>';
 var hero38=hero;
-hero=function(){var h=hero38(),a=h.indexOf('<svg class="sc"');if(a<0)return h;
-var b=h.indexOf('</svg>',a);if(b<0)return h;return h.slice(0,a)+SCART+h.slice(b+6)};
+hero=function(){var h=hero38(),a,b;
+/* a real school photo reads better under a soft top-to-bottom wash than a flat dark one */
+h=h.replace('linear-gradient(rgba(8,20,48,.6),rgba(8,20,48,.8))',
+ 'linear-gradient(rgba(9,10,16,.16) 0%,rgba(9,10,16,.44) 40%,rgba(9,10,16,.72) 74%,rgba(9,10,16,.88) 100%)');
+a=h.indexOf('<svg class="sc"');if(a<0)return h;
+b=h.indexOf('</svg>',a);if(b<0)return h;return h.slice(0,a)+SCART+h.slice(b+6)};
 </script></body></html>
